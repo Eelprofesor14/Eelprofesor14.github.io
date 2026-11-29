@@ -1,526 +1,341 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Santiago Zazo — Backend Systems Engineer, Technical Writer &amp; Automation Specialist</title>
-  <meta name="description" content="Portfolio of Santiago Zazo: Backend &amp; Systems Engineer (Python, PostgreSQL, PHP, Linux), Technical Writer (PHP Architect), Apify Web Extraction &amp; Async Remote Specialist." />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <meta name="description" content="Backend & Systems Engineer (Python, PostgreSQL, PHP, Linux), Technical Writer (PHP Architect), Apify Actors, and Async Remote Specialist (UTC-3)." />
   <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #131b2c;
+      --surface-2: #19243b;
+      --border: #253453;
+      --text: #e6edf7;
+      --muted: #9fb0cc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #0b1120;
-      color: #e2e8f0;
+      font-family: var(--sans);
+      background: radial-gradient(circle at top right, #16223b 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    code, pre, .font-mono {
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 16, 27, 0.86);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
     }
-    .grid-bg {
-      background-image: radial-gradient(rgba(56, 189, 248, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+    .brand span { color: var(--accent); font-family: var(--mono); }
+    .nav-links { display: flex; gap: 20px; font-size: 0.94rem; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero { padding: 72px 0 48px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #061221; }
+    .btn-primary:hover { background: #67d2ff; text-decoration: none; transform: translateY(-1px); }
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--surface-2); text-decoration: none; transform: translateY(-1px); }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 28px 0 56px;
+    }
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .metric-val {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .metric-label { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+
+    section { padding: 36px 0; }
+    h2 {
+      font-size: 1.55rem;
+      margin-bottom: 20px;
+      letter-spacing: -0.01em;
+      border-left: 3px solid var(--accent);
+      padding-left: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 { font-size: 1.12rem; color: var(--text); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px; }
+    .tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #c5d6f3;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, #13213a 0%, #10192b 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      margin: 24px 0 64px;
+    }
+    .cta-box h2 { border: none; padding-left: 0; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); margin-bottom: 18px; max-width: 720px; }
+    .contact-meta {
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="#top" class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/15 font-mono text-xs font-bold text-sky-400 ring-1 ring-sky-400/30">SZ</span>
-        <span>Santiago Zazo</span>
-      </a>
-      <nav aria-label="Primary" class="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-        <a href="#work" class="transition hover:text-sky-400" data-i18n="nav_work">Selected Work</a>
-        <a href="#services" class="transition hover:text-sky-400" data-i18n="nav_services">Services</a>
-        <a href="#stack" class="transition hover:text-sky-400" data-i18n="nav_stack">Stack</a>
-        <a href="#contact" class="transition hover:text-sky-400" data-i18n="nav_contact">Contact</a>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Santiago Zazo <span>// backend &amp; systems</span></div>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#stack">Stack</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <div class="flex items-center gap-2">
-        <button id="langToggle" type="button" class="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 font-mono text-xs font-medium text-slate-200 transition hover:border-sky-500/60 hover:text-sky-300" aria-label="Switch language">
-          ES
-        </button>
-        <button id="navCopyEmail" type="button" class="rounded-lg bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition hover:bg-sky-400" data-i18n="nav_cta">
-          Copy Email
-        </button>
-      </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero Section -->
-    <section class="grid-bg relative overflow-hidden border-b border-slate-800/70">
-      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-        <div class="max-w-3xl">
-          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-medium text-emerald-300">
-            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-            <span data-i18n="hero_badge">100% Async Remote · Written English &amp; Native Spanish · UTC-3</span>
-          </div>
-          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl sm:leading-tight" data-i18n="hero_title">
-            Backend Systems Engineer, Technical Writer &amp; Automation Specialist
-          </h1>
-          <p class="mt-5 text-base leading-relaxed text-slate-300 sm:text-lg" data-i18n="hero_subtitle">
-            Building high-throughput database pipelines, production web extraction actors, and reliable backend software. 14+ years of technical execution with an async-first workflow, clear written specs, and milestone-based deliveries.
+  <main class="container">
+    <section class="hero">
+      <div class="badge">● 100% Async Remote · Written English &amp; Native Spanish · UTC-3</div>
+      <h1>Backend Systems Engineer, Technical Writer &amp; Automation Specialist</h1>
+      <p>
+        Building high-throughput database pipelines, production web extraction actors, and reliable backend software.
+        14+ years of technical execution focused on clean architecture, reproducible code, and milestone-based async delivery.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:szazo39@gmail.com">Email: szazo39@gmail.com</a>
+        <a class="btn btn-secondary" href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-secondary" href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-secondary" href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener">Kaggle</a>
+      </div>
+
+      <div class="metrics">
+        <div class="metric-card">
+          <div class="metric-val">14+ yrs</div>
+          <div class="metric-label">Systems, Backend &amp; CS Engineering</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">125 Badges</div>
+          <div class="metric-label">61,479+ pts on <a href="https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39" target="_blank" rel="noopener">Google Skills</a></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">89 Notebooks</div>
+          <div class="metric-label">8 Datasets &amp; 19 Badges on <a href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener">Kaggle</a></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-val">PHP Architect</div>
+          <div class="metric-label">Accepted Technical Feature Author</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Core Services</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>1. Backend Architecture &amp; Data Pipelines</h3>
+          <p>
+            Design and implementation of fast, memory-efficient data ingestion engines. Specializing in PostgreSQL
+            streaming COPY operations, relational schema optimization, and Python/PHP backend APIs built for reliability.
           </p>
-          <div class="mt-8 flex flex-wrap items-center gap-3">
-            <a href="#work" class="inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400" data-i18n="hero_btn_work">
-              Explore Selected Work
-            </a>
-            <button id="heroCopyEmail" type="button" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900/90 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-500/60 hover:text-sky-300" data-i18n="hero_btn_email">
-              Copy szazo39@gmail.com
-            </button>
-            <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:text-white">
-              GitHub ↗
-            </a>
-            <a href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-3 text-sm font-medium text-slate-300 transition hover:border-slate-600 hover:text-white">
-              LinkedIn ↗
-            </a>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">PostgreSQL</span><span class="tag">PHP</span><span class="tag">SQL</span>
           </div>
-        </div>
-
-        <!-- Verified Metrics Strip -->
-        <div class="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <p class="font-mono text-2xl font-bold text-sky-400">14+ yrs</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="metric_exp">Backend, SQL, Linux &amp; CS Systems</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <p class="font-mono text-2xl font-bold text-emerald-400">PHP Architect</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="metric_pub">Accepted Feature Article Author (2026)</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <p class="font-mono text-2xl font-bold text-violet-400">115 Badges</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="metric_cloud">Google Skills (56,023 verified points)</p>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-5">
-            <p class="font-mono text-2xl font-bold text-amber-400">85 Notebooks</p>
-            <p class="mt-1 text-xs text-slate-400" data-i18n="metric_kaggle">Kaggle (8 Datasets · 63 Discussions)</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work Section -->
-    <section id="work" class="border-b border-slate-800/70 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400" data-i18n="work_eyebrow">Verified Artifacts</p>
-            <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl" data-i18n="work_title">Selected Work &amp; Technical Highlights</h2>
-          </div>
-          <div id="filterBar" class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
-            <button type="button" data-filter="all" class="filter-btn rounded-lg bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition" data-i18n="filter_all">All</button>
-            <button type="button" data-filter="backend" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50" data-i18n="filter_backend">Backend &amp; DB</button>
-            <button type="button" data-filter="automation" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50" data-i18n="filter_automation">Scraping &amp; Agentic</button>
-            <button type="button" data-filter="mobile" class="filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50" data-i18n="filter_mobile">Games &amp; Cloud</button>
-          </div>
-        </div>
-
-        <div id="projectsGrid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
-      </div>
-    </section>
-
-    <!-- Services Section -->
-    <section id="services" class="border-b border-slate-800/70 bg-slate-900/40 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400" data-i18n="services_eyebrow">Core Capabilities</p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl" data-i18n="services_title">How I Help Engineering Teams</h2>
-
-        <div class="mt-8 grid gap-6 md:grid-cols-3">
-          <article class="rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
-            <span class="font-mono text-xs font-semibold text-sky-400">01</span>
-            <h3 class="mt-3 text-lg font-bold text-white" data-i18n="srv1_title">Backend Architecture &amp; High-Throughput Data Pipelines</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="srv1_desc">
-              Design and implementation of fast, memory-efficient data ingestion engines. Specializing in PostgreSQL streaming COPY operations, relational schema optimization, and Python/PHP backend APIs built for scale and reliability.
-            </p>
-          </article>
-
-          <article class="rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
-            <span class="font-mono text-xs font-semibold text-emerald-400">02</span>
-            <h3 class="mt-3 text-lg font-bold text-white" data-i18n="srv2_title">Web Data Extraction, Scraping &amp; Apify Actors</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="srv2_desc">
-              Development of production-ready web extraction solutions for complex structured data and enterprise workflows using Apify Actors, Python, Playwright, and resilient error-handling pipelines.
-            </p>
-          </article>
-
-          <article class="rounded-2xl border border-slate-800 bg-slate-950/70 p-6">
-            <span class="font-mono text-xs font-semibold text-violet-400">03</span>
-            <h3 class="mt-3 text-lg font-bold text-white" data-i18n="srv3_title">Technical Documentation, QA &amp; Android Engineering</h3>
-            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="srv3_desc">
-              Authoring developer guides, architectural specs, and technical articles (featured in PHP Architect), alongside asynchronous QA testing (Pytest, API/HAR analysis) and Android targetSdk 36 builds.
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Stack Section -->
-    <section id="stack" class="border-b border-slate-800/70 py-16 sm:py-20">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400" data-i18n="stack_eyebrow">Technical Stack</p>
-        <h2 class="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl" data-i18n="stack_title">Tools &amp; Production Environments</h2>
-
-        <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 class="text-sm font-bold text-white" data-i18n="stack1_title">Backend &amp; Databases</h3>
-            <ul class="mt-3 space-y-1.5 font-mono text-xs text-slate-300">
-              <li>Python (Flask, asyncio, Pandas)</li>
-              <li>PostgreSQL (COPY, Indexing)</li>
-              <li>PHP (Backend Pipelines)</li>
-              <li>MySQL / MariaDB / SQLite</li>
-            </ul>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 class="text-sm font-bold text-white" data-i18n="stack2_title">Systems &amp; Scraping</h3>
-            <ul class="mt-3 space-y-1.5 font-mono text-xs text-slate-300">
-              <li>Linux (Bash, systemd)</li>
-              <li>Apify Actors &amp; Crawlers</li>
-              <li>Playwright &amp; BeautifulSoup</li>
-              <li>Git, Docker &amp; CI/CD</li>
-            </ul>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 class="text-sm font-bold text-white" data-i18n="stack3_title">Mobile &amp; Web</h3>
-            <ul class="mt-3 space-y-1.5 font-mono text-xs text-slate-300">
-              <li>Android (targetSdk 36)</li>
-              <li>Google Play Console</li>
-              <li>HTML5 / JavaScript</li>
-              <li>Unity Ads 4.22.0 / GamePix</li>
-            </ul>
-          </div>
-          <div class="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
-            <h3 class="text-sm font-bold text-white" data-i18n="stack4_title">QA &amp; Technical Writing</h3>
-            <ul class="mt-3 space-y-1.5 font-mono text-xs text-slate-300">
-              <li>Pytest &amp; API Validation</li>
-              <li>HAR / DevTools Debugging</li>
-              <li>Markdown &amp; Architecture Docs</li>
-              <li>Async Bug Triage (Testlio)</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Async Contact CTA Section -->
-    <section id="contact" class="py-16 sm:py-20">
-      <div class="mx-auto max-w-4xl px-4 sm:px-6">
-        <div class="rounded-3xl border border-sky-500/25 bg-gradient-to-br from-slate-900 to-slate-950 p-8 sm:p-10">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400" data-i18n="cta_eyebrow">Async-First Collaboration</p>
-          <h2 class="mt-2 text-2xl font-bold text-white sm:text-3xl" data-i18n="cta_title">Ready to build or optimize your backend infrastructure?</h2>
-          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base" data-i18n="cta_desc">
-            I collaborate asynchronously with teams worldwide via clear written specifications, regular progress updates, and milestone code releases. Written English &amp; Native Spanish · Junín, Buenos Aires, Argentina (UTC-3).
+        </article>
+        <article class="card">
+          <h3>2. Web Extraction, Scraping &amp; Apify Actors</h3>
+          <p>
+            Development of production-ready web extraction actors capable of parsing complex structured data,
+            handling retries/rate limits cleanly, and integrating into automated B2B or clinic data workflows.
           </p>
-
-          <div class="mt-7 flex flex-wrap items-center gap-3">
-            <a href="mailto:szazo39@gmail.com" class="inline-flex items-center justify-center rounded-xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400">
-              szazo39@gmail.com
-            </a>
-            <button id="footerCopyEmail" type="button" class="inline-flex items-center justify-center rounded-xl border border-slate-700 bg-slate-900 px-5 py-3 text-sm font-semibold text-slate-100 transition hover:border-sky-500/60 hover:text-sky-300" data-i18n="cta_copy">
-              Copy Email Address
-            </button>
+          <div class="tags">
+            <span class="tag">Apify</span><span class="tag">Playwright</span><span class="tag">ETL</span><span class="tag">Automation</span>
           </div>
-
-          <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 border-t border-slate-800 pt-6 text-sm text-slate-400">
-            <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener noreferrer" class="transition hover:text-sky-400">GitHub (@Eelprofesor14) ↗</a>
-            <a href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener noreferrer" class="transition hover:text-sky-400">LinkedIn ↗</a>
-            <a href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener noreferrer" class="transition hover:text-sky-400">Kaggle ↗</a>
-            <a href="https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39" target="_blank" rel="noopener noreferrer" class="transition hover:text-sky-400">Google Skills (115 Badges) ↗</a>
+        </article>
+        <article class="card">
+          <h3>3. Technical Writing, QA &amp; Android Builds</h3>
+          <p>
+            Authoring clear technical articles, architecture docs, and developer guides. Comprehensive software QA,
+            automated API testing (Pytest), and targetSdk 36 Android compilation and deployment.
+          </p>
+          <div class="tags">
+            <span class="tag">Technical Writing</span><span class="tag">Pytest</span><span class="tag">Linux</span><span class="tag">Android</span>
           </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Technical Artifacts</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Streaming PostgreSQL COPY Pipeline</h3>
+          <p>
+            Lead author accepted for publication in <em>PHP Architect</em>:
+            <strong>Eliminating Bulk Ingestion Bottlenecks: Streaming PostgreSQL COPY FROM STDIN in PHP Backends</strong>.
+          </p>
+          <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">PHP</span><span class="tag">Streaming</span></div>
+        </article>
+        <article class="card">
+          <h3>Open Agentic Web Suite (Devpost 2026)</h3>
+          <p>
+            Open-source developer tooling featuring ForgeLink and AgenticSpec Auditor, submitted November 2026.
+            <a href="https://youtu.be/j9tosI5wt7k" target="_blank" rel="noopener">Watch Demo Video</a>.
+          </p>
+          <div class="tags"><span class="tag">Agentic Web</span><span class="tag">Open Source</span><span class="tag">Devpost</span></div>
+        </article>
+        <article class="card">
+          <h3>Production Apify Extraction Actors</h3>
+          <p>
+            Built <code>apify-b2b-contact-whatsapp-extractor</code> and <code>janeapp-clinic-intelligence</code> (Build 1.0.5)
+            for reliable structured data collection.
+          </p>
+          <div class="tags"><span class="tag">Apify</span><span class="tag">Data Extraction</span><span class="tag">Python</span></div>
+        </article>
+        <article class="card">
+          <h3>HTML5 &amp; Android Game Engineering</h3>
+          <p>
+            <em>Orbit Breaker</em> (approved on GamePix) and <em>Bastion Merge</em> (Android targetSdk 36 with Unity Ads SDK).
+          </p>
+          <div class="tags"><span class="tag">HTML5</span><span class="tag">Android</span><span class="tag">Unity Ads</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack">
+      <h2>Technical Stack</h2>
+      <div class="card">
+        <p><strong>Backend &amp; Databases:</strong> Python (Flask, asyncio, Pytest, Pandas), PostgreSQL (COPY streaming, indexing, schema design), PHP, MySQL/MariaDB, SQLite.</p>
+        <p><strong>Systems &amp; Automation:</strong> Linux (Bash, systemd, web servers), Apify, Playwright, BeautifulSoup, Git, GitHub Actions.</p>
+        <p><strong>Mobile, Cloud &amp; AI:</strong> Android (targetSdk 36, Google Play Console), HTML5/JS, Google Cloud (125 verified badges), Kaggle ML/AI benchmarks.</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <h2>Ready to build or optimize your backend infrastructure?</h2>
+        <p>
+          I collaborate asynchronously with teams worldwide via clear written specifications, structured progress updates,
+          and milestone-based code deliveries.
+        </p>
+        <div class="contact-meta">
+          <span>Email: <a href="mailto:szazo39@gmail.com">szazo39@gmail.com</a></span>
+          <span>Location: Junín, Buenos Aires, Argentina (UTC-3)</span>
+          <span><a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a></span>
+          <span><a href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener">LinkedIn</a></span>
+          <span><a href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener">Kaggle</a></span>
+          <span><a href="https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39" target="_blank" rel="noopener">Google Skills</a></span>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-slate-800/70 py-6 text-center text-xs text-slate-500">
-    <p>© 2026 Santiago Zazo · Junín, Buenos Aires, Argentina (UTC-3)</p>
+  <footer class="container">
+    <span>© 2026 Santiago Zazo · Async Remote Systems &amp; Backend Engineer</span>
+    <span>UTC-3 · Written English &amp; Native Spanish</span>
   </footer>
-
-  <!-- Toast notification -->
-  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed bottom-5 right-5 z-50 translate-y-4 rounded-xl border border-emerald-500/40 bg-slate-900 px-4 py-2.5 text-xs font-medium text-emerald-300 opacity-0 shadow-xl transition duration-200">
-    Email copied: szazo39@gmail.com
-  </div>
-
-  <script>
-    const EMAIL = 'szazo39@gmail.com';
-    let currentLang = 'en';
-    let currentFilter = 'all';
-
-    const I18N = {
-      en: {
-        nav_work: 'Selected Work',
-        nav_services: 'Services',
-        nav_stack: 'Stack',
-        nav_contact: 'Contact',
-        nav_cta: 'Copy Email',
-        hero_badge: '100% Async Remote · Written English & Native Spanish · UTC-3',
-        hero_title: 'Backend Systems Engineer, Technical Writer & Automation Specialist',
-        hero_subtitle: 'Building high-throughput database pipelines, production web extraction actors, and reliable backend software. 14+ years of technical execution with an async-first workflow, clear written specs, and milestone-based deliveries.',
-        hero_btn_work: 'Explore Selected Work',
-        hero_btn_email: 'Copy szazo39@gmail.com',
-        metric_exp: 'Backend, SQL, Linux & CS Systems',
-        metric_pub: 'Accepted Feature Article Author (2026)',
-        metric_cloud: 'Google Skills (56,023 verified points)',
-        metric_kaggle: 'Kaggle (8 Datasets · 63 Discussions)',
-        work_eyebrow: 'Verified Artifacts',
-        work_title: 'Selected Work & Technical Highlights',
-        filter_all: 'All',
-        filter_backend: 'Backend & DB',
-        filter_automation: 'Scraping & Agentic',
-        filter_mobile: 'Games & Cloud',
-        services_eyebrow: 'Core Capabilities',
-        services_title: 'How I Help Engineering Teams',
-        srv1_title: 'Backend Architecture & High-Throughput Data Pipelines',
-        srv1_desc: 'Design and implementation of fast, memory-efficient data ingestion engines. Specializing in PostgreSQL streaming COPY operations, relational schema optimization, and Python/PHP backend APIs built for scale and reliability.',
-        srv2_title: 'Web Data Extraction, Scraping & Apify Actors',
-        srv2_desc: 'Development of production-ready web extraction solutions for complex structured data and enterprise workflows using Apify Actors, Python, Playwright, and resilient error-handling pipelines.',
-        srv3_title: 'Technical Documentation, QA & Android Engineering',
-        srv3_desc: 'Authoring developer guides, architectural specs, and technical articles (featured in PHP Architect), alongside asynchronous QA testing (Pytest, API/HAR analysis) and Android targetSdk 36 builds.',
-        stack_eyebrow: 'Technical Stack',
-        stack_title: 'Tools & Production Environments',
-        stack1_title: 'Backend & Databases',
-        stack2_title: 'Systems & Scraping',
-        stack3_title: 'Mobile & Web',
-        stack4_title: 'QA & Technical Writing',
-        cta_eyebrow: 'Async-First Collaboration',
-        cta_title: 'Ready to build or optimize your backend infrastructure?',
-        cta_desc: 'I collaborate asynchronously with teams worldwide via clear written specifications, regular progress updates, and milestone code releases. Written English & Native Spanish · Junín, Buenos Aires, Argentina (UTC-3).',
-        cta_copy: 'Copy Email Address',
-        toast_copied: 'Email copied: szazo39@gmail.com',
-        view_link: 'Open link ↗'
-      },
-      es: {
-        nav_work: 'Proyectos',
-        nav_services: 'Servicios',
-        nav_stack: 'Stack',
-        nav_contact: 'Contacto',
-        nav_cta: 'Copiar Email',
-        hero_badge: '100% Remoto Asincrónico · Inglés Escrito y Español Nativo · UTC-3',
-        hero_title: 'Ingeniero Backend y de Sistemas, Redactor Técnico y Especialista en Automatización',
-        hero_subtitle: 'Diseño de pipelines de datos de alto rendimiento, actores de extracción web en producción y software backend confiable. Más de 14 años de ejecución técnica con flujo asincrónico, especificaciones claras y entregas por hitos.',
-        hero_btn_work: 'Ver Proyectos Verificados',
-        hero_btn_email: 'Copiar szazo39@gmail.com',
-        metric_exp: 'Backend, SQL, Linux y Sistemas',
-        metric_pub: 'Autor aceptado en PHP Architect (2026)',
-        metric_cloud: 'Google Skills (56.023 puntos verificados)',
-        metric_kaggle: 'Kaggle (8 Datasets · 63 Discusiones)',
-        work_eyebrow: 'Entregables Verificados',
-        work_title: 'Proyectos e Hitos Técnicos',
-        filter_all: 'Todos',
-        filter_backend: 'Backend y BD',
-        filter_automation: 'Scraping y Agéntico',
-        filter_mobile: 'Juegos y Cloud',
-        services_eyebrow: 'Capacidades Clave',
-        services_title: 'Cómo Ayudo a Equipos de Ingeniería',
-        srv1_title: 'Arquitectura Backend y Pipelines de Alto Rendimiento',
-        srv1_desc: 'Diseño e implementación de motores de ingesta rápida y eficiente en memoria. Especializado en streaming COPY de PostgreSQL, optimización relacional y APIs en Python/PHP preparadas para escalar.',
-        srv2_title: 'Extracción Web, Scraping y Apify Actors',
-        srv2_desc: 'Desarrollo de soluciones de extracción web en producción para datos estructurados complejos y flujos empresariales mediante Apify Actors, Python, Playwright y manejo robusto de errores.',
-        srv3_title: 'Documentación Técnica, QA e Ingeniería Android',
-        srv3_desc: 'Redacción de guías técnicas, documentación de arquitectura y artículos especializados (PHP Architect), junto a QA asincrónico (Pytest, análisis API/HAR) y compilaciones Android targetSdk 36.',
-        stack_eyebrow: 'Stack Técnico',
-        stack_title: 'Herramientas y Entornos de Producción',
-        stack1_title: 'Backend y Bases de Datos',
-        stack2_title: 'Sistemas y Scraping',
-        stack3_title: 'Móvil y Web',
-        stack4_title: 'QA y Redacción Técnica',
-        cta_eyebrow: 'Colaboración 100% Asincrónica',
-        cta_title: '¿Listo para construir u optimizar tu infraestructura backend?',
-        cta_desc: 'Colaboro de forma asincrónica con equipos internacionales mediante especificaciones escritas claras, reportes periódicos y entregas de código por hitos. Inglés escrito y español nativo · Junín, Buenos Aires, Argentina (UTC-3).',
-        cta_copy: 'Copiar Correo',
-        toast_copied: 'Correo copiado: szazo39@gmail.com',
-        view_link: 'Abrir enlace ↗'
-      }
-    };
-
-    const PROJECTS = [
-      {
-        id: 'php-architect',
-        category: 'backend',
-        badge: 'PHP Architect · 2026',
-        title: {
-          en: 'Streaming PostgreSQL COPY Pipeline',
-          es: 'Pipeline Streaming PostgreSQL COPY'
-        },
-        desc: {
-          en: 'Accepted feature article detailing zero-memory-bottleneck bulk ingestion via PostgreSQL COPY FROM STDIN in PHP backends.',
-          es: 'Artículo técnico aceptado sobre ingesta masiva sin cuellos de botella de memoria usando PostgreSQL COPY FROM STDIN en backends PHP.'
-        },
-        tags: ['PostgreSQL', 'PHP', 'Bulk Ingestion'],
-        url: 'https://www.linkedin.com/in/santiago-zazo'
-      },
-      {
-        id: 'open-agentic-web',
-        category: 'automation',
-        badge: 'Devpost 2026',
-        title: {
-          en: 'Open Agentic Web Suite',
-          es: 'Open Agentic Web Suite'
-        },
-        desc: {
-          en: 'Open-source developer suite combining ForgeLink and AgenticSpec Auditor for inspecting and validating agent-ready web specs.',
-          es: 'Suite open-source que combina ForgeLink y AgenticSpec Auditor para inspeccionar y validar especificaciones web agénticas.'
-        },
-        tags: ['Python', 'Agentic Web', 'Open Source'],
-        url: 'https://github.com/Eelprofesor14'
-      },
-      {
-        id: 'apify-actors',
-        category: 'automation',
-        badge: 'Apify Production',
-        title: {
-          en: 'B2B & Clinic Data Extraction Actors',
-          es: 'Apify Actors de Extracción B2B y Clínicas'
-        },
-        desc: {
-          en: 'Production Apify Actors (apify-b2b-contact-whatsapp-extractor & janeapp-clinic-intelligence Build 1.0.5) for structured data pipelines.',
-          es: 'Apify Actors en producción (apify-b2b-contact-whatsapp-extractor y janeapp-clinic-intelligence Build 1.0.5) para pipelines estructurados.'
-        },
-        tags: ['Apify', 'Web Scraping', 'ETL'],
-        url: 'https://github.com/Eelprofesor14'
-      },
-      {
-        id: 'games-android',
-        category: 'mobile',
-        badge: 'GamePix & Android',
-        title: {
-          en: 'Orbit Breaker & Bastion Merge',
-          es: 'Orbit Breaker y Bastion Merge'
-        },
-        desc: {
-          en: 'Orbit Breaker (HTML5, approved on GamePix) and Bastion Merge (Android targetSdk 36 with Unity Ads 4.22.0 integration).',
-          es: 'Orbit Breaker (HTML5, aprobado en GamePix) y Bastion Merge (Android targetSdk 36 con integración de Unity Ads 4.22.0).'
-        },
-        tags: ['HTML5', 'Android SDK 36', 'Unity Ads'],
-        url: 'https://github.com/Eelprofesor14'
-      },
-      {
-        id: 'kaggle-ml',
-        category: 'backend',
-        badge: 'Kaggle · 85 Notebooks',
-        title: {
-          en: 'Competitive Data Science & Optimization',
-          es: 'Ciencia de Datos Competitiva y Optimización'
-        },
-        desc: {
-          en: 'Active contributor (8 datasets, 85 notebooks, 63 discussions) across NeurIPS 2026 Smart Buildings, Santa 2026, Google Quantum AI VQCC & Gemma 4.',
-          es: 'Colaborador activo (8 datasets, 85 notebooks, 63 discusiones) en NeurIPS 2026 Smart Buildings, Santa 2026, Google Quantum AI VQCC y Gemma 4.'
-        },
-        tags: ['Python', 'Kaggle', 'Benchmarks'],
-        url: 'https://www.kaggle.com/santiagozazo'
-      },
-      {
-        id: 'google-skills',
-        category: 'mobile',
-        badge: 'Google Skills · 56,023 pts',
-        title: {
-          en: 'Google Cloud & Multi-Agent Transcript',
-          es: 'Perfil Verificado de Google Cloud e IA'
-        },
-        desc: {
-          en: '115 verified skill badges covering Cloud architecture, data pipelines, Generative AI, and multi-agent engineering workflows.',
-          es: '115 insignias verificadas en arquitectura Cloud, pipelines de datos, IA Generativa y flujos de ingeniería multi-agente.'
-        },
-        tags: ['Google Cloud', 'GenAI', '115 Badges'],
-        url: 'https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39'
-      }
-    ];
-
-    function renderProjects() {
-      const grid = document.getElementById('projectsGrid');
-      const filtered = currentFilter === 'all'
-        ? PROJECTS
-        : PROJECTS.filter(p => p.category === currentFilter);
-      const linkLabel = I18N[currentLang].view_link;
-
-      grid.innerHTML = filtered.map(p => `
-        <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/75 p-6 transition hover:border-sky-500/40">
-          <div>
-            <span class="inline-block rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 font-mono text-[11px] font-medium text-sky-300">${p.badge}</span>
-            <h3 class="mt-4 text-lg font-bold text-white">${p.title[currentLang]}</h3>
-            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">${p.desc[currentLang]}</p>
-          </div>
-          <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
-            <div class="flex flex-wrap gap-1.5">
-              ${p.tags.map(t => `<span class="rounded bg-slate-800/90 px-2 py-0.5 font-mono text-[11px] text-slate-300">${t}</span>`).join('')}
-            </div>
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-xs font-semibold text-sky-400 transition hover:text-sky-300">${linkLabel}</a>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function applyLanguage() {
-      document.documentElement.lang = currentLang;
-      const dict = I18N[currentLang];
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) el.textContent = dict[key];
-      });
-      document.getElementById('langToggle').textContent = currentLang === 'en' ? 'ES' : 'EN';
-      renderProjects();
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function copyEmail() {
-      const msg = I18N[currentLang].toast_copied;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(EMAIL).then(() => showToast(msg)).catch(() => fallbackCopy(msg));
-      } else {
-        fallbackCopy(msg);
-      }
-    }
-
-    function fallbackCopy(msg) {
-      const ta = document.createElement('textarea');
-      ta.value = EMAIL;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-      } catch (e) {}
-      document.body.removeChild(ta);
-      showToast(msg);
-    }
-
-    document.getElementById('langToggle').addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'es' : 'en';
-      applyLanguage();
-    });
-
-    ['navCopyEmail', 'heroCopyEmail', 'footerCopyEmail'].forEach(id => {
-      document.getElementById(id).addEventListener('click', copyEmail);
-    });
-
-    document.getElementById('filterBar').addEventListener('click', e => {
-      const btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      currentFilter = btn.getAttribute('data-filter');
-      document.querySelectorAll('.filter-btn').forEach(b => {
-        const active = b.getAttribute('data-filter') === currentFilter;
-        b.className = active
-          ? 'filter-btn rounded-lg bg-sky-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 transition'
-          : 'filter-btn rounded-lg border border-slate-700 bg-slate-900 px-3.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-sky-500/50';
-      });
-      renderProjects();
-    });
-
-    applyLanguage();
-  </script>
 </body>
 </html>
