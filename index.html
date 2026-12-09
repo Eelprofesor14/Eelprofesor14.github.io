@@ -1,147 +1,523 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Santiago Zazo — Systems & Backend Engineer</title>
-  <meta name="description" content="Systems & Backend Engineer (Python, PostgreSQL, PHP, Linux), Technical Writer (PHP Architect), AI Agents & Data Pipelines. 100% Async Remote (UTC-3)." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santiago Zazo | Backend &amp; Systems Engineer</title>
+  <meta name="description" content="Santiago Zazo: Backend &amp; Systems Engineer (Python, PostgreSQL, PHP 8.4, Linux), Technical Writer, and Open-Hardware / AI Tooling Developer based in Argentina (UTC-3).">
   <style>
     :root {
-      --bg: #0d1117;
-      --card: #161b22;
-      --border: #30363d;
-      --text: #e6edf3;
-      --muted: #8b949e;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --border-accent: #2dd4bf44;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
       --accent: #2dd4bf;
-      --btn: #238636;
-      --btn-hover: #2ea043;
+      --accent-soft: #134e4a;
+      --amber: #fbbf24;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: var(--sans);
       line-height: 1.6;
-      padding: 2.5rem 1.25rem 4rem;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap { max-width: 960px; margin: 0 auto; }
-    header { border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2rem; }
-    h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.02em; }
-    .subtitle { color: var(--accent); font-weight: 600; margin-top: 0.35rem; font-size: 1.05rem; }
-    .meta { color: var(--muted); font-size: 0.92rem; margin-top: 0.5rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
-    .links a {
-      display: inline-block; padding: 0.45rem 0.9rem; border-radius: 6px;
-      background: var(--card); border: 1px solid var(--border);
-      color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
     }
-    .links a:hover { border-color: var(--accent); color: var(--accent); }
-    .links a.primary { background: var(--btn); border-color: var(--btn); color: #fff; }
-    .links a.primary:hover { background: var(--btn-hover); }
-    .stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1rem; margin-bottom: 2.25rem;
+
+    /* Header / Hero */
+    .hero {
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
     }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; }
-    .stat strong { display: block; font-size: 1.45rem; color: var(--accent); }
-    .stat span { color: var(--muted); font-size: 0.85rem; }
-    h2 { font-size: 1.35rem; margin: 2rem 0 1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      background: #0f292a;
+      border: 1px solid var(--border-accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 22px;
+    }
+
+    .meta-line {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #042f2e;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #5eead4;
+      border-color: #5eead4;
+      color: #042f2e;
+    }
+
+    /* Metrics Strip */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin: 32px 0 44px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .metric-num {
+      font-family: var(--mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 48px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    /* Filter Tabs */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: #0f292a;
+    }
+
+    /* Project Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(295px, 1fr));
+      gap: 16px;
+    }
+
     .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1.25rem; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.15s, transform 0.15s;
     }
-    .card h3 { font-size: 1.05rem; margin-bottom: 0.45rem; }
-    .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.85rem; }
-    .card a { color: var(--accent); text-decoration: none; font-size: 0.88rem; font-weight: 600; }
-    .card a:hover { text-decoration: underline; }
-    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-    .tag {
-      font-size: 0.78rem; padding: 0.2rem 0.55rem; border-radius: 999px;
-      background: #21262d; color: var(--text); border: 1px solid var(--border);
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
     }
-    footer { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .card-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Credentials & Stack */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .panel h3 {
+      font-size: 16px;
+      margin-bottom: 12px;
+    }
+
+    .panel ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .panel li strong {
+      color: var(--text);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: #1e293b;
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="container">
+    <header class="hero">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        Available for async remote engineering &amp; technical writing (UTC-3)
+      </div>
       <h1>Santiago Zazo</h1>
-      <div class="subtitle">Systems &amp; Backend Engineer (Python, PostgreSQL, PHP, Linux) · Technical Writer (PHP Architect)</div>
-      <div class="meta">Junín, Buenos Aires, Argentina (UTC-3) · 100% Async Remote (Written English &amp; Native Spanish)</div>
-      <div class="links">
-        <a class="primary" href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener">Kaggle</a>
-        <a href="https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39" target="_blank" rel="noopener">Google Skills (132 Badges)</a>
-        <a href="mailto:szazo39@gmail.com">szazo39@gmail.com</a>
+      <p class="subtitle">
+        Backend &amp; Systems Engineer (Python, PostgreSQL, PHP 8.4, Linux), Technical Writer, and Open-Hardware / AI Tooling Developer with 14+ years of production and teaching experience.
+      </p>
+      <p class="meta-line">
+        Junín, Buenos Aires, Argentina (UTC-3) · Written English &amp; Native Spanish · 100% Async Collaboration
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub (@Eelprofesor14)</a>
+        <a class="btn" href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://www.kaggle.com/santiagozazo" target="_blank" rel="noopener">Kaggle</a>
+        <a class="btn" href="https://www.skills.google/public_profiles/7becc8e4-1acd-4067-a13a-e69705721f39" target="_blank" rel="noopener">Google Skills</a>
+        <a class="btn" href="mailto:szazo39@gmail.com">Email</a>
       </div>
     </header>
 
-    <section class="stats">
-      <div class="stat"><strong>14+ Years</strong><span>Systems, Backend &amp; CS Education</span></div>
-      <div class="stat"><strong>132 Badges</strong><span>73,023 pts on Google Cloud Skills</span></div>
-      <div class="stat"><strong>85+ Notebooks</strong><span>7+ Kaggle Datasets (9.41 Usability)</span></div>
-      <div class="stat"><strong>PHP Architect</strong><span>Accepted Feature Author (2026)</span></div>
-    </section>
-
-    <h2>Featured Engineering Projects</h2>
-    <section class="grid">
-      <article class="card">
-        <div>
-          <h3>PostgreSQL COPY FROM STDIN Streaming (PHP)</h3>
-          <p>Zero-memory-bottleneck bulk ingestion patterns for PHP 8.4+ and PostgreSQL, accepted as a feature article in PHP Architect.</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14/php-pgsql-copy-streaming" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <h3>Open Agentic Web Suite</h3>
-          <p>Open-source suite (ForgeLink Workshop, Steel Supplier Peer, Agentic Spec Auditor) validating agent-readable web specs.</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14/open-agentic-web-suite" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <h3>Zero-Dependency Solidity Security Scanner</h3>
-          <p>Pure-Python static analyzer detecting CEI reentrancy, tx.origin, delegatecall, and unchecked calls in 0.145 ms.</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14/solidity-zero-dep-scanner" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <h3>Python LLM Context Pruner</h3>
-          <p>Deterministic middleware cutting prompt token volume by 44.5% in 0.212 ms while preserving code blocks and schemas.</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14/python-llm-context-pruner" target="_blank" rel="noopener">View Repository &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <h3>Apify Production Extraction Actors</h3>
-          <p>Pay-Per-Event &amp; MCP-ready data pipelines (janeapp-clinic-intelligence Build 1.0.5 and B2B contact extraction).</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">Explore Work &rarr;</a>
-      </article>
-      <article class="card">
-        <div>
-          <h3>Orbit Breaker &amp; Bastion Merge</h3>
-          <p>HTML5 browser games (Orbit Breaker approved on GamePix, Nov 2026) and Android packaging targeting API level 36.</p>
-        </div>
-        <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">Explore Work &rarr;</a>
-      </article>
-    </section>
-
-    <h2>Core Technical Stack</h2>
-    <div class="tags">
-      <span class="tag">Python 3</span><span class="tag">PostgreSQL</span><span class="tag">PHP 8.4</span>
-      <span class="tag">Pytest</span><span class="tag">Linux / Bash</span><span class="tag">Docker</span>
-      <span class="tag">GitHub Actions CI</span><span class="tag">Apify Actors</span><span class="tag">Google ADK / MCP</span>
-      <span class="tag">MySQL / SQLite</span><span class="tag">JavaScript / HTML5</span><span class="tag">Android targetSdk 36</span>
+    <div class="metrics" aria-label="Verified milestones">
+      <div class="metric-card">
+        <div class="metric-num">14+ yrs</div>
+        <div class="metric-label">Backend, SQL, Linux &amp; CS education</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">971k/s</div>
+        <div class="metric-label">PostgreSQL 17 COPY FROM STDIN (51.5 ms / 50k rows)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">137</div>
+        <div class="metric-label">Google Skills badges (85,564 pts)</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-num">#177</div>
+        <div class="metric-label">Kaggle Squares in Squares (Dec 2026)</div>
+      </div>
     </div>
 
+    <section id="projects">
+      <div class="section-head">
+        <h2>Selected Engineering Projects (2026)</h2>
+        <div class="filters" role="tablist" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="backend">Backend &amp; DB</button>
+          <button class="filter-btn" data-filter="ai">AI &amp; MCP</button>
+          <button class="filter-btn" data-filter="climate">Climate &amp; Hardware</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-cat="backend">
+          <div>
+            <div class="card-tag">PostgreSQL 17 · PHP 8.4</div>
+            <h3>PostgreSQL COPY FROM STDIN Streaming</h3>
+            <p>
+              Constant-memory streaming helper (<code>PgCopyStreamer</code>) and reproducible benchmark harness comparing prepared INSERTs, batched queries, and <code>COPY FROM STDIN</code> (50,000 rows in 51.5 ms). Companion code for a PHP Architect feature article under editorial review.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/php-pgsql-copy-streaming" target="_blank" rel="noopener">Streaming Repo &rarr;</a>
+            <a href="https://github.com/Eelprofesor14/php-postgresql-copy-benchmarks" target="_blank" rel="noopener">Benchmarks &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div>
+            <div class="card-tag">Python · LLM Pipelines</div>
+            <h3>Deterministic LLM Context Pruner</h3>
+            <p>
+              Zero-dependency Python library for predictable token-budget context pruning in multi-turn LLM pipelines, backed by automated pytest checks and CI.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/python-llm-context-pruner" target="_blank" rel="noopener">Repository &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="backend">
+          <div>
+            <div class="card-tag">Static Analysis · Security</div>
+            <h3>Solidity Zero-Dep Security Scanner</h3>
+            <p>
+              Lightweight static analysis tool for auditing Solidity smart contracts without external runtime dependencies, built for fast CI integration.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/solidity-zero-dep-scanner" target="_blank" rel="noopener">Repository &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div>
+            <div class="card-tag">Agentic Web · Devpost 2026</div>
+            <h3>Open Agentic Web Suite</h3>
+            <p>
+              Multi-app suite (ForgeLink Workshop + AgenticSpec Auditor) built for the Open Agentic Web Challenge to inspect and validate machine-readable web specifications.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/open-agentic-web-suite" target="_blank" rel="noopener">Repository &rarr;</a>
+            <a href="https://youtu.be/j9tosI5wt7k" target="_blank" rel="noopener">YouTube Demo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="climate">
+          <div>
+            <div class="card-tag">Open Hardware · Climate</div>
+            <h3>TerraCycle, GridShield &amp; PlumeMesh Open</h3>
+            <p>
+              Open-source hardware and telemetry blueprints covering environmental sensing, urban resilience, and distributed grid monitoring.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/terracycle-open" target="_blank" rel="noopener">TerraCycle &rarr;</a>
+            <a href="https://github.com/Eelprofesor14/gridshield-open" target="_blank" rel="noopener">GridShield &rarr;</a>
+            <a href="https://github.com/Eelprofesor14/plumemesh-open" target="_blank" rel="noopener">PlumeMesh &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div>
+            <div class="card-tag">MCP · Apify Actors</div>
+            <h3>MCP &amp; Production Web Extraction</h3>
+            <p>
+              Structured extraction pipelines and MCP-ready actors for <code>llms.txt</code> SEO auditing, LATAM/Spain public procurement tracking, and B2B contact extraction.
+            </p>
+          </div>
+          <div class="card-links">
+            <a href="https://github.com/Eelprofesor14/apify-ai-seo-llmstxt-auditor-mcp" target="_blank" rel="noopener">LLMs.txt MCP &rarr;</a>
+            <a href="https://github.com/Eelprofesor14/apify-latam-spain-procurement-mcp" target="_blank" rel="noopener">Procurement MCP &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-head">
+        <h2>Credentials, Competitions &amp; Stack</h2>
+      </div>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Verified Track Record</h3>
+          <ul>
+            <li><strong>Google Skills:</strong> 137 badges and 85,564 points (Associate Google Workspace Administrator, Google Cloud Cybersecurity, AI Power Skills, Multi-Agent ADK/MCP).</li>
+            <li><strong>Kaggle (@santiagozazo):</strong> Active across optimization, ML, and quantum circuit compilation (Squares in Squares #177, NeurIPS 2026 Smart Buildings, Santa 2026, Quantum AI VQCC, Gemma 4) plus public open-data datasets.</li>
+            <li><strong>Technical Writing:</strong> Backend performance, PostgreSQL ingestion, and Python systems tooling (feature article currently under editorial review at PHP Architect).</li>
+            <li><strong>Education:</strong> Application Development Analyst (ISFDyT N° 20, 2012) and 14+ years teaching programming, databases, networking, and Linux.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Core Technical Stack</h3>
+          <div class="chips">
+            <span class="chip">Python 3</span>
+            <span class="chip">PostgreSQL 17</span>
+            <span class="chip">PHP 8.4</span>
+            <span class="chip">SQLite / MariaDB</span>
+            <span class="chip">Pytest</span>
+            <span class="chip">Playwright</span>
+            <span class="chip">Apify / MCP</span>
+            <span class="chip">Linux / Bash</span>
+            <span class="chip">Docker</span>
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">JavaScript / HTML5</span>
+            <span class="chip">C++ / Arduino</span>
+            <span class="chip">Google Cloud</span>
+            <span class="chip">REST / API QA</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      &copy; 2026 Santiago Zazo · Built for fast, static, zero-dependency hosting on GitHub Pages.
+      <span>&copy; 2026 Santiago Zazo · Junín, Buenos Aires, Argentina (UTC-3)</span>
+      <span><a href="mailto:szazo39@gmail.com">szazo39@gmail.com</a> · <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/santiago-zazo" target="_blank" rel="noopener">LinkedIn</a></span>
     </footer>
   </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.cat !== filter);
+        });
+      });
+    });
+  </script>
 </body>
 </html>
