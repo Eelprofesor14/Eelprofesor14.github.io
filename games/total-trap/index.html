@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Total Trap</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230f172a'/><path d='M16 5L5 26h22L16 5z' fill='%23ef4444'/><circle cx='16' cy='21' r='2' fill='%23facc15'/></svg>" />
+  
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="brand">
+          <span class="brand-icon" id="brandIcon"></span>
+          <span class="brand-text" id="brandTitle">Total Trap</span>
+          <span id="chapterBadge" class="chapter-pill">Ch. 1 · Lv 1/50</span>
+        </div>
+        <div class="stat-pill stat-deaths">
+          <span id="deathsIcon"></span>
+          <span id="deathsDisplay">0</span>
+        </div>
+        <div class="stat-pill stat-time">
+          <span id="timeIcon"></span>
+          <span id="timeDisplay">00:00</span>
+        </div>
+        <div class="stat-pill stat-prog">
+          <span id="progIcon"></span>
+          <span id="progDisplay">0/50</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="radarBtn" class="btn radar-btn"></button>
+        <button id="skipBtn" class="btn skip-btn" style="display:none;"></button>
+        <button id="levelsBtn" class="btn"></button>
+        <button id="restartBtn" class="btn"></button>
+        <button id="pauseBtn" class="btn"></button>
+        <button id="muteBtn" class="btn"></button>
+        <button id="langBtn" class="btn"></button>
+      </div>
+    </div>
+
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="gameCanvas" width="960" height="540"></canvas>
+      <div id="levelToast" class="level-toast"></div>
+
+      <!-- Mobile Touch Controls (device.type !== 'desktop') -->
+      <div class="touch-controls">
+        <div class="touch-group">
+          <button type="button" class="touch-btn" id="touchLeft" aria-label="Left"></button>
+          <button type="button" class="touch-btn" id="touchRight" aria-label="Right"></button>
+        </div>
+        <div class="touch-group">
+          <button type="button" class="touch-btn" id="touchJump" aria-label="Jump"></button>
+        </div>
+      </div>
+
+      <!-- Start Modal -->
+      <div id="startOverlay" class="overlay">
+        <div class="modal">
+          <h1 id="startTitle">Total Trap</h1>
+          <p id="startSubtitle"></p>
+
+          <div class="feature-row">
+            <div class="feature-chip">
+              <strong id="feat1Title"></strong>
+              <span id="feat1Desc"></span>
+            </div>
+            <div class="feature-chip">
+              <strong id="feat2Title"></strong>
+              <span id="feat2Desc"></span>
+            </div>
+            <div class="feature-chip">
+              <strong id="feat3Title"></strong>
+              <span id="feat3Desc"></span>
+            </div>
+          </div>
+
+          <button type="button" id="startBtn" class="primary-btn"></button>
+          <button type="button" id="continueBtn" class="secondary-btn" style="display:none;border-color:#22c55e;color:#bbf7d0;"></button>
+          <button type="button" id="openLevelsFromMenuBtn" class="secondary-btn"></button>
+        </div>
+      </div>
+
+      <!-- Pause Modal -->
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="modal" style="max-width:380px;">
+          <h1 id="pauseTitle">Paused</h1>
+          <p id="pauseDesc"></p>
+          <button type="button" id="resumeBtn" class="primary-btn"></button>
+          <button type="button" id="pauseMenuBtn" class="secondary-btn"></button>
+        </div>
+      </div>
+
+      <!-- Level Select Modal -->
+      <div id="levelsOverlay" class="overlay hidden">
+        <div class="modal" style="max-width:650px;">
+          <h1 id="levelsTitle"></h1>
+          <p id="levelsSub" style="margin-bottom:4px;"></p>
+          <div id="chapterTabs" class="chapter-tabs"></div>
+          <div id="levelGrid" class="level-grid"></div>
+          <button type="button" id="closeLevelsBtn" class="secondary-btn"></button>
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
+      <div id="winOverlay" class="overlay hidden">
+        <div class="modal" style="max-width:470px;">
+          <h1><span id="winTrophyIcon"></span><span id="winTitle"></span></h1>
+          <p id="winDesc"></p>
+          <div class="stats-summary">
+            <div class="summary-item">
+              <div class="summary-val" id="winDeaths">0</div>
+              <div class="summary-lbl" id="winDeathsLbl"></div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-val" id="winTime">00:00</div>
+              <div class="summary-lbl" id="winTimeLbl"></div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-val" id="winBest">-</div>
+              <div class="summary-lbl" id="winBestLbl"></div>
+            </div>
+          </div>
+          <button type="button" id="playAgainBtn" class="primary-btn"></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div id="levelHint"></div>
+      <div class="controls-hint" id="controlsHint"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

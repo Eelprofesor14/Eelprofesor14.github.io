@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Encore Defense</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231d4ed8'/><path d='M16 5l3.2 6.8 7.5 1-5.5 5.2 1.4 7.4L16 21.8l-6.6 3.6 1.4-7.4L5.3 12.8l7.5-1L16 5z' fill='%23facc15'/></svg>" />
+  
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app" id="appRoot">
+    <!-- Top HUD -->
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="brand-badge">
+          <span class="brand-icon" id="brandIcon"></span>
+          <span class="brand-text" id="brandTitle">Encore Defense</span>
+          <span id="factionBadge" class="faction-pill blue">Sonic Blue</span>
+        </div>
+        <div class="stat-box stat-votes">
+          <span id="votesIcon"></span>
+          <span id="votesDisplay">175</span>
+        </div>
+        <div class="wave-bar-wrap">
+          <span id="waveText">S1 · Wave 1/5</span>
+          <div class="wave-track"><div id="waveFill" class="wave-fill"></div></div>
+        </div>
+        <div class="stat-box">
+          <span id="scoreIcon"></span>
+          <span id="scoreDisplay">0</span>
+        </div>
+        <div class="stat-box stat-best">
+          <span id="bestIcon"></span>
+          <span id="bestDisplay">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <button id="ultBtn" class="btn" disabled></button>
+        <button id="autoVoteBtn" class="btn"></button>
+        <button id="speedBtn" class="btn"></button>
+        <button id="pauseBtn" class="btn"></button>
+        <button id="muteBtn" class="btn"></button>
+        <button id="langBtn" class="btn"></button>
+        <button id="menuBtn" class="btn"></button>
+      </div>
+    </div>
+
+    <!-- Unit Selection Deck -->
+    <div class="deck-bar" id="deckBar"></div>
+
+    <!-- Main Game Canvas Stage -->
+    <div class="stage-wrap" id="stageWrap">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="bossHud" class="boss-hud">
+        <div class="boss-hud-top">
+          <span id="bossHudTitle">MEGA HEADLINER (BOSS)</span>
+          <span id="bossHpText">100%</span>
+        </div>
+        <div class="boss-track"><div id="bossFill" class="boss-fill"></div></div>
+      </div>
+
+      <div id="waveBanner" class="wave-banner"></div>
+      <div id="onboardPill" class="onboard-pill hidden"></div>
+
+      <!-- Start / Team & Venue Selection Overlay -->
+      <div id="startOverlay" class="overlay">
+        <div class="modal">
+          <h1 id="startTitle">Encore Defense</h1>
+          <p id="startSubtitle"></p>
+
+          <div class="section-label" id="teamSectionLabel"></div>
+          <div class="faction-grid">
+            <button type="button" class="faction-choice blue selected" id="chooseBlue">
+              <div class="faction-emoji" id="blueTeamIcon"></div>
+              <div>
+                <div class="faction-title" id="blueTeamTitle">Sonic Blue</div>
+                <div class="faction-sub" id="blueTeamSub"></div>
+              </div>
+            </button>
+            <button type="button" class="faction-choice red" id="chooseRed">
+              <div class="faction-emoji" id="redTeamIcon"></div>
+              <div>
+                <div class="faction-title" id="redTeamTitle">Crimson Beat</div>
+                <div class="faction-sub" id="redTeamSub"></div>
+              </div>
+            </button>
+          </div>
+
+          <div class="section-label" id="stageSectionLabel"></div>
+          <div class="stage-grid">
+            <button type="button" class="stage-choice selected" data-stage="plaza" id="stagePlaza">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+            <button type="button" class="stage-choice" data-stage="night" id="stageNight">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+            <button type="button" class="stage-choice" data-stage="storm" id="stageStorm">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+            <button type="button" class="stage-choice" data-stage="studio" id="stageStudio">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+            <button type="button" class="stage-choice" data-stage="gala" id="stageGala">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+            <button type="button" class="stage-choice" data-stage="ballot" id="stageBallot">
+              <span class="s-lvl"></span>
+              <span class="s-title"></span>
+              <span class="s-sub"></span>
+            </button>
+          </div>
+
+          <button type="button" id="startBtn" class="primary-btn"></button>
+          <div class="legal-note" id="tipLegalNote"></div>
+        </div>
+      </div>
+
+      <!-- Pause Overlay -->
+      <div id="pauseOverlay" class="overlay hidden">
+        <div class="modal" style="max-width:380px;">
+          <h1 id="pauseTitle">Intermission</h1>
+          <p id="pauseDesc"></p>
+          <button type="button" id="resumeBtn" class="primary-btn" style="margin-bottom:8px;"></button>
+          <button type="button" id="pauseRestartBtn" class="btn" style="width:100%;justify-content:center;padding:10px;"></button>
+        </div>
+      </div>
+
+      <!-- End Overlay -->
+      <div id="endOverlay" class="overlay hidden">
+        <div class="modal" style="max-width:450px;">
+          <h1 id="endTitle"></h1>
+          <p id="endDesc"></p>
+          <div class="stats-summary">
+            <div class="summary-item">
+              <div class="summary-val" id="endScore">0</div>
+              <div class="summary-lbl" id="endScoreLbl"></div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-val" id="endWave">1/5</div>
+              <div class="summary-lbl" id="endWaveLbl"></div>
+            </div>
+            <div class="summary-item">
+              <div class="summary-val" id="endDefeated">0</div>
+              <div class="summary-lbl" id="endDefeatedLbl"></div>
+            </div>
+          </div>
+          <button type="button" id="nextLevelBtn" class="primary-btn" style="display:none;margin-bottom:8px;"></button>
+          <button type="button" id="endlessBtn" class="secondary-btn" style="display:none;"></button>
+          <button type="button" id="reviveBtn" class="reward-btn" style="display:none;"></button>
+          <button type="button" id="playAgainBtn" class="primary-btn" style="margin-bottom:8px;"></button>
+          <button type="button" id="endMenuBtn" class="btn" style="width:100%;justify-content:center;padding:9px;"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Tips -->
+    <div class="tip-bar">
+      <div id="unitDesc"></div>
+      <div class="tip-shortcut" id="tipShortcut"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
