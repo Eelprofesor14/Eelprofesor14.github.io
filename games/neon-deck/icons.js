@@ -1,0 +1,43 @@
+const svg = (inner, vb = '0 0 24 24') =>
+  `<svg viewBox="${vb}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+
+export const ICONS = {
+  deck: svg('<rect x="4" y="4" width="12" height="16" rx="2"/><path d="M8 2h10a2 2 0 0 1 2 2v14"/>'),
+  spark: svg('<path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/>'),
+  book: svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'),
+  trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a2 2 0 0 0 0 4h3M17 6h3a2 2 0 0 1 0 4h-3"/>'),
+  codex: svg('<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8"/>'),
+  speed: svg('<polygon points="5 4 14 12 5 20 5 4"/><polygon points="13 4 21 12 13 20 13 4"/>'),
+  audioOn: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/>'),
+  audioOff: svg('<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>'),
+  pause: svg('<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>'),
+  play: svg('<polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/>'),
+  restart: svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'),
+  globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
+  shop: svg('<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>'),
+  coin: svg('<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 9.5c0-1.4-1.3-2.5-3-2.5s-3 1.1-3 2.5 1.3 2 3 2.5 3 1.1 3 2.5-1.3 2.5-3 2.5-3-1.1-3-2.5"/>'),
+  flame: svg('<path d="M12 2c1.5 3 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1-4.5 2.5-6.5.5 1.5 1.5 2 2.5 2-.5-2 0-4 0-5.5z"/>'),
+  dice: svg('<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>'),
+  bolt: svg('<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" fill="currentColor" stroke="none"/>'),
+  crown: svg('<path d="M3 18h18l-2-10-4 4-3-6-3 6-4-4-2 10z"/>'),
+  shield: svg('<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'),
+  eye: svg('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'),
+  scissors: svg('<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>'),
+  scale: svg('<path d="M12 3v18M5 8h14M5 8l-2 6h4l-2-6zM19 8l-2 6h4l-2-6z"/>'),
+  wall: svg('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 16h18M9 4v6M15 10v6M9 16v4"/>'),
+  prism: svg('<polygon points="12 3 21 19 3 19 12 3"/>'),
+  star: svg('<polygon points="12 2 15.1 8.6 22 9.3 16.8 14 18.2 21 12 17.5 5.8 21 7.2 14 2 9.3 8.9 8.6" fill="currentColor" stroke="none"/>'),
+  gem: svg('<polygon points="6 3 18 3 22 9 12 21 2 9 6 3"/>'),
+  target: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/>'),
+  lock: svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'),
+  tv: svg('<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M8 2l4 4 4-4"/>'),
+  compass: svg('<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/>'),
+  chevL: svg('<polyline points="15 18 9 12 15 6"/>'),
+  chevR: svg('<polyline points="9 18 15 12 9 6"/>'),
+  planet: svg('<circle cx="12" cy="12" r="6"/><ellipse cx="12" cy="12" rx="11" ry="3.8" transform="rotate(-20 12 12)"/>'),
+  // Card Suit SVGs (solid fill, zero OS emoji variations)
+  suitS: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C7 8 4 11.5 4 14.5A4.5 4.5 0 0 0 8.5 19c1.4 0 2.5-.6 3.1-1.5L10.3 22h3.4l-1.3-4.5c.6.9 1.7 1.5 3.1 1.5a4.5 4.5 0 0 0 4.5-4.5C20 11.5 17 8 12 2z"/></svg>',
+  suitH: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5A5.5 5.5 0 0 1 7.5 3c1.74 0 3.41.81 4.5 2.09A6 6 0 0 1 16.5 3 5.5 5.5 0 0 1 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+  suitD: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 21 12 12 22 3 12"/></svg>',
+  suitC: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a4.2 4.2 0 0 0-3.4 6.7A4.2 4.2 0 0 0 4 13.8a4.2 4.2 0 0 0 6.5 3.5L9.6 22h4.8l-.9-4.7A4.2 4.2 0 0 0 20 13.8a4.2 4.2 0 0 0-4.6-4.1A4.2 4.2 0 0 0 12 3z"/></svg>'
+};

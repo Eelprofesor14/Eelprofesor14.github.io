@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Cosmo Merge</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='%2360a5fa'/%3E%3Cellipse cx='32' cy='32' rx='30' ry='9' fill='none' stroke='%23fde047' stroke-width='4' transform='rotate(-18 32 32)'/%3E%3C/svg%3E" />
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="space-bg"></div>
+  <div class="stars-layer"></div>
+
+  <div class="app">
+    <header class="hud">
+      <div class="brand-mini">
+        <span class="brand-badge" data-icon="planet"></span>
+        <span id="hudTitle">Cosmo Merge</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="stat-pill" title="Score">
+          <span class="icon" data-icon="trophy"></span>
+          <span id="scoreVal">0</span>
+        </div>
+        <div class="stat-pill" title="Best">
+          <span class="icon" data-icon="gem"></span>
+          <span id="bestVal">0</span>
+        </div>
+        <div class="stat-pill gold" title="Stars">
+          <span class="icon" data-icon="star"></span>
+          <span id="coinsVal">0</span>
+        </div>
+        <div class="stat-pill" id="timerPill" style="display:none">
+          <span class="icon" data-icon="clock"></span>
+          <span id="timerVal">2:00</span>
+        </div>
+        <div class="stat-pill fever-pill" id="feverPill">
+          <span class="icon" data-icon="flame"></span>
+          <div class="fever-bar"><div class="fever-fill" id="feverFill"></div></div>
+          <span id="feverTxt">Fever</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="btn" id="btnLang" type="button">
+          <span class="icon" data-icon="globe"></span>
+          <span id="langTxt">EN</span>
+        </button>
+        <button class="btn" id="btnAudio" type="button">
+          <span class="icon" id="audioIco" data-icon="audioOn"></span>
+          <span class="btn-lbl" id="audioTxt">Audio</span>
+        </button>
+        <button class="btn" id="btnShopHud" type="button">
+          <span class="icon" data-icon="shop"></span>
+          <span class="btn-lbl" id="shopHudTxt">Shop</span>
+        </button>
+        <button class="btn" id="btnPause" type="button">
+          <span class="icon" id="pauseIco" data-icon="pause"></span>
+          <span class="btn-lbl" id="pauseTxt">Pause</span>
+        </button>
+        <button class="btn" id="btnRestartHud" type="button">
+          <span class="icon" data-icon="restart"></span>
+          <span class="btn-lbl" id="restartHudTxt">Restart</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <!-- Left Sidebar (Desktop) -->
+      <aside class="side-col">
+        <section class="card">
+          <div class="card-title"><span class="icon" data-icon="swap"></span><span id="queueTitle">Next &amp; Hold</span></div>
+          <div class="slot-grid">
+            <div class="slot-box">
+              <span class="slot-lbl" id="nextLbl">Next</span>
+              <canvas id="nextCanvas" width="64" height="64"></canvas>
+              <span class="slot-name" id="nextName">-</span>
+            </div>
+            <div class="slot-box clickable" id="holdSlotBox">
+              <span class="slot-lbl" id="holdLbl">Hold</span>
+              <canvas id="holdCanvas" width="64" height="64"></canvas>
+              <span class="slot-name" id="holdName">Empty</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="icon" data-icon="bolt"></span><span id="powersTitle">Cosmic Powers</span></div>
+          <div class="power-list">
+            <button class="power-btn" id="pwrShake" type="button">
+              <div class="power-left">
+                <span class="power-ico" data-icon="shake"></span>
+                <div>
+                  <div class="power-name" id="shakeName">Shake</div>
+                  <div class="power-sub" id="shakeSub">Key Q · Settle</div>
+                </div>
+              </div>
+              <span class="power-cnt" id="cntShake">2</span>
+            </button>
+
+            <button class="power-btn" id="pwrDestroy" type="button">
+              <div class="power-left">
+                <span class="power-ico" data-icon="zap"></span>
+                <div>
+                  <div class="power-name" id="destroyName">Zap Beam</div>
+                  <div class="power-sub" id="destroySub">Key W · 1 planet</div>
+                </div>
+              </div>
+              <span class="power-cnt" id="cntDestroy">2</span>
+            </button>
+
+            <button class="power-btn" id="pwrEvolve" type="button">
+              <div class="power-left">
+                <span class="power-ico" data-icon="up"></span>
+                <div>
+                  <div class="power-name" id="evolveName">Evolve</div>
+                  <div class="power-sub" id="evolveSub">Key E · +1 tier</div>
+                </div>
+              </div>
+              <span class="power-cnt" id="cntEvolve">1</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="icon" data-icon="target"></span><span id="missionTitle">Active Mission</span></div>
+          <div class="mission-text" id="missionText">-</div>
+          <div class="mission-reward" id="missionReward"></div>
+        </section>
+      </aside>
+
+      <!-- Center Chamber -->
+      <section class="board-col">
+        <div class="mobile-bar" id="mobileBar">
+          <div class="mob-group">
+            <div class="mob-mini-slot" title="Next">
+              <canvas id="mobNextCanvas" width="32" height="32"></canvas>
+              <span id="mobNextLbl">Next</span>
+            </div>
+            <button class="mob-mini-slot" id="mobHoldBtn" type="button">
+              <canvas id="mobHoldCanvas" width="32" height="32"></canvas>
+              <span id="mobSwapTxt">Hold</span>
+            </button>
+          </div>
+          <div class="mob-group">
+            <button class="mob-btn" id="mobShakeBtn" type="button">
+              <span class="icon" data-icon="shake"></span>
+              <span id="mobShakeTxt">Shake</span>
+              <span id="mobCntShake">2</span>
+            </button>
+            <button class="mob-btn" id="mobDestroyBtn" type="button">
+              <span class="icon" data-icon="zap"></span>
+              <span id="mobDestroyTxt">Zap</span>
+              <span id="mobCntDestroy">2</span>
+            </button>
+            <button class="mob-btn" id="mobEvolveBtn" type="button">
+              <span class="icon" data-icon="up"></span>
+              <span id="mobEvolveTxt">Evolve</span>
+              <span id="mobCntEvolve">1</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="board-stage" id="boardStage">
+          <div class="canvas-frame" id="canvasFrame">
+            <canvas id="gameCanvas" width="520" height="640"></canvas>
+            <div class="toast" id="toastEl"></div>
+            <div class="danger-badge" id="dangerBadge">
+              <span class="icon" data-icon="flame"></span>
+              <span id="dangerTxt"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-bar">
+          <span class="desktop-only" id="tipDesktop">Keys: Left/Right move · Space drop · C hold · Q/W/E powers · P pause</span>
+          <span class="touch-only" id="tipTouch">Drag across the chamber and release to drop a planet!</span>
+        </div>
+      </section>
+
+      <!-- Right Sidebar (Desktop) -->
+      <aside class="side-col">
+        <section class="card evo-card">
+          <div class="card-title"><span class="icon" data-icon="planet"></span><span id="evoTitle">Evolution (11 Tiers)</span></div>
+          <div class="evo-list" id="evoList"></div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <!-- START / MODE MENU OVERLAY -->
+  <div class="overlay" id="menuOverlay">
+    <div class="modal">
+      <h1><span class="icon" data-icon="planet"></span><span id="menuTitle">Cosmo Merge</span></h1>
+      <p id="menuSubtitle"></p>
+      <div class="mode-grid" id="modeGrid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnStart" type="button">
+          <span class="icon" data-icon="play"></span>
+          <span id="startBtnTxt">START COSMIC MERGE</span>
+        </button>
+        <div class="modal-row">
+          <button class="btn" id="btnShopMenu" type="button">
+            <span class="icon" data-icon="shop"></span>
+            <span id="shopMenuTxt">Shop</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP OVERLAY -->
+  <div class="overlay hidden" id="shopOverlay">
+    <div class="modal">
+      <h2><span class="icon" data-icon="shop"></span><span id="shopTitle">Cosmic Shop</span></h2>
+      <p id="shopDesc"></p>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btnBuyPowers" type="button">
+          <span class="icon" data-icon="bolt"></span>
+          <span id="buyPowersTxt"></span>
+        </button>
+        <button class="btn btn-primary" id="btnAdStars" type="button">
+          <span class="icon" data-icon="star"></span>
+          <span id="adStarsTxt"></span>
+        </button>
+        <button class="btn" id="btnCloseShop" type="button">
+          <span id="closeShopTxt">Back to Game</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div class="overlay hidden" id="pauseOverlay">
+    <div class="modal">
+      <h2><span class="icon" data-icon="pause"></span><span id="pauseTitle">Paused</span></h2>
+      <p id="pauseDesc"></p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btnResume" type="button">
+          <span class="icon" data-icon="play"></span>
+          <span id="resumeBtnTxt">RESUME</span>
+        </button>
+        <div class="modal-row">
+          <button class="btn" id="btnPauseRestart" type="button">
+            <span class="icon" data-icon="restart"></span>
+            <span id="pauseRestartTxt">Restart</span>
+          </button>
+          <button class="btn" id="btnPauseMenu" type="button">
+            <span class="icon" data-icon="gear"></span>
+            <span id="pauseMenuTxt">Change Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME OVER OVERLAY -->
+  <div class="overlay hidden" id="overOverlay">
+    <div class="modal">
+      <h2><span class="icon" data-icon="flame"></span><span id="endTitle">Chamber Overloaded!</span></h2>
+      <p id="endDesc"></p>
+      <div class="end-stats">
+        <div class="end-stat">
+          <span class="end-val" id="endScore">0</span>
+          <span class="end-lbl" id="endScoreLbl">Score</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-val" id="endBest">0</span>
+          <span class="end-lbl" id="endBestLbl">Best</span>
+        </div>
+        <div class="end-stat">
+          <span class="end-val" id="endTier">-</span>
+          <span class="end-lbl" id="endMaxTierLbl">Highest Tier</span>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-gold" id="btnRevive" type="button">
+          <span class="icon" data-icon="bolt"></span>
+          <span id="reviveBtnTxt"></span>
+        </button>
+        <button class="btn btn-primary" id="btnPlayAgain" type="button">
+          <span class="icon" data-icon="restart"></span>
+          <span id="playAgainTxt">PLAY AGAIN</span>
+        </button>
+        <button class="btn" id="btnOverMenu" type="button">
+          <span class="icon" data-icon="gear"></span>
+          <span id="overModesTxt">Modes</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
