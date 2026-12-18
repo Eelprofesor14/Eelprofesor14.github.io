@@ -174,6 +174,12 @@ const state = {
   mode: 'classic',
   screen: 'menu', // 'menu' | 'playing' | 'paused' | 'over'
   shopOpen: false,
+  isAdPlaying: false,
+  isSdkPaused: false,
+  isSdkMuted: false,
+  isUserMuted: false,
+  isUserPaused: false,
+  isHidden: false,
   bestScore: 0,
   coins: 40,
   discovered: [0, 1, 2, 3, 4],
@@ -209,7 +215,6 @@ const state = {
   pulseTimer: 9,
   shakeAmt: 0,
   flashAlpha: 0,
-  userMuted: false,
   toastTimer: 0,
   bgStars: Array.from({ length: 58 }, () => ({
     x: Math.random() * W,
@@ -252,7 +257,7 @@ function showToast(msg, dur = 2.0) {
 }
 
 function syncAudioUi() {
-  const muted = state.userMuted;
+  const muted = state.isUserMuted || state.isSdkMuted;
   el.audioIco.innerHTML = muted ? ICONS.audioOff : ICONS.audioOn;
   el.audioTxt.textContent = muted ? t().audioOff : t().audioOn;
 }
@@ -514,12 +519,17 @@ function renderEndCopy() {
 }
 
 function updateOverlays() {
+  const showPauseOverlay =
+    state.screen === 'paused' &&
+    state.isUserPaused &&
+    !state.isAdPlaying &&
+    !state.isSdkPaused;
   el.menuOverlay.classList.toggle('hidden', state.screen !== 'menu');
-  el.pauseOverlay.classList.toggle('hidden', state.screen !== 'paused');
+  el.pauseOverlay.classList.toggle('hidden', !showPauseOverlay);
   el.overOverlay.classList.toggle('hidden', state.screen !== 'over');
   el.shopOverlay.classList.toggle('hidden', !state.shopOpen);
-  el.pauseTxt.textContent = state.screen === 'paused' ? t().resumeHudBtn : t().pauseBtn;
-  el.pauseIco.innerHTML = state.screen === 'paused' ? ICONS.play : ICONS.pause;
+  el.pauseTxt.textContent = showPauseOverlay ? t().resumeHudBtn : t().pauseBtn;
+  el.pauseIco.innerHTML = showPauseOverlay ? ICONS.play : ICONS.pause;
 }
 
 function resizeCanvas() {
@@ -603,6 +613,8 @@ function startNewRun() {
   state.activePowerMode = null;
   state.powers = { shake: 2, destroy: 2, evolve: 1 };
   state.blitzLeft = MODE_CONFIG[state.mode].timed;
+  state.isUserPaused = false;
+  state.isSdkPaused = false;
   state.screen = 'playing';
   state.shopOpen = false;
   lastRunStars = 0;
@@ -651,8 +663,12 @@ function finishGame(reason) {
   updateOverlays();
 }
 
+function isGameplayBlocked() {
+  return state.isAdPlaying || state.isSdkPaused || state.isUserPaused || state.isHidden;
+}
+
 function dropCurrentPlanet() {
-  if (state.screen !== 'playing' || state.dropCooldown > 0 || state.activePowerMode) return;
+  if (state.screen !== 'playing' || isGameplayBlocked() || state.dropCooldown > 0 || state.activePowerMode) return;
   const def = TIER_DEFS[state.currentTier];
   const minX = WALL_L + def.r + 2;
   const maxX = WALL_R - def.r - 2;
@@ -684,7 +700,7 @@ function dropCurrentPlanet() {
 }
 
 function swapHold() {
-  if (state.screen !== 'playing' || state.holdUsedThisTurn) return;
+  if (state.screen !== 'playing' || isGameplayBlocked() || state.holdUsedThisTurn) return;
   if (state.holdTier === null) {
     state.holdTier = state.currentTier;
     state.currentTier = state.nextTier;
@@ -701,7 +717,7 @@ function swapHold() {
 }
 
 function useShakePower() {
-  if (state.screen !== 'playing' || state.powers.shake <= 0 || state.planets.length === 0) return;
+  if (state.screen !== 'playing' || isGameplayBlocked() || state.powers.shake <= 0 || state.planets.length === 0) return;
   state.powers.shake -= 1;
   state.activePowerMode = null;
   state.shakeAmt = 14;
@@ -716,7 +732,7 @@ function useShakePower() {
 }
 
 function togglePowerTarget(kind) {
-  if (state.screen !== 'playing') return;
+  if (state.screen !== 'playing' || isGameplayBlocked()) return;
   if (state.powers[kind] <= 0 || state.planets.length === 0) return;
   state.activePowerMode = state.activePowerMode === kind ? null : kind;
   sound.play('click', 0.6);
@@ -1340,6 +1356,7 @@ function findPlanetAt(x, y) {
 
 function bindEvents() {
   el.canvas.addEventListener('pointerdown', (ev) => {
+    if (isGameplayBlocked()) return;
     setTouchMode(ev.pointerType === 'touch');
     sound.unlock();
     if (state.screen !== 'playing') return;
@@ -1357,7 +1374,7 @@ function bindEvents() {
   });
 
   el.canvas.addEventListener('pointermove', (ev) => {
-    if (state.screen !== 'playing') return;
+    if (state.screen !== 'playing' || isGameplayBlocked()) return;
     const pos = pointerToBoard(ev);
     state.aimX = pos.x;
     if (state.activePowerMode) {
@@ -1369,7 +1386,7 @@ function bindEvents() {
   });
 
   el.canvas.addEventListener('pointerup', (ev) => {
-    if (state.screen !== 'playing' || state.activePowerMode) return;
+    if (state.screen !== 'playing' || isGameplayBlocked() || state.activePowerMode) return;
     if (ev.pointerType === 'touch') {
       const pos = pointerToBoard(ev);
       state.aimX = pos.x;
@@ -1378,6 +1395,12 @@ function bindEvents() {
   });
 
   window.addEventListener('keydown', (ev) => {
+    if (isGameplayBlocked()) {
+      if ((ev.key === 'p' || ev.key === 'P') && state.isUserPaused && !state.isAdPlaying && !state.isSdkPaused) {
+        togglePause();
+      }
+      return;
+    }
     if (ev.key === 'ArrowLeft' || ev.key === 'a' || ev.key === 'A') state.keys.left = true;
     if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') state.keys.right = true;
     if (ev.key === ' ' || ev.key === 'ArrowDown' || ev.key === 'Enter') {
@@ -1413,10 +1436,10 @@ function bindEvents() {
 
   el.btnAudio.addEventListener('click', () => {
     sound.unlock();
-    state.userMuted = !state.userMuted;
-    sound.setUserMuted(state.userMuted);
+    state.isUserMuted = !state.isUserMuted;
+    sound.setUserMuted(state.isUserMuted);
     syncAudioUi();
-    if (!state.userMuted) sound.play('click', 0.65);
+    if (!state.isUserMuted && !state.isSdkMuted) sound.play('click', 0.65);
   });
 
   const openShop = () => {
@@ -1450,14 +1473,18 @@ function bindEvents() {
   });
 
   el.btnAdStars.addEventListener('click', async () => {
-    if (!platform) return;
+    if (!platform || state.isAdPlaying) return;
     const ok = await platform.showRewarded('shop_stars');
+    state.isUserPaused = false;
+    state.isSdkPaused = false;
+    if (state.screen === 'paused') state.screen = 'playing';
     if (ok) {
       state.coins += 60;
       saveProgress();
       renderSlotsAndHud();
       showToast(t().toastStarsAd);
     }
+    updateOverlays();
   });
 
   el.btnPause.addEventListener('click', togglePause);
@@ -1473,9 +1500,14 @@ function bindEvents() {
   el.btnOverMenu.addEventListener('click', () => restartWithAd(true));
 
   el.btnRevive.addEventListener('click', async () => {
-    if (!platform || state.secondChanceUsed) return;
+    if (!platform || state.secondChanceUsed || state.isAdPlaying) return;
     const ok = await platform.showRewarded('second_chance');
-    if (!ok) return;
+    state.isUserPaused = false;
+    state.isSdkPaused = false;
+    if (!ok) {
+      updateOverlays();
+      return;
+    }
     state.secondChanceUsed = true;
     // Clear top planets above Y=300 (or highest 45%)
     const sorted = [...state.planets].sort((a, b) => a.y - b.y);
@@ -1509,13 +1541,50 @@ function bindEvents() {
   if (typeof ResizeObserver === 'function') {
     new ResizeObserver(resizeCanvas).observe(el.boardStage);
   }
+
+  document.addEventListener('visibilitychange', () => {
+    const hidden = Boolean(document.hidden);
+    state.isHidden = hidden;
+    state.keys.left = false;
+    state.keys.right = false;
+    sound.setHiddenMuted(hidden);
+  });
+
+  window.addEventListener('pagehide', () => {
+    state.isHidden = true;
+    state.keys.left = false;
+    state.keys.right = false;
+    sound.setHiddenMuted(true);
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) {
+      state.isHidden = false;
+      sound.setHiddenMuted(false);
+    }
+  });
+
+  window.addEventListener('blur', () => {
+    state.keys.left = false;
+    state.keys.right = false;
+  });
+
+  window.addEventListener('focus', () => {
+    if (!document.hidden) {
+      state.isHidden = false;
+      sound.setHiddenMuted(false);
+    }
+  });
 }
 
 function togglePause() {
+  if (state.isAdPlaying || state.isSdkPaused) return;
   if (state.screen === 'playing') {
+    state.isUserPaused = true;
     state.screen = 'paused';
     updateOverlays();
   } else if (state.screen === 'paused') {
+    state.isUserPaused = false;
     state.screen = 'playing';
     updateOverlays();
   }
@@ -1526,38 +1595,42 @@ function loop(ts) {
   const dt = Math.min(0.033, Math.max(0.001, (ts - lastTs) / 1000));
   lastTs = ts;
 
-  if (state.toastTimer > 0) {
-    state.toastTimer -= dt;
-    if (state.toastTimer <= 0) el.toastEl.classList.remove('show');
-  }
+  const frozen = state.isAdPlaying || state.isSdkPaused || state.isUserPaused || state.isHidden;
 
-  if (state.shakeAmt > 0) state.shakeAmt = Math.max(0, state.shakeAmt - dt * 38);
-  if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 2.2);
+  if (!frozen) {
+    if (state.toastTimer > 0) {
+      state.toastTimer -= dt;
+      if (state.toastTimer <= 0) el.toastEl.classList.remove('show');
+    }
 
-  for (let i = state.particles.length - 1; i >= 0; i--) {
-    const pt = state.particles[i];
-    pt.x += pt.vx * dt;
-    pt.y += pt.vy * dt;
-    pt.vx *= 0.96;
-    pt.vy *= 0.96;
-    pt.life -= dt;
-    if (pt.life <= 0) state.particles.splice(i, 1);
-  }
-  for (let i = state.rings.length - 1; i >= 0; i--) {
-    state.rings[i].life -= dt;
-    if (state.rings[i].life <= 0) state.rings.splice(i, 1);
-  }
-  for (let i = state.floatTexts.length - 1; i >= 0; i--) {
-    state.floatTexts[i].y -= 34 * dt;
-    state.floatTexts[i].life -= dt;
-    if (state.floatTexts[i].life <= 0) state.floatTexts.splice(i, 1);
-  }
+    if (state.shakeAmt > 0) state.shakeAmt = Math.max(0, state.shakeAmt - dt * 38);
+    if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 2.2);
 
-  if (state.screen === 'playing' && !state.shopOpen) {
-    if (state.keys.left) state.aimX -= 310 * dt;
-    if (state.keys.right) state.aimX += 310 * dt;
-    stepPhysics(dt);
-    if (state.mode === 'blitz' || state.feverTimer > 0) renderSlotsAndHud();
+    for (let i = state.particles.length - 1; i >= 0; i--) {
+      const pt = state.particles[i];
+      pt.x += pt.vx * dt;
+      pt.y += pt.vy * dt;
+      pt.vx *= 0.96;
+      pt.vy *= 0.96;
+      pt.life -= dt;
+      if (pt.life <= 0) state.particles.splice(i, 1);
+    }
+    for (let i = state.rings.length - 1; i >= 0; i--) {
+      state.rings[i].life -= dt;
+      if (state.rings[i].life <= 0) state.rings.splice(i, 1);
+    }
+    for (let i = state.floatTexts.length - 1; i >= 0; i--) {
+      state.floatTexts[i].y -= 34 * dt;
+      state.floatTexts[i].life -= dt;
+      if (state.floatTexts[i].life <= 0) state.floatTexts.splice(i, 1);
+    }
+
+    if (state.screen === 'playing' && !state.shopOpen) {
+      if (state.keys.left) state.aimX -= 310 * dt;
+      if (state.keys.right) state.aimX += 310 * dt;
+      stepPhysics(dt);
+      if (state.mode === 'blitz' || state.feverTimer > 0) renderSlotsAndHud();
+    }
   }
 
   renderCanvas(ts / 1000);
@@ -1570,23 +1643,49 @@ async function boot() {
 
   platform = createPlatformAdapter({
     onAudioState(enabled) {
-      sound.setPlatformMuted(!enabled);
+      state.isSdkMuted = !enabled;
+      if (enabled && !document.hidden) {
+        state.isHidden = false;
+        sound.setHiddenMuted(false);
+      }
+      sound.setSdkMuted(state.isSdkMuted);
+      syncAudioUi();
     },
     onPauseState(paused) {
-      if (paused && state.screen === 'playing') {
-        state.screen = 'paused';
-        updateOverlays();
+      state.isSdkPaused = Boolean(paused);
+      state.keys.left = false;
+      state.keys.right = false;
+      sound.setSdkPaused(state.isSdkPaused);
+      if (!state.isSdkPaused && !state.isAdPlaying) {
+        state.isUserPaused = false;
+        if (!document.hidden) {
+          state.isHidden = false;
+          sound.setHiddenMuted(false);
+        }
+        if (state.screen === 'paused') state.screen = 'playing';
       }
+      updateOverlays();
     },
     onVisibilityState(visible) {
+      state.isHidden = !visible;
       sound.setHiddenMuted(!visible);
     },
     onAdState(active) {
-      sound.setAdMuted(active);
-      if (active && state.screen === 'playing') {
-        state.screen = 'paused';
-        updateOverlays();
+      state.isAdPlaying = Boolean(active);
+      state.keys.left = false;
+      state.keys.right = false;
+      sound.setAdPlaying(state.isAdPlaying);
+      if (!state.isAdPlaying) {
+        state.isSdkPaused = false;
+        state.isUserPaused = false;
+        sound.setSdkPaused(false);
+        if (!document.hidden) {
+          state.isHidden = false;
+          sound.setHiddenMuted(false);
+        }
+        if (state.screen === 'paused') state.screen = 'playing';
       }
+      updateOverlays();
     },
     onResize: resizeCanvas
   });
@@ -1603,7 +1702,9 @@ async function boot() {
   state.ownedThemes = Array.isArray(initData.ownedThemes) && initData.ownedThemes.length ? initData.ownedThemes : ['nebula'];
   state.activeTheme = state.ownedThemes.includes(initData.activeTheme) ? initData.activeTheme : 'nebula';
 
-  sound.setPlatformMuted(!initData.isAudioEnabled);
+  state.isSdkMuted = !initData.isAudioEnabled;
+  sound.setSdkMuted(state.isSdkMuted);
+  syncAudioUi();
   const touchCapable = !initData.isDesktop || ('ontouchstart' in window && navigator.maxTouchPoints > 0 && window.innerWidth <= 980);
   setTouchMode(touchCapable);
 

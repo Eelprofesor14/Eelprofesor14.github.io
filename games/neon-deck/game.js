@@ -140,12 +140,36 @@ let lang = 'en';
 let isTouch = false;
 let fastMode = false;
 let userMuted = false;
+let isSdkMuted = false;
+let isSdkPaused = false;
+let isAdPlaying = false;
+let isHidden = false;
 let chosenDeck = 'neon';
 let chosenMode = 'campaign';
 let bestRecord = 0;
 let unlockedSynergies = new Set();
 let gamesPlayed = 0;
 let paused = false;
+
+function isGameplayBlocked() {
+  return isAdPlaying || isSdkPaused || paused || isHidden;
+}
+
+function syncAudioBtnUi() {
+  const muted = userMuted || isSdkMuted;
+  const ico = document.getElementById('audioIco');
+  const txt = document.getElementById('audioBtnTxt');
+  if (ico) ico.innerHTML = muted ? ICONS.audioOff : ICONS.audioOn;
+  if (txt) txt.textContent = muted ? tr().audioOff : tr().audioOn;
+}
+
+function syncPauseOverlayUi() {
+  const showPause = paused && !isAdPlaying && !isSdkPaused;
+  const ov = document.getElementById('pauseOverlay');
+  const txt = document.getElementById('pauseBtnTxt');
+  if (ov) ov.classList.toggle('show', showPause);
+  if (txt) txt.textContent = showPause ? tr().resumeBtn : tr().pauseBtn;
+}
 let endVictory = false;
 let currentGuideTab = 'hands';
 let lastCashInfo = null;
@@ -199,35 +223,37 @@ function spawnBurst(x, y, color, count = 24) {
 }
 
 function animLoop() {
-  bgCtx.clearRect(0, 0, cw, ch);
-  for (const o of bgOrbs) {
-    o.x = (o.x + o.vx + 1) % 1;
-    o.y = (o.y + o.vy + 1) % 1;
-    const gx = o.x * cw;
-    const gy = o.y * ch;
-    const g = bgCtx.createRadialGradient(gx, gy, 0, gx, gy, o.r);
-    g.addColorStop(0, `hsla(${o.hue}, 85%, 55%, 0.09)`);
-    g.addColorStop(1, `hsla(${o.hue}, 85%, 55%, 0)`);
-    bgCtx.fillStyle = g;
-    bgCtx.beginPath();
-    bgCtx.arc(gx, gy, o.r, 0, Math.PI * 2);
-    bgCtx.fill();
+  if (!isGameplayBlocked()) {
+    bgCtx.clearRect(0, 0, cw, ch);
+    for (const o of bgOrbs) {
+      o.x = (o.x + o.vx + 1) % 1;
+      o.y = (o.y + o.vy + 1) % 1;
+      const gx = o.x * cw;
+      const gy = o.y * ch;
+      const g = bgCtx.createRadialGradient(gx, gy, 0, gx, gy, o.r);
+      g.addColorStop(0, `hsla(${o.hue}, 85%, 55%, 0.09)`);
+      g.addColorStop(1, `hsla(${o.hue}, 85%, 55%, 0)`);
+      bgCtx.fillStyle = g;
+      bgCtx.beginPath();
+      bgCtx.arc(gx, gy, o.r, 0, Math.PI * 2);
+      bgCtx.fill();
+    }
+    fxCtx.clearRect(0, 0, cw, ch);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.14;
+      p.life -= p.decay;
+      if (p.life <= 0) { particles.splice(i, 1); continue; }
+      fxCtx.globalAlpha = p.life;
+      fxCtx.fillStyle = p.color;
+      fxCtx.beginPath();
+      fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
+      fxCtx.fill();
+    }
+    fxCtx.globalAlpha = 1;
   }
-  fxCtx.clearRect(0, 0, cw, ch);
-  for (let i = particles.length - 1; i >= 0; i--) {
-    const p = particles[i];
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.14;
-    p.life -= p.decay;
-    if (p.life <= 0) { particles.splice(i, 1); continue; }
-    fxCtx.globalAlpha = p.life;
-    fxCtx.fillStyle = p.color;
-    fxCtx.beginPath();
-    fxCtx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-    fxCtx.fill();
-  }
-  fxCtx.globalAlpha = 1;
   requestAnimationFrame(animLoop);
 }
 
@@ -1067,7 +1093,7 @@ function renderPlayedStage(played, scoringSet) {
 }
 
 function toggleSelectCard(uid) {
-  if (!state || state.busy || paused) return;
+  if (!state || state.busy || isGameplayBlocked()) return;
   if (state.selectedIds.has(uid)) {
     state.selectedIds.delete(uid);
     sound.play('deselect', 0.65);
@@ -1199,11 +1225,10 @@ function openGuideTab(tab) {
 }
 
 function togglePause(force) {
-  if (!state) return;
+  if (!state || isAdPlaying || isSdkPaused) return;
   if (document.getElementById('startOverlay').classList.contains('show') || document.getElementById('endOverlay').classList.contains('show')) return;
   paused = typeof force === 'boolean' ? force : !paused;
-  document.getElementById('pauseOverlay').classList.toggle('show', paused);
-  document.getElementById('pauseBtnTxt').textContent = paused ? tr().resumeBtn : tr().pauseBtn;
+  syncPauseOverlayUi();
 }
 
 function applyI18n() {
@@ -1214,8 +1239,8 @@ function applyI18n() {
   document.getElementById('logoTxt').textContent = t.logo;
   document.getElementById('guideBtnTxt').textContent = t.guideBtn;
   document.getElementById('speedBtnTxt').textContent = t.speedFmt(fastMode);
-  document.getElementById('audioBtnTxt').textContent = userMuted ? t.audioOff : t.audioOn;
-  document.getElementById('audioIco').innerHTML = userMuted ? ICONS.audioOff : ICONS.audioOn;
+  document.getElementById('audioBtnTxt').textContent = (userMuted || isSdkMuted) ? t.audioOff : t.audioOn;
+  document.getElementById('audioIco').innerHTML = (userMuted || isSdkMuted) ? ICONS.audioOff : ICONS.audioOn;
   document.getElementById('pauseBtnTxt').textContent = paused ? t.resumeBtn : t.pauseBtn;
   document.getElementById('menuBtnTxt').textContent = t.menuBtn;
   document.getElementById('roundScoreLbl').textContent = t.roundScoreLabel;
@@ -1364,8 +1389,11 @@ function bindEvents() {
   });
 
   document.getElementById('bonusDiscardBtn').addEventListener('click', async () => {
-    if (!platform || !state) return;
+    if (!platform || !state || isAdPlaying) return;
     const ok = await platform.showRewarded('extra_discard');
+    paused = false;
+    isSdkPaused = false;
+    syncPauseOverlayUi();
     if (ok) {
       state.discardsLeft += 1;
       state.bonusDiscardUsed = true;
@@ -1422,9 +1450,8 @@ function bindEvents() {
     sound.unlock();
     userMuted = !userMuted;
     sound.setUserMuted(userMuted);
-    document.getElementById('audioIco').innerHTML = userMuted ? ICONS.audioOff : ICONS.audioOn;
-    document.getElementById('audioBtnTxt').textContent = userMuted ? tr().audioOff : tr().audioOn;
-    if (!userMuted) sound.play('click', 0.65);
+    syncAudioBtnUi();
+    if (!userMuted && !isSdkMuted) sound.play('click', 0.65);
   });
 
   document.getElementById('pauseBtn').addEventListener('click', () => togglePause());
@@ -1515,8 +1542,11 @@ function bindEvents() {
   });
 
   document.getElementById('freeRerollAdBtn').addEventListener('click', async () => {
-    if (!platform || !state) return;
+    if (!platform || !state || isAdPlaying) return;
     const ok = await platform.showRewarded('shop_reroll');
+    paused = false;
+    isSdkPaused = false;
+    syncPauseOverlayUi();
     if (ok) {
       state.shop.freeRerollUsed = true;
       rollShopItems();
@@ -1527,8 +1557,11 @@ function bindEvents() {
   });
 
   document.getElementById('bossPackAdBtn').addEventListener('click', async () => {
-    if (!platform || !state) return;
+    if (!platform || !state || isAdPlaying) return;
     const ok = await platform.showRewarded('boss_rare_joker');
+    paused = false;
+    isSdkPaused = false;
+    syncPauseOverlayUi();
     if (ok) {
       const owned = new Set(state.jokers.map((j) => j.id));
       const rares = shuffle(JOKER_POOL.filter((j) => !owned.has(j.id) && j.rarity !== 'common'));
@@ -1550,8 +1583,11 @@ function bindEvents() {
   });
 
   document.getElementById('reviveSecondChanceBtn').addEventListener('click', async () => {
-    if (!platform || !state || state.secondChanceUsed) return;
+    if (!platform || !state || state.secondChanceUsed || isAdPlaying) return;
     const ok = await platform.showRewarded('second_chance');
+    paused = false;
+    isSdkPaused = false;
+    syncPauseOverlayUi();
     if (!ok) return;
     state.secondChanceUsed = true;
     state.handsLeft += 2;
@@ -1575,11 +1611,12 @@ function bindEvents() {
   document.getElementById('playAgainBtn').addEventListener('click', () => restartWithAd(true));
 
   window.addEventListener('keydown', (e) => {
+    if (isAdPlaying || isSdkPaused) return;
     if (e.key.toLowerCase() === 'p') {
       togglePause();
       return;
     }
-    if (!state || state.busy || paused || document.querySelector('.overlay.show')) return;
+    if (!state || state.busy || isGameplayBlocked() || document.querySelector('.overlay.show')) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (state.selectedIds.size > 0) playSelectedHand();
@@ -1596,6 +1633,31 @@ function bindEvents() {
   });
 
   window.addEventListener('resize', resizeCanvases);
+
+  document.addEventListener('visibilitychange', () => {
+    const hidden = Boolean(document.hidden);
+    isHidden = hidden;
+    sound.setHiddenMuted(hidden);
+  });
+
+  window.addEventListener('pagehide', () => {
+    isHidden = true;
+    sound.setHiddenMuted(true);
+  });
+
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) {
+      isHidden = false;
+      sound.setHiddenMuted(false);
+    }
+  });
+
+  window.addEventListener('focus', () => {
+    if (!document.hidden) {
+      isHidden = false;
+      sound.setHiddenMuted(false);
+    }
+  });
 }
 
 async function boot() {
@@ -1604,12 +1666,44 @@ async function boot() {
   animLoop();
 
   platform = createPlatformAdapter({
-    onAudioState(enabled) { sound.setPlatformMuted(!enabled); },
-    onPauseState(isPaused) { if (isPaused) togglePause(true); },
-    onVisibilityState(vis) { sound.setHiddenMuted(!vis); },
+    onAudioState(enabled) {
+      isSdkMuted = !enabled;
+      if (enabled && !document.hidden) {
+        isHidden = false;
+        sound.setHiddenMuted(false);
+      }
+      sound.setSdkMuted(isSdkMuted);
+      syncAudioBtnUi();
+    },
+    onPauseState(sdkPaused) {
+      isSdkPaused = Boolean(sdkPaused);
+      sound.setSdkPaused(isSdkPaused);
+      if (!isSdkPaused && !isAdPlaying) {
+        paused = false;
+        if (!document.hidden) {
+          isHidden = false;
+          sound.setHiddenMuted(false);
+        }
+      }
+      syncPauseOverlayUi();
+    },
+    onVisibilityState(vis) {
+      isHidden = !vis;
+      sound.setHiddenMuted(!vis);
+    },
     onAdState(active) {
-      sound.setAdMuted(active);
-      if (active) togglePause(true);
+      isAdPlaying = Boolean(active);
+      sound.setAdPlaying(isAdPlaying);
+      if (!isAdPlaying) {
+        isSdkPaused = false;
+        paused = false;
+        sound.setSdkPaused(false);
+        if (!document.hidden) {
+          isHidden = false;
+          sound.setHiddenMuted(false);
+        }
+      }
+      syncPauseOverlayUi();
     },
     onResize: resizeCanvases
   });
@@ -1624,7 +1718,8 @@ async function boot() {
   if (Array.isArray(initData.unlockedSynergies)) {
     unlockedSynergies = new Set(initData.unlockedSynergies);
   }
-  sound.setPlatformMuted(!initData.isAudioEnabled);
+  isSdkMuted = initData.isAudioEnabled === false;
+  sound.setSdkMuted(isSdkMuted);
   isTouch = !initData.isDesktop || ('ontouchstart' in window && navigator.maxTouchPoints > 0 && window.innerWidth <= 940);
   document.body.classList.toggle('is-touch', isTouch);
 

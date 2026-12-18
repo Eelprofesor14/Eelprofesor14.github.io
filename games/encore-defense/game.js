@@ -136,6 +136,9 @@ const state = {
   phase: 'menu',
   pausedByPlatform: false,
   adOpen: false,
+  isUserPaused: false,
+  isSdkMuted: false,
+  isHidden: false,
   faction: 'blue',
   stage: 'plaza',
   endless: false,
@@ -187,30 +190,64 @@ function t() {
   return I18N[state.lang] || I18N.en;
 }
 
+function isGameplayBlocked() {
+  return state.adOpen || state.pausedByPlatform || state.isUserPaused || state.isHidden;
+}
+
+function syncPauseUi() {
+  const tr = t();
+  const showPause =
+    state.phase === 'paused' &&
+    state.isUserPaused &&
+    !state.adOpen &&
+    !state.pausedByPlatform;
+  pauseOverlay.classList.toggle('hidden', !showPause);
+  pauseBtn.innerHTML = `${showPause ? ICONS.play : ICONS.pause}<span>${showPause ? tr.resumeHudBtn : tr.pauseBtn}</span>`;
+  pauseBtn.classList.toggle('active', showPause);
+  updateDeckUI();
+}
+
 const platform = createPlatformAdapter({
   onAudioState(enabled) {
-    sfx.setPlatformMuted(!enabled);
+    state.isSdkMuted = !enabled;
+    if (enabled && !document.hidden) {
+      state.isHidden = false;
+      sfx.setHiddenMuted(false);
+    }
+    sfx.setSdkMuted(state.isSdkMuted);
     updateMuteButton();
   },
   onPauseState(paused) {
-    state.pausedByPlatform = paused;
-    if (paused && state.phase === 'playing') {
-      pauseGame(true);
+    state.pausedByPlatform = Boolean(paused);
+    sfx.setSdkPaused(state.pausedByPlatform);
+    if (!state.pausedByPlatform && !state.adOpen) {
+      state.isUserPaused = false;
+      if (!document.hidden) {
+        state.isHidden = false;
+        sfx.setHiddenMuted(false);
+      }
+      if (state.phase === 'paused') state.phase = 'playing';
     }
-    sfx.setHiddenMuted(paused);
+    syncPauseUi();
   },
   onVisibilityState(visible) {
+    state.isHidden = !visible;
     sfx.setHiddenMuted(!visible);
-    if (!visible && state.phase === 'playing') {
-      pauseGame(true);
-    }
   },
   onAdState(open) {
-    state.adOpen = open;
-    sfx.setAdMuted(open);
-    if (open && state.phase === 'playing') {
-      pauseGame(true);
+    state.adOpen = Boolean(open);
+    sfx.setAdPlaying(state.adOpen);
+    if (!state.adOpen) {
+      state.pausedByPlatform = false;
+      state.isUserPaused = false;
+      sfx.setSdkPaused(false);
+      if (!document.hidden) {
+        state.isHidden = false;
+        sfx.setHiddenMuted(false);
+      }
+      if (state.phase === 'paused') state.phase = 'playing';
     }
+    syncPauseUi();
   },
   onResize() {
     resizeCanvas();
@@ -579,6 +616,8 @@ function startGame() {
   sfx.play('click', 0.55);
   const stg = STAGES[state.stage];
   state.phase = 'playing';
+  state.isUserPaused = false;
+  state.pausedByPlatform = false;
   state.endless = false;
   state.revivedThisRun = false;
   state.onboardStep = state.stage === 'plaza' ? 1 : 0;
@@ -760,7 +799,7 @@ function spawnEnemy(typeKey, forcedRow, hpScale) {
 }
 
 function triggerUltimate() {
-  if (state.phase !== 'playing' || state.ultCharge < 100) return;
+  if (state.phase !== 'playing' || isGameplayBlocked() || state.ultCharge < 100) return;
   const tr = t();
   state.ultCharge = 0;
   state.ultWaveX = 0;
@@ -825,7 +864,7 @@ function getCanvasPos(evt) {
 }
 
 function handlePointerDown(evt) {
-  if (state.phase !== 'playing') return;
+  if (state.phase !== 'playing' || isGameplayBlocked()) return;
   const tr = t();
   sfx.unlock();
   const pos = getCanvasPos(evt);
@@ -931,7 +970,7 @@ function handlePointerDown(evt) {
 }
 
 function handlePointerMove(evt) {
-  if (state.phase !== 'playing') { state.hoverCell = null; return; }
+  if (state.phase !== 'playing' || isGameplayBlocked()) { state.hoverCell = null; return; }
   const pos = getCanvasPos(evt);
   const col = Math.floor((pos.x - geom.gridX) / geom.cellW);
   const row = Math.floor((pos.y - geom.gridY) / geom.cellH);
@@ -939,7 +978,7 @@ function handlePointerMove(evt) {
 }
 
 function update(rawDt) {
-  if (state.phase !== 'playing' || state.adOpen) return;
+  if (state.phase !== 'playing' || isGameplayBlocked()) return;
   const tr = t();
   const dt = Math.min(rawDt, 0.05) * state.speedMult;
   const stg = STAGES[state.stage];
@@ -1999,29 +2038,24 @@ function loop(ts) {
 }
 
 function pauseGame(forcePause) {
-  const tr = t();
+  if (state.adOpen || state.pausedByPlatform) return;
   if (forcePause === true) {
     if (state.phase === 'playing') {
+      state.isUserPaused = true;
       state.phase = 'paused';
-      pauseOverlay.classList.remove('hidden');
-      pauseBtn.innerHTML = `${ICONS.play}<span>${tr.resumeHudBtn}</span>`;
-      pauseBtn.classList.add('active');
-      updateDeckUI();
+      syncPauseUi();
     }
     return;
   }
   if (state.phase === 'playing') {
+    state.isUserPaused = true;
     state.phase = 'paused';
-    pauseOverlay.classList.remove('hidden');
-    pauseBtn.innerHTML = `${ICONS.play}<span>${tr.resumeHudBtn}</span>`;
-    pauseBtn.classList.add('active');
+    syncPauseUi();
   } else if (state.phase === 'paused') {
+    state.isUserPaused = false;
     state.phase = 'playing';
-    pauseOverlay.classList.add('hidden');
-    pauseBtn.innerHTML = `${ICONS.pause}<span>${tr.pauseBtn}</span>`;
-    pauseBtn.classList.remove('active');
+    syncPauseUi();
   }
-  updateDeckUI();
 }
 
 async function goToMenuWithAd() {
@@ -2031,6 +2065,7 @@ async function goToMenuWithAd() {
 
 function goToMenu() {
   state.phase = 'menu';
+  state.isUserPaused = false;
   pauseOverlay.classList.add('hidden');
   endOverlay.classList.add('hidden');
   startOverlay.classList.remove('hidden');
@@ -2082,8 +2117,11 @@ nextLevelBtn.addEventListener('click', async () => {
 endlessBtn.addEventListener('click', continueEndless);
 
 reviveBtn.addEventListener('click', async () => {
-  if (state.revivedThisRun || state.phase !== 'lost') return;
+  if (state.revivedThisRun || state.phase !== 'lost' || state.adOpen) return;
   const ok = await platform.showRewarded('second_wind');
+  state.isUserPaused = false;
+  state.pausedByPlatform = false;
+  syncPauseUi();
   if (!ok) return;
   const tr = t();
   state.revivedThisRun = true;
@@ -2138,7 +2176,7 @@ pauseRestartBtn.addEventListener('click', () => { sfx.play('click', 0.5); goToMe
 
 muteBtn.addEventListener('click', () => {
   sfx.setUserMuted(!sfx.userMuted);
-  if (!sfx.userMuted) {
+  if (!sfx.userMuted && !state.isSdkMuted) {
     sfx.unlock();
     sfx.play('click', 0.5);
   }
@@ -2159,10 +2197,11 @@ canvas.addEventListener('touchstart', (e) => { e.preventDefault(); handlePointer
 canvas.addEventListener('contextmenu', (e) => e.preventDefault());
 
 window.addEventListener('keydown', (e) => {
-  if (!state.isDesktop) return;
+  if (!state.isDesktop || state.adOpen || state.pausedByPlatform) return;
   if (state.phase !== 'playing' && state.phase !== 'paused') return;
   const k = e.key.toLowerCase();
   if (k === ' ') { e.preventDefault(); pauseGame(); }
+  else if (isGameplayBlocked()) return;
   else if (k === 'f' && state.phase === 'playing') speedBtn.click();
   else if (k === 'm') muteBtn.click();
   else if (k === 'e' && state.phase === 'playing') triggerUltimate();
@@ -2175,17 +2214,26 @@ window.addEventListener('keydown', (e) => {
 });
 
 document.addEventListener('visibilitychange', () => {
-  const hidden = document.hidden;
+  const hidden = Boolean(document.hidden);
+  state.isHidden = hidden;
   sfx.setHiddenMuted(hidden);
-  if (hidden && state.phase === 'playing') pauseGame(true);
 });
 
-window.addEventListener('blur', () => {
+window.addEventListener('pagehide', () => {
+  state.isHidden = true;
   sfx.setHiddenMuted(true);
 });
 
+window.addEventListener('pageshow', () => {
+  if (!document.hidden) {
+    state.isHidden = false;
+    sfx.setHiddenMuted(false);
+  }
+});
+
 window.addEventListener('focus', () => {
-  if (!document.hidden && !state.pausedByPlatform && !state.adOpen) {
+  if (!document.hidden) {
+    state.isHidden = false;
     sfx.setHiddenMuted(false);
   }
 });
@@ -2201,7 +2249,8 @@ async function boot() {
   state.isDesktop = Boolean(info.isDesktop);
   state.bestScore = info.bestScore || 0;
   state.clearedStages = Array.isArray(info.clearedStages) ? info.clearedStages : [];
-  sfx.setPlatformMuted(info.isAudioEnabled === false);
+  state.isSdkMuted = info.isAudioEnabled === false;
+  sfx.setSdkMuted(state.isSdkMuted);
   document.body.classList.toggle('is-touch', !state.isDesktop);
 
   platform.setLoadingProgress(65);

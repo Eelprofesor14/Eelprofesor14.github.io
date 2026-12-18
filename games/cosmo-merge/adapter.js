@@ -5,6 +5,7 @@ export function createPlatformAdapter(handlers) {
     window.addEventListener('resize', () => handlers.onResize());
     document.addEventListener('visibilitychange', () => handlers.onVisibilityState(!document.hidden));
     window.addEventListener('blur', () => handlers.onPauseState(true));
+    window.addEventListener('focus', () => handlers.onPauseState(false));
 
     let saved = {};
     try {
