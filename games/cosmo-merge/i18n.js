@@ -1,6 +1,8 @@
 export const I18N = {
   en: {
     gameTitle: 'Cosmo Merge',
+    heroBadge: 'ORBITAL PHYSICS PUZZLE',
+    comboBanner: (c) => `COMBO x${c}!`,
     subtitle: 'Elastic cosmic physics with reactive faces, <strong>Hold Slot</strong>, <strong>Supernova Fever x2</strong>, missions, and a <strong>Big Bang</strong> when two Black Holes merge!',
     startBtn: 'START COSMIC MERGE',
     shopBtn: 'Shop',
@@ -102,6 +104,8 @@ export const I18N = {
   },
   es: {
     gameTitle: 'Cosmo Merge',
+    heroBadge: 'PUZZLE DE FÍSICA ORBITAL',
+    comboBanner: (c) => `¡COMBO x${c}!`,
     subtitle: 'Física elástica con caras reactivas, <strong>Reserva (C)</strong>, barra <strong>Supernova Fever x2</strong>, misiones y <strong>Big Bang</strong> al unir dos Agujeros Negros.',
     startBtn: 'INICIAR FUSIÓN CÓSMICA',
     shopBtn: 'Tienda',

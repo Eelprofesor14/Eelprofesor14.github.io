@@ -739,6 +739,49 @@ body:not(.is-touch) .touch-only {
   gap: 8px;
 }
 
+.modal-hero {
+  background:
+    radial-gradient(circle at 50% -10%, rgba(110, 231, 255, 0.16), transparent 55%),
+    radial-gradient(circle at 90% 100%, rgba(192, 132, 252, 0.14), transparent 50%),
+    var(--panel);
+}
+
+.hero-badge {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(110, 231, 255, 0.12);
+  border: 1px solid rgba(110, 231, 255, 0.34);
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.menu-evo-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  flex-wrap: wrap;
+}
+
+.menu-evo-strip canvas {
+  display: block;
+}
+
+.menu-evo-arrow {
+  font-size: 11px;
+  font-weight: 900;
+  color: var(--muted);
+  opacity: 0.7;
+}
+
 .modal p {
   font-size: 13.5px;
   line-height: 1.45;

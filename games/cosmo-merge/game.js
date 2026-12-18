@@ -34,10 +34,10 @@ const MODE_CONFIG = {
 };
 
 const THEME_CONFIG = [
-  { id: 'nebula', cost: 0, rim: '#6ee7ff', bgTop: '#070b1e', bgBot: '#12183a' },
-  { id: 'kawaii', cost: 90, rim: '#f9a8d4', bgTop: '#241336', bgBot: '#3a1d54' },
-  { id: 'cyber', cost: 160, rim: '#22d3ee', bgTop: '#02101a', bgBot: '#06263b' },
-  { id: 'solar', cost: 240, rim: '#fb923c', bgTop: '#190806', bgBot: '#36120a' }
+  { id: 'nebula', cost: 0, rim: '#6ee7ff', bgTop: '#070b1e', bgBot: '#12183a', nebA: 'rgba(56, 189, 248, 0.16)', nebB: 'rgba(192, 132, 252, 0.15)' },
+  { id: 'kawaii', cost: 90, rim: '#f9a8d4', bgTop: '#241336', bgBot: '#3a1d54', nebA: 'rgba(244, 114, 182, 0.19)', nebB: 'rgba(103, 232, 249, 0.15)' },
+  { id: 'cyber', cost: 160, rim: '#22d3ee', bgTop: '#02101a', bgBot: '#06263b', nebA: 'rgba(34, 211, 238, 0.18)', nebB: 'rgba(244, 63, 94, 0.14)' },
+  { id: 'solar', cost: 240, rim: '#fb923c', bgTop: '#190806', bgBot: '#36120a', nebA: 'rgba(251, 146, 60, 0.2)', nebB: 'rgba(250, 204, 21, 0.14)' }
 ];
 
 const MISSIONS = [
@@ -123,8 +123,10 @@ const el = {
   tipDesktop: document.getElementById('tipDesktop'),
   tipTouch: document.getElementById('tipTouch'),
   menuOverlay: document.getElementById('menuOverlay'),
+  heroBadge: document.getElementById('heroBadge'),
   menuTitle: document.getElementById('menuTitle'),
   menuSubtitle: document.getElementById('menuSubtitle'),
+  menuEvoStrip: document.getElementById('menuEvoStrip'),
   modeGrid: document.getElementById('modeGrid'),
   btnStart: document.getElementById('btnStart'),
   startBtnTxt: document.getElementById('startBtnTxt'),
@@ -216,13 +218,16 @@ const state = {
   shakeAmt: 0,
   flashAlpha: 0,
   toastTimer: 0,
-  bgStars: Array.from({ length: 58 }, () => ({
+  bgStars: Array.from({ length: 68 }, (_, idx) => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    r: 0.7 + Math.random() * 1.7,
+    r: 0.7 + Math.random() * 1.9,
     phase: Math.random() * Math.PI * 2,
-    spd: 0.8 + Math.random() * 1.8
+    spd: 0.8 + Math.random() * 1.8,
+    tint: ['#ffffff', '#bae6fd', '#f5d0fe', '#fde68a'][idx % 4]
   })),
+  shootingStars: [],
+  shootTimer: 2.2,
   keys: { left: false, right: false }
 };
 
@@ -294,8 +299,31 @@ function renderMiniCanvas(cvs, tier) {
   c.clearRect(0, 0, w, h);
   if (tier === null || tier === undefined) return;
   const def = TIER_DEFS[tier];
-  const r = Math.min(w, h) * 0.36;
-  drawPlanetBody(c, w * 0.5, h * 0.5, r, tier, 0, 'calm', def);
+  const r = Math.min(w, h) * 0.34;
+  drawPlanetBody(c, w * 0.5, h * 0.5, r, tier, 0, 'calm', def, 0, 1, 1);
+}
+
+function renderMenuEvoStrip() {
+  if (!el.menuEvoStrip) return;
+  el.menuEvoStrip.innerHTML = '';
+  const showcase = [0, 2, 4, 6, 8, 9, 10];
+  showcase.forEach((tier, i) => {
+    const cvs = document.createElement('canvas');
+    const sz = 26 + Math.min(12, i * 2);
+    cvs.width = sz;
+    cvs.height = sz;
+    cvs.title = t().tiers[tier] || '';
+    const c = cvs.getContext('2d');
+    const def = TIER_DEFS[tier];
+    drawPlanetBody(c, sz * 0.5, sz * 0.5, sz * 0.34, tier, 0, tier >= 9 ? 'happy' : 'calm', def, 0, 1, 1);
+    el.menuEvoStrip.appendChild(cvs);
+    if (i < showcase.length - 1) {
+      const arr = document.createElement('span');
+      arr.className = 'menu-evo-arrow';
+      arr.textContent = '›';
+      el.menuEvoStrip.appendChild(arr);
+    }
+  });
 }
 
 function updatePowerLabels() {
@@ -336,8 +364,10 @@ function applyI18n() {
   el.tipDesktop.textContent = tr.tipDesktop;
   el.tipTouch.textContent = tr.tipTouch;
 
+  el.heroBadge.textContent = tr.heroBadge;
   el.menuTitle.textContent = tr.gameTitle;
   el.menuSubtitle.innerHTML = tr.subtitle;
+  renderMenuEvoStrip();
   el.startBtnTxt.textContent = tr.startBtn;
   el.shopMenuTxt.textContent = tr.shopBtn;
 
@@ -686,7 +716,8 @@ function dropCurrentPlanet() {
     age: 0,
     aboveTimer: 0,
     blinkTimer: 1.5 + Math.random() * 2.5,
-    happyTimer: 0
+    happyTimer: 0,
+    squash: 0
   });
 
   state.currentTier = state.nextTier;
@@ -856,7 +887,8 @@ function handleMerge(a, b) {
     age: 0.25,
     aboveTimer: 0,
     blinkTimer: 2.0,
-    happyTimer: 0.85
+    happyTimer: 0.85,
+    squash: 0.28
   };
 
   state.planets = state.planets.filter((p) => p.id !== a.id && p.id !== b.id);
@@ -943,6 +975,7 @@ function stepPhysics(dt) {
       if (p.y + def.r > FLOOR_Y) {
         p.y = FLOOR_Y - def.r;
         if (Math.abs(p.vy) > 45) {
+          p.squash = Math.max(p.squash || 0, Math.min(0.24, Math.abs(p.vy) / 900));
           p.vy = -Math.abs(p.vy) * 0.25;
         } else {
           p.vy = 0;
@@ -1015,6 +1048,7 @@ function stepPhysics(dt) {
   for (const p of state.planets) {
     p.age += dt;
     if (p.happyTimer > 0) p.happyTimer = Math.max(0, p.happyTimer - dt);
+    if (p.squash > 0) p.squash = Math.max(0, p.squash - dt * 2.6);
     p.blinkTimer -= dt;
     if (p.blinkTimer <= -0.14) p.blinkTimer = 2.0 + Math.random() * 2.8;
 
@@ -1041,28 +1075,68 @@ function stepPhysics(dt) {
   }
 }
 
-function drawPlanetBody(c, x, y, r, tier, ang, mood, def) {
+function drawPlanetBody(c, x, y, r, tier, ang, mood, def, nowSec = 0, sx = 1, sy = 1) {
   c.save();
   c.translate(x, y);
+  if (sx !== 1 || sy !== 1) c.scale(sx, sy);
 
   // Subtle glow aura for higher tiers
-  if (tier >= 6) {
+  if (tier >= 5) {
     c.save();
-    c.globalAlpha = tier >= 9 ? 0.34 : 0.2;
-    const aura = c.createRadialGradient(0, 0, r * 0.7, 0, 0, r * 1.35);
+    const pulse = tier >= 8 ? (0.28 + 0.08 * Math.sin(nowSec * 4 + tier)) : 0.18;
+    c.globalAlpha = pulse;
+    const aura = c.createRadialGradient(0, 0, r * 0.65, 0, 0, r * 1.42);
     aura.addColorStop(0, def.glow);
     aura.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = aura;
     c.beginPath();
-    c.arc(0, 0, r * 1.35, 0, Math.PI * 2);
+    c.arc(0, 0, r * 1.42, 0, Math.PI * 2);
     c.fill();
+    c.restore();
+  }
+
+  // Solar corona flare rays for stars
+  if (def.type === 'sun' || def.type === 'bluestar') {
+    c.save();
+    c.rotate(nowSec * (def.type === 'sun' ? 0.35 : -0.45));
+    c.fillStyle = def.type === 'sun' ? 'rgba(253, 224, 71, 0.22)' : 'rgba(147, 197, 253, 0.22)';
+    const rays = def.type === 'sun' ? 10 : 8;
+    for (let k = 0; k < rays; k++) {
+      const a = (k / rays) * Math.PI * 2;
+      c.save();
+      c.rotate(a);
+      c.beginPath();
+      c.moveTo(-r * 0.14, r * 0.88);
+      c.lineTo(0, r * 1.24);
+      c.lineTo(r * 0.14, r * 0.88);
+      c.closePath();
+      c.fill();
+      c.restore();
+    }
+    c.restore();
+  }
+
+  // Back half of 3D planetary rings (behind sphere)
+  if (def.type === 'saturn' || def.type === 'blackhole' || def.type === 'neptune') {
+    c.save();
+    c.rotate(-0.26);
+    c.strokeStyle =
+      def.type === 'blackhole'
+        ? 'rgba(192, 132, 252, 0.55)'
+        : def.type === 'neptune'
+        ? 'rgba(165, 243, 252, 0.42)'
+        : 'rgba(253, 224, 71, 0.55)';
+    c.lineWidth = def.type === 'neptune' ? Math.max(1.5, r * 0.06) : Math.max(2, r * 0.11);
+    c.beginPath();
+    c.ellipse(0, 0, r * (def.type === 'neptune' ? 1.22 : 1.32), r * 0.33, 0, Math.PI, Math.PI * 2);
+    c.stroke();
     c.restore();
   }
 
   c.save();
   c.rotate(ang);
 
-  const grad = c.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.12, 0, 0, r);
+  const grad = c.createRadialGradient(-r * 0.32, -r * 0.32, r * 0.1, 0, 0, r);
   grad.addColorStop(0, def.c1);
   grad.addColorStop(1, def.c2);
 
@@ -1074,53 +1148,102 @@ function drawPlanetBody(c, x, y, r, tier, ang, mood, def) {
   // Clip surface details inside sphere
   c.save();
   c.clip();
-  if (def.type === 'rock' || def.type === 'moon') {
-    c.fillStyle = 'rgba(15, 23, 42, 0.2)';
+  if (def.type === 'rock' || def.type === 'moon' || def.type === 'mercury') {
+    c.fillStyle = def.type === 'mercury' ? 'rgba(146, 64, 14, 0.24)' : 'rgba(15, 23, 42, 0.22)';
     c.beginPath();
     c.arc(-r * 0.35, -r * 0.15, r * 0.22, 0, Math.PI * 2);
     c.arc(r * 0.3, r * 0.32, r * 0.18, 0, Math.PI * 2);
     c.arc(r * 0.22, -r * 0.38, r * 0.13, 0, Math.PI * 2);
     c.fill();
+    c.strokeStyle = 'rgba(255,255,255,0.16)';
+    c.lineWidth = Math.max(1, r * 0.04);
+    c.beginPath();
+    c.arc(-r * 0.35, -r * 0.15, r * 0.22, 0.3, Math.PI + 0.3);
+    c.stroke();
+  } else if (def.type === 'mars') {
+    c.fillStyle = 'rgba(127, 29, 29, 0.25)';
+    c.fillRect(-r, -r * 0.25, r * 2, r * 0.18);
+    c.fillRect(-r, r * 0.28, r * 2, r * 0.14);
+    c.fillStyle = 'rgba(255, 255, 255, 0.48)';
+    c.beginPath();
+    c.ellipse(0, -r * 0.85, r * 0.45, r * 0.18, 0, 0, Math.PI * 2);
+    c.fill();
   } else if (def.type === 'earth') {
     c.fillStyle = '#34d399';
     c.beginPath();
-    c.ellipse(-r * 0.25, -r * 0.1, r * 0.34, r * 0.22, 0.4, 0, Math.PI * 2);
-    c.ellipse(r * 0.32, r * 0.24, r * 0.25, r * 0.16, -0.3, 0, Math.PI * 2);
+    c.ellipse(-r * 0.25, -r * 0.1, r * 0.35, r * 0.22, 0.4, 0, Math.PI * 2);
+    c.ellipse(r * 0.32, r * 0.24, r * 0.26, r * 0.17, -0.3, 0, Math.PI * 2);
+    c.ellipse(-r * 0.1, r * 0.56, r * 0.28, r * 0.14, 0.1, 0, Math.PI * 2);
     c.fill();
-  } else if (def.type === 'jupiter' || def.type === 'neptune') {
-    c.fillStyle = 'rgba(255,255,255,0.16)';
-    c.fillRect(-r, -r * 0.42, r * 2, r * 0.16);
-    c.fillRect(-r, r * 0.16, r * 2, r * 0.14);
+    c.fillStyle = 'rgba(255, 255, 255, 0.34)';
+    c.beginPath();
+    c.ellipse(r * 0.22, -r * 0.36, r * 0.28, r * 0.08, -0.2, 0, Math.PI * 2);
+    c.ellipse(-r * 0.32, r * 0.28, r * 0.22, r * 0.07, 0.2, 0, Math.PI * 2);
+    c.fill();
+  } else if (def.type === 'jupiter' || def.type === 'neptune' || def.type === 'saturn') {
+    c.fillStyle = def.type === 'saturn' ? 'rgba(255, 251, 235, 0.22)' : 'rgba(255, 255, 255, 0.18)';
+    c.fillRect(-r, -r * 0.46, r * 2, r * 0.16);
+    c.fillRect(-r, -r * 0.08, r * 2, r * 0.11);
+    c.fillRect(-r, r * 0.22, r * 2, r * 0.15);
+    if (def.type === 'jupiter') {
+      c.fillStyle = 'rgba(239, 68, 68, 0.55)';
+      c.beginPath();
+      c.ellipse(r * 0.28, r * 0.28, r * 0.2, r * 0.12, -0.15, 0, Math.PI * 2);
+      c.fill();
+    }
+  } else if (def.type === 'sun' || def.type === 'bluestar') {
+    c.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    c.beginPath();
+    c.arc(-r * 0.12, -r * 0.12, r * 0.52, 0, Math.PI * 2);
+    c.fill();
   } else if (def.type === 'blackhole') {
     c.fillStyle = '#03010a';
     c.beginPath();
-    c.arc(0, 0, r * 0.62, 0, Math.PI * 2);
+    c.arc(0, 0, r * 0.64, 0, Math.PI * 2);
     c.fill();
+    c.strokeStyle = 'rgba(240, 171, 252, 0.72)';
+    c.lineWidth = Math.max(1.5, r * 0.045);
+    c.beginPath();
+    c.arc(0, 0, r * 0.67, 0, Math.PI * 2);
+    c.stroke();
   }
+
+  // Bottom shadow crescent for 3D spherical volume
+  const shade = c.createRadialGradient(-r * 0.28, -r * 0.3, r * 0.4, 0, 0, r * 1.05);
+  shade.addColorStop(0, 'rgba(0,0,0,0)');
+  shade.addColorStop(0.72, 'rgba(0,0,0,0)');
+  shade.addColorStop(1, 'rgba(2, 6, 23, 0.34)');
+  c.fillStyle = shade;
+  c.fillRect(-r, -r, r * 2, r * 2);
   c.restore();
 
   // Outer rim highlight
   c.lineWidth = Math.max(1.2, r * 0.045);
-  c.strokeStyle = 'rgba(255,255,255,0.28)';
+  c.strokeStyle = 'rgba(255,255,255,0.32)';
   c.beginPath();
   c.arc(0, 0, r - c.lineWidth * 0.5, 0, Math.PI * 2);
   c.stroke();
 
   // Glossy specular sheen
-  c.fillStyle = 'rgba(255,255,255,0.28)';
+  c.fillStyle = 'rgba(255,255,255,0.3)';
   c.beginPath();
-  c.ellipse(-r * 0.32, -r * 0.36, r * 0.24, r * 0.12, -0.6, 0, Math.PI * 2);
+  c.ellipse(-r * 0.32, -r * 0.36, r * 0.25, r * 0.12, -0.6, 0, Math.PI * 2);
   c.fill();
   c.restore();
 
-  // Saturn / Black hole rings (unclipped, slanted)
-  if (def.type === 'saturn' || def.type === 'blackhole') {
+  // Front half of 3D planetary rings (in front of sphere)
+  if (def.type === 'saturn' || def.type === 'blackhole' || def.type === 'neptune') {
     c.save();
     c.rotate(-0.26);
-    c.strokeStyle = def.type === 'blackhole' ? 'rgba(216, 180, 254, 0.78)' : 'rgba(254, 240, 138, 0.76)';
-    c.lineWidth = Math.max(2, r * 0.11);
+    c.strokeStyle =
+      def.type === 'blackhole'
+        ? 'rgba(232, 121, 249, 0.85)'
+        : def.type === 'neptune'
+        ? 'rgba(165, 243, 252, 0.65)'
+        : 'rgba(254, 240, 138, 0.88)';
+    c.lineWidth = def.type === 'neptune' ? Math.max(1.5, r * 0.06) : Math.max(2, r * 0.11);
     c.beginPath();
-    c.ellipse(0, 0, r * 1.28, r * 0.32, 0, 0.05, Math.PI - 0.05);
+    c.ellipse(0, 0, r * (def.type === 'neptune' ? 1.22 : 1.32), r * 0.33, 0, 0.02, Math.PI - 0.02);
     c.stroke();
     c.restore();
   }
@@ -1137,8 +1260,17 @@ function drawPlanetBody(c, x, y, r, tier, ang, mood, def) {
     c.lineWidth = Math.max(1.4, r * 0.065);
     c.lineCap = 'round';
 
+    if (r >= 24 && (mood === 'happy' || mood === 'calm')) {
+      c.save();
+      c.fillStyle = def.type === 'mars' || def.type === 'sun' ? 'rgba(255, 237, 213, 0.35)' : 'rgba(244, 114, 182, 0.32)';
+      c.beginPath();
+      c.ellipse(-eyeOff * 1.18, eyeY + r * 0.16, r * 0.11, r * 0.06, 0, 0, Math.PI * 2);
+      c.ellipse(eyeOff * 1.18, eyeY + r * 0.16, r * 0.11, r * 0.06, 0, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+    }
+
     if (mood === 'happy') {
-      // ^ ^ eyes
       [-eyeOff, eyeOff].forEach((ex) => {
         c.beginPath();
         c.arc(ex, eyeY + eyeR * 0.3, eyeR * 1.1, Math.PI * 1.1, Math.PI * 1.9);
@@ -1156,17 +1288,16 @@ function drawPlanetBody(c, x, y, r, tier, ang, mood, def) {
         c.beginPath();
         c.arc(ex, eyeY, eyeR, 0, Math.PI * 2);
         c.fill();
-        if (r >= 22) {
+        if (r >= 20) {
           c.fillStyle = '#ffffff';
           c.beginPath();
-          c.arc(ex - eyeR * 0.28, eyeY - eyeR * 0.28, eyeR * 0.34, 0, Math.PI * 2);
+          c.arc(ex - eyeR * 0.28, eyeY - eyeR * 0.28, eyeR * 0.36, 0, Math.PI * 2);
           c.fill();
           c.fillStyle = faceCol;
         }
       });
     }
 
-    // Mouth
     const mouthY = r * 0.2;
     c.beginPath();
     if (mood === 'worried') {
@@ -1180,6 +1311,24 @@ function drawPlanetBody(c, x, y, r, tier, ang, mood, def) {
   }
 
   c.restore();
+}
+
+function predictDropLanding(ax, r) {
+  let landY = FLOOR_Y - r;
+  let hitPlanet = null;
+  for (const p of state.planets) {
+    const pr = TIER_DEFS[p.tier].r;
+    const dx = Math.abs(p.x - ax);
+    const sumR = r + pr;
+    if (dx < sumR) {
+      const cy = p.y - Math.sqrt(sumR * sumR - dx * dx);
+      if (cy < landY && cy > DROP_Y) {
+        landY = cy;
+        hitPlanet = p;
+      }
+    }
+  }
+  return { landY, hitPlanet };
 }
 
 function renderCanvas(nowSec) {
@@ -1198,13 +1347,48 @@ function renderCanvas(nowSec) {
     ctx.translate((Math.random() - 0.5) * state.shakeAmt, (Math.random() - 0.5) * state.shakeAmt);
   }
 
+  // Layered drifting nebula blooms inside chamber
+  const n1x = W * 0.28 + Math.sin(nowSec * 0.25) * 28;
+  const n1y = H * 0.34 + Math.cos(nowSec * 0.2) * 20;
+  const neb1 = ctx.createRadialGradient(n1x, n1y, 12, n1x, n1y, 210);
+  neb1.addColorStop(0, th.nebA);
+  neb1.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = neb1;
+  ctx.fillRect(0, 0, W, H);
+
+  const n2x = W * 0.72 + Math.cos(nowSec * 0.22) * 24;
+  const n2y = H * 0.68 + Math.sin(nowSec * 0.18) * 18;
+  const neb2 = ctx.createRadialGradient(n2x, n2y, 12, n2x, n2y, 220);
+  neb2.addColorStop(0, th.nebB);
+  neb2.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = neb2;
+  ctx.fillRect(0, 0, W, H);
+
   // Twinkling background stars inside chamber
   for (const s of state.bgStars) {
-    const a = 0.25 + 0.55 * (0.5 + 0.5 * Math.sin(nowSec * s.spd + s.phase));
-    ctx.fillStyle = `rgba(255,255,255,${a.toFixed(2)})`;
+    const a = 0.22 + 0.62 * (0.5 + 0.5 * Math.sin(nowSec * s.spd + s.phase));
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = s.tint || '#ffffff';
     ctx.beginPath();
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
+  }
+
+  // Occasional shooting stars
+  for (const st of state.shootingStars) {
+    const prog = Math.max(0, st.life / st.maxLife);
+    ctx.save();
+    ctx.globalAlpha = prog * 0.75;
+    ctx.strokeStyle = '#e0f2fe';
+    ctx.lineWidth = 2;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(st.x, st.y);
+    ctx.lineTo(st.x - st.vx * 0.09, st.y - st.vy * 0.09);
+    ctx.stroke();
+    ctx.restore();
   }
 
   // Cyber theme subtle grid lines
@@ -1225,8 +1409,16 @@ function renderCanvas(nowSec) {
     }
   }
 
-  // Danger orbital line
-  const dangerPulse = state.overflowTimer > 0.25 ? 0.45 + 0.45 * Math.sin(nowSec * 12) : 0.28;
+  // Danger zone glow + orbital limit line
+  if (state.overflowTimer > 0.25) {
+    const warnAlpha = 0.08 + 0.09 * Math.abs(Math.sin(nowSec * 9));
+    const warnGrad = ctx.createLinearGradient(0, 0, 0, DANGER_Y);
+    warnGrad.addColorStop(0, `rgba(251, 113, 133, ${(warnAlpha * 1.6).toFixed(2)})`);
+    warnGrad.addColorStop(1, 'rgba(251, 113, 133, 0)');
+    ctx.fillStyle = warnGrad;
+    ctx.fillRect(WALL_L, 0, WALL_R - WALL_L, DANGER_Y);
+  }
+  const dangerPulse = state.overflowTimer > 0.25 ? 0.45 + 0.45 * Math.sin(nowSec * 12) : 0.3;
   ctx.save();
   ctx.setLineDash([8, 7]);
   ctx.strokeStyle = state.overflowTimer > 0.25
@@ -1239,34 +1431,55 @@ function renderCanvas(nowSec) {
   ctx.stroke();
   ctx.restore();
 
-  // Floor & side walls
-  ctx.strokeStyle = th.rim;
-  ctx.globalAlpha = 0.42;
+  // Floor & side walls + corner glow beacons
+  ctx.save();
+  ctx.strokeStyle = state.feverTimer > 0 ? '#f472b6' : th.rim;
+  ctx.globalAlpha = state.feverTimer > 0 ? 0.72 : 0.46;
   ctx.lineWidth = 3;
   ctx.beginPath();
-  ctx.moveTo(WALL_L, 12);
+  ctx.moveTo(WALL_L, 14);
   ctx.lineTo(WALL_L, FLOOR_Y);
   ctx.lineTo(WALL_R, FLOOR_Y);
-  ctx.lineTo(WALL_R, 12);
+  ctx.lineTo(WALL_R, 14);
   ctx.stroke();
-  ctx.globalAlpha = 1;
+  ctx.fillStyle = state.feverTimer > 0 ? '#f472b6' : th.rim;
+  [[WALL_L, 14], [WALL_R, 14], [WALL_L, FLOOR_Y], [WALL_R, FLOOR_Y]].forEach(([bx, by]) => {
+    ctx.beginPath();
+    ctx.arc(bx, by, 3.5, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  ctx.restore();
 
-  // Aim guide & pending planet
+  // Aim guide, predictive landing ghost, match highlight & pending planet
+  let matchHighlightId = null;
   if (state.screen === 'playing' && !state.activePowerMode && state.dropCooldown <= 0.12) {
     const def = TIER_DEFS[state.currentTier];
     const ax = Math.max(WALL_L + def.r + 2, Math.min(WALL_R - def.r - 2, state.aimX));
+    const { landY, hitPlanet } = predictDropLanding(ax, def.r);
+    if (hitPlanet && hitPlanet.tier === state.currentTier) {
+      matchHighlightId = hitPlanet.id;
+    }
 
     ctx.save();
     ctx.setLineDash([5, 6]);
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
-    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = matchHighlightId ? 'rgba(110, 231, 255, 0.45)' : 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     ctx.moveTo(ax, DROP_Y + def.r);
-    ctx.lineTo(ax, FLOOR_Y);
+    ctx.lineTo(ax, Math.max(DROP_Y + def.r, landY));
+    ctx.stroke();
+
+    // Subtle predictive landing ring
+    ctx.setLineDash([4, 4]);
+    ctx.globalAlpha = 0.32;
+    ctx.strokeStyle = matchHighlightId ? '#6ee7ff' : def.glow;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(ax, landY, def.r, 0, Math.PI * 2);
     ctx.stroke();
     ctx.restore();
 
-    drawPlanetBody(ctx, ax, DROP_Y, def.r, state.currentTier, 0, 'calm', def);
+    drawPlanetBody(ctx, ax, DROP_Y, def.r, state.currentTier, 0, 'calm', def, nowSec, 1, 1);
   }
 
   // Planets
@@ -1279,7 +1492,21 @@ function renderCanvas(nowSec) {
       : p.blinkTimer < 0
       ? 'blink'
       : 'calm';
-    drawPlanetBody(ctx, p.x, p.y, def.r, p.tier, p.ang, mood, def);
+    const sq = p.squash || 0;
+    const sx = 1 + sq * 0.55;
+    const sy = 1 - sq * 0.45;
+    drawPlanetBody(ctx, p.x, p.y, def.r, p.tier, p.ang, mood, def, nowSec, sx, sy);
+
+    if (p.id === matchHighlightId) {
+      ctx.save();
+      ctx.strokeStyle = '#6ee7ff';
+      ctx.globalAlpha = 0.45 + 0.35 * Math.sin(nowSec * 9);
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, def.r + 5, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     if (state.activePowerMode && p.id === state.hoverPlanetId) {
       ctx.save();
@@ -1324,8 +1551,22 @@ function renderCanvas(nowSec) {
     ctx.globalAlpha = Math.max(0, ft.life / ft.maxLife);
     ctx.font = `900 ${ft.size}px "Segoe UI", sans-serif`;
     ctx.textAlign = 'center';
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = 'rgba(2, 6, 23, 0.78)';
+    ctx.strokeText(ft.text, ft.x, ft.y);
     ctx.fillStyle = ft.color;
     ctx.fillText(ft.text, ft.x, ft.y);
+    ctx.restore();
+  }
+
+  // Active chain combo canvas badge
+  if (state.screen === 'playing' && state.comboCount >= 2 && state.comboTimer > 0) {
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, state.comboTimer * 2);
+    ctx.font = '900 15px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fde047';
+    ctx.fillText(t().comboBanner(state.comboCount), WALL_L + 12, 30);
     ctx.restore();
   }
 
@@ -1605,6 +1846,26 @@ function loop(ts) {
 
     if (state.shakeAmt > 0) state.shakeAmt = Math.max(0, state.shakeAmt - dt * 38);
     if (state.flashAlpha > 0) state.flashAlpha = Math.max(0, state.flashAlpha - dt * 2.2);
+
+    state.shootTimer -= dt;
+    if (state.shootTimer <= 0) {
+      state.shootTimer = 2.6 + Math.random() * 3.8;
+      state.shootingStars.push({
+        x: Math.random() * (W * 0.7),
+        y: 20 + Math.random() * (H * 0.35),
+        vx: 260 + Math.random() * 140,
+        vy: 110 + Math.random() * 70,
+        life: 0.45,
+        maxLife: 0.45
+      });
+    }
+    for (let i = state.shootingStars.length - 1; i >= 0; i--) {
+      const st = state.shootingStars[i];
+      st.x += st.vx * dt;
+      st.y += st.vy * dt;
+      st.life -= dt;
+      if (st.life <= 0) state.shootingStars.splice(i, 1);
+    }
 
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const pt = state.particles[i];
