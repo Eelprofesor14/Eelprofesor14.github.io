@@ -412,6 +412,7 @@ function killPlayer(customMsg) {
   state.ghosts.push({ x: cx, y: cy, life: 0.9, maxLife: 0.9 });
   const msg = customMsg || tr.quips[state.deaths % tr.quips.length];
   addPopup(Math.max(110, Math.min(W - 110, cx)), Math.max(60, cy - 28), msg, '#fca5a5');
+  platform.track('progression_failed', { step_id: 'trap_level', step_index: state.levelIdx + 1 });
   updateHUD();
 }
 
@@ -880,8 +881,16 @@ function render() {
   });
 
   const par1 = -px * 0.04;
-  ctx.fillStyle = 'rgba(255,255,255,0.032)';
+  ctx.fillStyle = 'rgba(255,255,255,0.036)';
   for (let i = 0; i < 8; i++) ctx.fillRect(par1 + 30 + i * 145, 70, 56, H - 70);
+  ctx.strokeStyle = 'rgba(148, 163, 184, 0.05)';
+  ctx.lineWidth = 1;
+  for (let gy = 80; gy < H; gy += 60) {
+    ctx.beginPath();
+    ctx.moveTo(0, gy);
+    ctx.lineTo(W, gy);
+    ctx.stroke();
+  }
 
   const par2 = -px * 0.08;
   for (let i = 0; i < 5; i++) {
@@ -1136,7 +1145,19 @@ function render() {
   }
 
   if (state.fakeDoor) drawDoor(state.fakeDoor, true);
-  if (state.door) drawDoor(state.door, false);
+  if (state.door) {
+    if (state.hasKey) {
+      const pulseR = 36 + Math.sin(state.time * 4.5) * 6;
+      const halo = ctx.createRadialGradient(state.door.x + state.door.w / 2, state.door.y + state.door.h / 2, 4, state.door.x + state.door.w / 2, state.door.y + state.door.h / 2, pulseR);
+      halo.addColorStop(0, 'rgba(250, 204, 21, 0.36)');
+      halo.addColorStop(1, 'rgba(250, 204, 21, 0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(state.door.x + state.door.w / 2, state.door.y + state.door.h / 2, pulseR, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    drawDoor(state.door, false);
+  }
 
   state.trails.forEach((trItem) => {
     ctx.save();

@@ -1662,9 +1662,13 @@ function bindEvents() {
     if (ev.key === 'ArrowRight' || ev.key === 'd' || ev.key === 'D') state.keys.right = false;
   });
 
-  el.btnStart.addEventListener('click', () => {
+  el.btnStart.addEventListener('click', async () => {
+    if (state.isAdPlaying) return;
     sound.unlock();
     sound.play('click', 0.7);
+    if (platform && platform.name === 'gamemonetize' && state.gamesPlayed === 0) {
+      await platform.showInterstitial('start');
+    }
     startNewRun();
   });
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Neon Deck: Syndicate Zero</title>
+  <title>Neon Deck: Cyber Grid</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308101e'/%3E%3Cpolygon points='32,10 52,32 32,54 12,32' fill='%2338bdf8'/%3E%3Ccircle cx='32' cy='32' r='8' fill='%23fbbf24'/%3E%3C/svg%3E" />
   
   <link rel="stylesheet" href="styles.css" />
@@ -16,17 +16,17 @@
     <header class="topbar">
       <div class="brand-group">
         <span class="logo"><span class="icon" data-icon="spark"></span><span id="logoTxt">NEON DECK</span></span>
-        <span class="pill ante" id="antePill">Ante 1/8 · Blind</span>
+        <span class="pill ante" id="antePill">Sector 1/8 · Node</span>
         <span class="pill mode-tag" id="modePill">Campaign</span>
-        <span class="pill money" id="moneyPill">$5</span>
-        <span class="pill hands" id="handsPill">Hands: 4</span>
-        <span class="pill discards" id="discardsPill">Discards: 3</span>
+        <span class="pill money" id="moneyPill">5 Cr</span>
+        <span class="pill hands" id="handsPill">Moves: 4</span>
+        <span class="pill discards" id="discardsPill">Cycles: 3</span>
         <span class="pill best" id="bestPill">Best: 0</span>
       </div>
       <div class="top-actions">
         <button class="btn-sm" id="codexBtn" type="button"><span class="icon" data-icon="codex"></span><span class="btn-lbl" id="codexBtnTxt">Codex (0/6)</span></button>
-        <button class="btn-sm" id="guideBtn" type="button"><span class="icon" data-icon="book"></span><span class="btn-lbl" id="guideBtnTxt">Hands</span></button>
-        <button class="btn-sm" id="deckViewBtn" type="button"><span class="icon" data-icon="deck"></span><span class="btn-lbl" id="deckBtnTxt">Deck (52)</span></button>
+        <button class="btn-sm" id="guideBtn" type="button"><span class="icon" data-icon="book"></span><span class="btn-lbl" id="guideBtnTxt">Combos</span></button>
+        <button class="btn-sm" id="deckViewBtn" type="button"><span class="icon" data-icon="deck"></span><span class="btn-lbl" id="deckBtnTxt">Cores (52)</span></button>
         <button class="btn-sm" id="speedBtn" type="button"><span class="icon" data-icon="speed"></span><span id="speedBtnTxt">1x</span></button>
         <button class="btn-sm" id="langBtn" type="button"><span class="icon" data-icon="globe"></span><span id="langTxt">EN</span></button>
         <button class="btn-sm" id="audioBtn" type="button"><span class="icon" id="audioIco" data-icon="audioOn"></span><span class="btn-lbl" id="audioBtnTxt">Audio</span></button>
@@ -41,8 +41,8 @@
           <div class="rival-top">
             <div class="rival-avatar" id="rivalAvatar"><span class="icon" data-icon="target"></span></div>
             <div>
-              <div class="rival-name" id="rivalName">Neon Blind 1</div>
-              <div class="rival-reward" id="rivalReward">Reward: +$4</div>
+              <div class="rival-name" id="rivalName">Neon Node 1</div>
+              <div class="rival-reward" id="rivalReward">Reward: +4 Cr</div>
             </div>
           </div>
           <div class="rival-quote" id="rivalQuote"></div>
@@ -51,8 +51,8 @@
 
         <div class="score-box">
           <div class="score-header">
-            <span class="score-label" id="roundScoreLbl">Round Score</span>
-            <span class="risk-badge" id="riskBadge"><span class="icon" data-icon="flame"></span><span id="riskBadgeTxt">RISK x2</span></span>
+            <span class="score-label" id="roundScoreLbl">Node Power</span>
+            <span class="risk-badge" id="riskBadge"><span class="icon" data-icon="flame"></span><span id="riskBadgeTxt">OVERCLOCK x2</span></span>
           </div>
           <div class="score-nums">
             <span class="score-curr" id="roundScore">0</span>
@@ -62,23 +62,23 @@
         </div>
 
         <div class="formula-panel" id="formulaPanel">
-          <div class="hand-name-preview" id="handNamePreview">Pick 1 to 5 cards</div>
+          <div class="hand-name-preview" id="handNamePreview">Select 1 to 5 data cards</div>
           <div class="formula-row">
             <div class="chip-box" id="chipsBox">0</div>
             <div class="formula-x">x</div>
             <div class="mult-box" id="multBox">0</div>
           </div>
-          <div class="hand-total-preview" id="handTotalPreview">Tap cards to build your hand</div>
+          <div class="hand-total-preview" id="handTotalPreview">Tap cards to link a combo pattern</div>
         </div>
 
         <button class="risk-btn" id="riskBtn" type="button">
           <span class="icon" data-icon="dice"></span>
-          <span id="riskBtnTxt">Double Stakes</span>
+          <span id="riskBtnTxt">Overclock x2</span>
         </button>
 
         <div class="stats-mini">
-          <div class="stat-tile"><div class="k" id="deckTileLbl">Draw Pile</div><div class="v" id="deckCountTile">52</div></div>
-          <div class="stat-tile"><div class="k" id="bestHandTileLbl">Best Hand</div><div class="v" id="bestHandTile" style="color:#38bdf8;">0</div></div>
+          <div class="stat-tile"><div class="k" id="deckTileLbl">Buffer Queue</div><div class="v" id="deckCountTile">52</div></div>
+          <div class="stat-tile"><div class="k" id="bestHandTileLbl">Best Combo</div><div class="v" id="bestHandTile" style="color:#38bdf8;">0</div></div>
         </div>
 
         <div class="log-box" id="logBox"></div>
@@ -87,14 +87,14 @@
       <section class="table-area">
         <div class="joker-rack-wrap">
           <div class="rack-header">
-            <span class="rack-title-grp"><span class="icon" data-icon="spark"></span><span id="jokerRackTitle">Active Jokers (0/5)</span></span>
+            <span class="rack-title-grp"><span class="icon" data-icon="spark"></span><span id="jokerRackTitle">Active Mods (0/5)</span></span>
             <span style="color:#38bdf8;" id="nextRankHint"></span>
           </div>
           <div class="joker-rack" id="jokerRack"></div>
         </div>
 
         <div class="play-stage" id="playStage">
-          <div class="big-callout" id="bigCallout">+0 CHIPS</div>
+          <div class="big-callout" id="bigCallout">+0 PWR</div>
           <div class="played-row" id="playedRow">
             <div class="stage-hint" id="stageHint"></div>
           </div>
@@ -106,13 +106,13 @@
           <div class="action-bar">
             <div class="action-left">
               <button class="btn-sm" id="sortRankBtn" type="button">Rank</button>
-              <button class="btn-sm" id="sortSuitBtn" type="button">Suit</button>
+              <button class="btn-sm" id="sortSuitBtn" type="button">Element</button>
               <button class="btn-sm" id="clearSelBtn" type="button">Clear</button>
             </div>
             <div class="action-center">
-              <button class="btn-play" id="playHandBtn" type="button" disabled>PLAY HAND</button>
-              <button class="btn-discard" id="discardBtn" type="button" disabled>DISCARD</button>
-              <button class="btn-bonus" id="bonusDiscardBtn" type="button" style="display:none;"><span class="icon" data-icon="tv"></span><span id="bonusDiscardTxt">+1 Discard (Ad)</span></button>
+              <button class="btn-play" id="playHandBtn" type="button" disabled>RUN COMBO</button>
+              <button class="btn-discard" id="discardBtn" type="button" disabled>CYCLE</button>
+              <button class="btn-bonus" id="bonusDiscardBtn" type="button" style="display:none;"><span class="icon" data-icon="tv"></span><span id="bonusDiscardTxt">+1 Cycle (Ad)</span></button>
             </div>
             <div class="action-right">
               <span class="pill" id="selectedCountPill">0 / 5</span>
@@ -126,13 +126,13 @@
   <!-- START MODAL -->
   <div class="overlay show" id="startOverlay">
     <div class="modal hero-modal">
-      <div class="modal-title"><span class="icon" data-icon="spark"></span><span id="heroTitle">NEON DECK: SYNDICATE ZERO</span></div>
+      <div class="modal-title"><span class="icon" data-icon="spark"></span><span id="heroTitle">NEON DECK: CYBER GRID</span></div>
       <p class="hero-sub" id="heroSub"></p>
 
       <div class="shop-section-title" id="step1Title">1. Choose Game Mode</div>
       <div class="mode-row" id="modeChoices">
         <button class="choice-btn active" data-mode="campaign" type="button">
-          <div class="dt" style="color:#38bdf8;"><span class="icon" data-icon="trophy"></span><span id="modeCampName">8-Ante Campaign</span></div>
+          <div class="dt" style="color:#38bdf8;"><span class="icon" data-icon="trophy"></span><span id="modeCampName">8-Sector Campaign</span></div>
           <div class="dd" id="modeCampSub"></div>
         </button>
         <button class="choice-btn" data-mode="daily" type="button">
@@ -148,24 +148,24 @@
       <div class="shop-section-title" id="step2Title">2. Choose Starting Deck</div>
       <div class="deck-choices" id="deckChoices">
         <button class="choice-btn active" data-deck="neon" type="button">
-          <div class="dt" style="color:#38bdf8;"><span class="icon" data-icon="bolt"></span><span id="deckNeonName">Neon Deck</span></div>
+          <div class="dt" style="color:#38bdf8;"><span class="icon" data-icon="bolt"></span><span id="deckNeonName">Neon System</span></div>
           <div class="dd" id="deckNeonSub"></div>
         </button>
         <button class="choice-btn" data-deck="crimson" type="button">
-          <div class="dt" style="color:#fb7185;"><span class="icon" data-icon="flame"></span><span id="deckCrimsonName">Crimson Deck</span></div>
+          <div class="dt" style="color:#fb7185;"><span class="icon" data-icon="flame"></span><span id="deckCrimsonName">Nova System</span></div>
           <div class="dd" id="deckCrimsonSub"></div>
         </button>
         <button class="choice-btn" data-deck="gold" type="button">
-          <div class="dt" style="color:#fbbf24;"><span class="icon" data-icon="crown"></span><span id="deckGoldName">Gold Deck</span></div>
+          <div class="dt" style="color:#fbbf24;"><span class="icon" data-icon="crown"></span><span id="deckGoldName">Solar System</span></div>
           <div class="dd" id="deckGoldSub"></div>
         </button>
         <button class="choice-btn" data-deck="quantum" type="button">
-          <div class="dt" style="color:#c084fc;"><span class="icon" data-icon="prism"></span><span id="deckQuantumName">Quantum Deck</span></div>
+          <div class="dt" style="color:#c084fc;"><span class="icon" data-icon="prism"></span><span id="deckQuantumName">Quantum System</span></div>
           <div class="dd" id="deckQuantumSub"></div>
         </button>
       </div>
 
-      <button class="btn-play" id="startGameBtn" type="button" style="width:100%;padding:12px;font-size:0.98rem;">ENTER THE TABLE</button>
+      <button class="btn-play" id="startGameBtn" type="button" style="width:100%;padding:12px;font-size:0.98rem;">LAUNCH GRID</button>
     </div>
   </div>
 
@@ -174,26 +174,26 @@
     <div class="modal" style="max-width:700px;">
       <div class="modal-head">
         <div class="modal-title"><span class="icon" data-icon="compass"></span><span id="pathTitle">Tactical Choice</span></div>
-        <span class="pill money" id="pathMoneyPill">$5</span>
+        <span class="pill money" id="pathMoneyPill">5 Cr</span>
       </div>
       <div class="boss-preview-bar" id="bossPreviewBar"></div>
       <div class="path-grid">
         <div class="path-card">
           <div>
-            <span class="path-tag" id="safeOptionTag">Safe Path</span>
-            <h3 style="margin:8px 0 4px;font-size:1.02rem;" id="safeBlindTitle">Play Blind</h3>
+            <span class="path-tag" id="safeOptionTag">Standard Route</span>
+            <h3 style="margin:8px 0 4px;font-size:1.02rem;" id="safeBlindTitle">Breach Node</h3>
             <p style="font-size:0.77rem;color:#cbd5e1;line-height:1.4;" id="safeBlindDesc"></p>
           </div>
-          <button class="btn-play" id="chooseSafeBtn" type="button" style="width:100%;">PLAY BLIND</button>
+          <button class="btn-play" id="chooseSafeBtn" type="button" style="width:100%;">ENTER NODE</button>
         </div>
         <div class="path-card risk-path">
           <div>
-            <span class="path-tag" id="riskOptionTag">Risk / Reward</span>
-            <h3 style="margin:8px 0 4px;font-size:1.02rem;color:#fde68a;" id="skipTagTitle">Skip Blind</h3>
+            <span class="path-tag" id="riskOptionTag">Bypass Bonus</span>
+            <h3 style="margin:8px 0 4px;font-size:1.02rem;color:#fde68a;" id="skipTagTitle">Bypass Node</h3>
             <p style="font-size:0.77rem;color:#fde68a;line-height:1.4;" id="skipTagDesc"></p>
             <p style="margin-top:6px;font-size:0.71rem;color:#fca5a5;" id="consequenceSkip"></p>
           </div>
-          <button class="btn-bonus" id="chooseSkipBtn" type="button" style="width:100%;padding:10px;font-size:0.84rem;">SKIP &amp; CLAIM TAG</button>
+          <button class="btn-bonus" id="chooseSkipBtn" type="button" style="width:100%;padding:10px;font-size:0.84rem;">BYPASS &amp; CLAIM BONUS</button>
         </div>
       </div>
     </div>
@@ -203,24 +203,24 @@
   <div class="overlay" id="shopOverlay">
     <div class="modal">
       <div class="modal-head">
-        <div class="modal-title"><span class="icon" data-icon="shop"></span><span id="shopTitle">Underground Shop</span></div>
+        <div class="modal-title"><span class="icon" data-icon="shop"></span><span id="shopTitle">Cyber Upgrade Lab</span></div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span class="pill money" id="shopMoneyPill">$0</span>
-          <span class="pill ante" id="shopNextAntePill">Next: Ante 1</span>
+          <span class="pill money" id="shopMoneyPill">0 Cr</span>
+          <span class="pill ante" id="shopNextAntePill">Next: Sector 1</span>
         </div>
       </div>
       <div class="cash-breakdown" id="cashBreakdown"></div>
-      <div class="shop-section-title" id="shopJokersTitle">Available Jokers</div>
+      <div class="shop-section-title" id="shopJokersTitle">Available Circuit Mods</div>
       <div class="shop-grid" id="shopJokersGrid"></div>
-      <div class="shop-section-title" id="shopUpgradesTitle">Planets &amp; Special Cards</div>
+      <div class="shop-section-title" id="shopUpgradesTitle">Cores &amp; Enhanced Data Cards</div>
       <div class="shop-grid" id="shopUpgradesGrid"></div>
-      <div class="shop-section-title" id="shopOwnedTitle">Your Jokers</div>
+      <div class="shop-section-title" id="shopOwnedTitle">Your Active Mods</div>
       <div class="joker-rack" id="shopOwnedJokers" style="min-height:66px;"></div>
       <div class="shop-footer">
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button class="btn-sm" id="rerollBtn" type="button"><span class="icon" data-icon="dice"></span><span id="rerollBtnTxt">Reroll ($4)</span></button>
-          <button class="btn-bonus" id="freeRerollAdBtn" type="button" style="display:none;"><span class="icon" data-icon="tv"></span><span id="freeRerollAdTxt">Free Reroll</span></button>
-          <button class="btn-bonus" id="bossPackAdBtn" type="button" style="display:none;"><span class="icon" data-icon="star"></span><span id="bossPackAdTxt">Free Rare Joker</span></button>
+          <button class="btn-sm" id="rerollBtn" type="button"><span class="icon" data-icon="dice"></span><span id="rerollBtnTxt">Refresh (4 Cr)</span></button>
+          <button class="btn-bonus" id="freeRerollAdBtn" type="button" style="display:none;"><span class="icon" data-icon="tv"></span><span id="freeRerollAdTxt">Free Refresh</span></button>
+          <button class="btn-bonus" id="bossPackAdBtn" type="button" style="display:none;"><span class="icon" data-icon="star"></span><span id="bossPackAdTxt">Free Rare Mod</span></button>
         </div>
         <button class="btn-play" id="nextRoundBtn" type="button">CONTINUE</button>
       </div>
@@ -231,18 +231,18 @@
   <div class="overlay" id="guideOverlay">
     <div class="modal" style="max-width:660px;">
       <div class="modal-head">
-        <div class="modal-title"><span class="icon" data-icon="book"></span><span id="guideModalTitle">Casino Handbook</span></div>
+        <div class="modal-title"><span class="icon" data-icon="book"></span><span id="guideModalTitle">Cyber Grid Manual</span></div>
         <button class="btn-sm" id="closeGuideBtn" type="button">Close</button>
       </div>
       <div class="tab-bar">
-        <button class="btn-sm active-toggle" id="tabHandsBtn" type="button">Hand Levels</button>
-        <button class="btn-sm" id="tabCodexBtn" type="button">Secret Synergies</button>
-        <button class="btn-sm" id="tabRankBtn" type="button">Casino Ranking</button>
-        <button class="btn-sm" id="tabDeckBtn" type="button">Deck Viewer</button>
+        <button class="btn-sm active-toggle" id="tabHandsBtn" type="button">Combo Matrix</button>
+        <button class="btn-sm" id="tabCodexBtn" type="button">Secret Combos</button>
+        <button class="btn-sm" id="tabRankBtn" type="button">Grid Leaderboard</button>
+        <button class="btn-sm" id="tabDeckBtn" type="button">Queue Viewer</button>
       </div>
       <div id="tabHandsView">
         <table class="guide-table">
-          <thead><tr><th id="thHand">Hand</th><th id="thLevel">Level</th><th id="thChips">Base Chips</th><th id="thMult">Base Mult</th></tr></thead>
+          <thead><tr><th id="thHand">Combo</th><th id="thLevel">Level</th><th id="thChips">Base PWR</th><th id="thMult">Base Amp</th></tr></thead>
           <tbody id="guideTableBody"></tbody>
         </table>
       </div>
@@ -268,13 +268,13 @@
   <!-- END MODAL -->
   <div class="overlay" id="endOverlay">
     <div class="modal hero-modal">
-      <div class="modal-title"><span class="icon" id="endIco" data-icon="trophy"></span><span id="endTitle">SYNDICATE CONQUERED!</span></div>
+      <div class="modal-title"><span class="icon" id="endIco" data-icon="trophy"></span><span id="endTitle">GRID ZERO BREACHED!</span></div>
       <p class="hero-sub" id="endSubtitle"></p>
       <div class="stats-mini" style="margin-bottom:14px;">
-        <div class="stat-tile"><div class="k" id="endAnteLbl">Ante Reached</div><div class="v" id="endAnte">1</div></div>
-        <div class="stat-tile"><div class="k" id="endBestHandLbl">Best Hand</div><div class="v" id="endBestHand" style="color:#38bdf8;">0</div></div>
-        <div class="stat-tile"><div class="k" id="endTotalScoreLbl">Total Score</div><div class="v" id="endTotalScore" style="color:#fbbf24;">0</div></div>
-        <div class="stat-tile"><div class="k" id="endSynergiesLbl">Synergies</div><div class="v" id="endSynergies" style="color:#c084fc;">0/6</div></div>
+        <div class="stat-tile"><div class="k" id="endAnteLbl">Sector Reached</div><div class="v" id="endAnte">1</div></div>
+        <div class="stat-tile"><div class="k" id="endBestHandLbl">Best Combo</div><div class="v" id="endBestHand" style="color:#38bdf8;">0</div></div>
+        <div class="stat-tile"><div class="k" id="endTotalScoreLbl">Total Power</div><div class="v" id="endTotalScore" style="color:#fbbf24;">0</div></div>
+        <div class="stat-tile"><div class="k" id="endSynergiesLbl">Combos Found</div><div class="v" id="endSynergies" style="color:#c084fc;">0/6</div></div>
       </div>
       <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
         <button class="btn-bonus" id="reviveSecondChanceBtn" type="button" style="display:none;padding:10px 14px;font-size:0.86rem;"><span class="icon" data-icon="tv"></span><span id="reviveSecondChanceTxt"></span></button>

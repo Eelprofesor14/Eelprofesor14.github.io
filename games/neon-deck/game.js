@@ -13,11 +13,11 @@ const SUITS = [
 ];
 
 const RANKS = [
-  { v: 2, l: '2', c: 2 }, { v: 3, l: '3', c: 3 }, { v: 4, l: '4', c: 4 },
-  { v: 5, l: '5', c: 5 }, { v: 6, l: '6', c: 6 }, { v: 7, l: '7', c: 7 },
-  { v: 8, l: '8', c: 8 }, { v: 9, l: '9', c: 9 }, { v: 10, l: '10', c: 10 },
-  { v: 11, l: 'J', c: 10 }, { v: 12, l: 'Q', c: 10 }, { v: 13, l: 'K', c: 10 },
-  { v: 14, l: 'A', c: 11 }
+  { v: 1, l: '1', c: 2 }, { v: 2, l: '2', c: 3 }, { v: 3, l: '3', c: 4 },
+  { v: 4, l: '4', c: 5 }, { v: 5, l: '5', c: 6 }, { v: 6, l: '6', c: 7 },
+  { v: 7, l: '7', c: 8 }, { v: 8, l: '8', c: 9 }, { v: 9, l: '9', c: 10 },
+  { v: 10, l: '10', c: 11 }, { v: 11, l: '11', c: 12 }, { v: 12, l: '12', c: 13 },
+  { v: 13, l: '13', c: 15 }
 ];
 
 const HAND_DEFS = {
@@ -92,28 +92,28 @@ const RANKING_RIVALS = [
 ];
 
 const JOKER_POOL = [
-  { id: 'neon_jester', icon: 'spark', rarity: 'common', cost: 4, apply: () => ({ addMult: 4, label: '+4M' }) },
-  { id: 'chip_thief', icon: 'gem', rarity: 'common', cost: 4, apply: () => ({ addChips: 45, label: '+45C' }) },
-  { id: 'pair_duo', icon: 'bolt', rarity: 'common', cost: 5, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { addMult: 10, label: '+10M' } : null) },
-  { id: 'pair_tower', icon: 'wall', rarity: 'common', cost: 5, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { addChips: 75, label: '+75C' } : null) },
-  { id: 'heart_fire', icon: 'suitH', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'H').length; return n ? { addMult: n * 4, label: `+${n * 4}M` } : null; } },
-  { id: 'diamond_rush', icon: 'suitD', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'D').length; return n ? { addMult: n * 4, label: `+${n * 4}M` } : null; } },
-  { id: 'spade_blade', icon: 'suitS', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'S').length; return n ? { addMult: n * 4, label: `+${n * 4}M` } : null; } },
-  { id: 'club_shield', icon: 'suitC', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'C').length; return n ? { addChips: n * 35, label: `+${n * 35}C` } : null; } },
-  { id: 'ace_volt', icon: 'bolt', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.rank === 14).length; return n ? { addChips: n * 55, addMult: n * 3, label: `+${n * 55}/+${n * 3}M` } : null; } },
-  { id: 'face_king', icon: 'crown', rarity: 'common', cost: 6, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.rank >= 11 && c.rank <= 13).length; return n ? { addChips: n * 45, label: `+${n * 45}C` } : null; } },
-  { id: 'trio_cosmic', icon: 'prism', rarity: 'rare', cost: 6, apply: (ctx) => (['three_kind', 'full_house', 'four_kind'].includes(ctx.handKey) ? { addMult: 16, label: '+16M' } : null) },
-  { id: 'flush_palette', icon: 'star', rarity: 'rare', cost: 6, apply: (ctx) => (['flush', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { addMult: 15, label: '+15M' } : null) },
-  { id: 'straight_turbo', icon: 'speed', rarity: 'rare', cost: 6, apply: (ctx) => (['straight', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { addChips: 115, label: '+115C' } : null) },
-  { id: 'minimalist', icon: 'target', rarity: 'rare', cost: 6, apply: (ctx) => (ctx.playedCards.length <= 3 ? { addMult: 16, label: '+16M' } : null) },
-  { id: 'banker', icon: 'coin', rarity: 'rare', cost: 6, apply: (ctx) => { const m = Math.floor(ctx.money / 4) * 2; return m > 0 ? { addMult: m, label: `+${m}M` } : null; } },
+  { id: 'neon_jester', icon: 'spark', rarity: 'common', cost: 4, apply: () => ({ addMult: 4, label: '+4A' }) },
+  { id: 'chip_thief', icon: 'gem', rarity: 'common', cost: 4, apply: () => ({ addChips: 45, label: '+45P' }) },
+  { id: 'pair_duo', icon: 'bolt', rarity: 'common', cost: 5, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { addMult: 10, label: '+10A' } : null) },
+  { id: 'pair_tower', icon: 'wall', rarity: 'common', cost: 5, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { addChips: 75, label: '+75P' } : null) },
+  { id: 'heart_fire', icon: 'suitH', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'H').length; return n ? { addMult: n * 4, label: `+${n * 4}A` } : null; } },
+  { id: 'diamond_rush', icon: 'suitD', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'D').length; return n ? { addMult: n * 4, label: `+${n * 4}A` } : null; } },
+  { id: 'spade_blade', icon: 'suitS', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'S').length; return n ? { addMult: n * 4, label: `+${n * 4}A` } : null; } },
+  { id: 'club_shield', icon: 'suitC', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.suit === 'C').length; return n ? { addChips: n * 35, label: `+${n * 35}P` } : null; } },
+  { id: 'ace_volt', icon: 'bolt', rarity: 'common', cost: 5, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.rank === 13).length; return n ? { addChips: n * 55, addMult: n * 3, label: `+${n * 55}P/+${n * 3}A` } : null; } },
+  { id: 'face_king', icon: 'crown', rarity: 'common', cost: 6, apply: (ctx) => { const n = ctx.scoringCards.filter((c) => c.rank >= 11 && c.rank <= 13).length; return n ? { addChips: n * 45, label: `+${n * 45}P` } : null; } },
+  { id: 'trio_cosmic', icon: 'prism', rarity: 'rare', cost: 6, apply: (ctx) => (['three_kind', 'full_house', 'four_kind'].includes(ctx.handKey) ? { addMult: 16, label: '+16A' } : null) },
+  { id: 'flush_palette', icon: 'star', rarity: 'rare', cost: 6, apply: (ctx) => (['flush', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { addMult: 15, label: '+15A' } : null) },
+  { id: 'straight_turbo', icon: 'speed', rarity: 'rare', cost: 6, apply: (ctx) => (['straight', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { addChips: 115, label: '+115P' } : null) },
+  { id: 'minimalist', icon: 'target', rarity: 'rare', cost: 6, apply: (ctx) => (ctx.playedCards.length <= 3 ? { addMult: 16, label: '+16A' } : null) },
+  { id: 'banker', icon: 'coin', rarity: 'rare', cost: 6, apply: (ctx) => { const m = Math.floor(ctx.money / 4) * 2; return m > 0 ? { addMult: m, label: `+${m}A` } : null; } },
   { id: 'wallet_turbo', icon: 'coin', rarity: 'common', cost: 5, onRoundWinBonus: 4, apply: () => null },
-  { id: 'holo_prism', icon: 'prism', rarity: 'rare', cost: 7, apply: () => ({ xMult: 1.5, label: 'x1.5M' }) },
-  { id: 'binary_star', icon: 'star', rarity: 'rare', cost: 7, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { xMult: 2, label: 'x2M' } : null) },
-  { id: 'royal_crown', icon: 'crown', rarity: 'epic', cost: 8, apply: (ctx) => (ctx.scoringCards.filter((c) => c.rank >= 11 && c.rank <= 13).length >= 2 ? { xMult: 2.5, label: 'x2.5M' } : null) },
-  { id: 'flush_hunter', icon: 'gem', rarity: 'epic', cost: 8, apply: (ctx) => (['flush', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { xMult: 2.5, label: 'x2.5M' } : null) },
-  { id: 'phoenix_last', icon: 'flame', rarity: 'epic', cost: 8, apply: (ctx) => (ctx.handsLeftAfter === 0 ? { xMult: 3, label: 'x3M' } : null) },
-  { id: 'snowball', icon: 'codex', rarity: 'epic', cost: 8, apply: (ctx) => { const x = +(1.25 + ctx.bossesBeaten * 0.25).toFixed(2); return { xMult: x, label: `x${x}M` }; } }
+  { id: 'holo_prism', icon: 'prism', rarity: 'rare', cost: 7, apply: () => ({ xMult: 1.5, label: 'x1.5A' }) },
+  { id: 'binary_star', icon: 'star', rarity: 'rare', cost: 7, apply: (ctx) => (['pair', 'two_pair'].includes(ctx.handKey) ? { xMult: 2, label: 'x2A' } : null) },
+  { id: 'royal_crown', icon: 'crown', rarity: 'epic', cost: 8, apply: (ctx) => (ctx.scoringCards.filter((c) => c.rank >= 11 && c.rank <= 13).length >= 2 ? { xMult: 2.5, label: 'x2.5A' } : null) },
+  { id: 'flush_hunter', icon: 'gem', rarity: 'epic', cost: 8, apply: (ctx) => (['flush', 'straight_flush', 'royal_flush'].includes(ctx.handKey) ? { xMult: 2.5, label: 'x2.5A' } : null) },
+  { id: 'phoenix_last', icon: 'flame', rarity: 'epic', cost: 8, apply: (ctx) => (ctx.handsLeftAfter === 0 ? { xMult: 3, label: 'x3A' } : null) },
+  { id: 'snowball', icon: 'codex', rarity: 'epic', cost: 8, apply: (ctx) => { const x = +(1.25 + ctx.bossesBeaten * 0.25).toFixed(2); return { xMult: x, label: `x${x}A` }; } }
 ];
 
 // Deterministic PRNG for Daily Challenge
@@ -222,16 +222,35 @@ function spawnBurst(x, y, color, count = 24) {
   }
 }
 
+let bgTick = 0;
 function animLoop() {
   if (!isGameplayBlocked()) {
+    bgTick += 0.014;
     bgCtx.clearRect(0, 0, cw, ch);
+
+    // Subtle cyber-grid horizon + drifting neon shards
+    const cell = 56;
+    const shift = (bgTick * 18) % cell;
+    bgCtx.strokeStyle = 'rgba(56, 189, 248, 0.055)';
+    bgCtx.lineWidth = 1;
+    bgCtx.beginPath();
+    for (let x = (cw * 0.5) % cell; x < cw; x += cell) {
+      bgCtx.moveTo(x, 0);
+      bgCtx.lineTo(x, ch);
+    }
+    for (let y = shift; y < ch; y += cell) {
+      bgCtx.moveTo(0, y);
+      bgCtx.lineTo(cw, y);
+    }
+    bgCtx.stroke();
+
     for (const o of bgOrbs) {
       o.x = (o.x + o.vx + 1) % 1;
       o.y = (o.y + o.vy + 1) % 1;
       const gx = o.x * cw;
       const gy = o.y * ch;
       const g = bgCtx.createRadialGradient(gx, gy, 0, gx, gy, o.r);
-      g.addColorStop(0, `hsla(${o.hue}, 85%, 55%, 0.09)`);
+      g.addColorStop(0, `hsla(${o.hue}, 85%, 55%, 0.11)`);
       g.addColorStop(1, `hsla(${o.hue}, 85%, 55%, 0)`);
       bgCtx.fillStyle = g;
       bgCtx.beginPath();
@@ -351,14 +370,14 @@ function evaluateHand(cards) {
   let isStraight = false;
   if (cards.length === 5 && groups.length === 5) {
     const vals = cards.map((c) => c.rank).sort((a, b) => a - b);
-    isStraight = (vals[4] - vals[0] === 4) || vals.join(',') === '2,3,4,5,14';
+    isStraight = (vals[4] - vals[0] === 4);
   }
 
   let handKey = 'high_card';
   let scoringCards = [];
   if (isFlush && isStraight) {
     const vals = cards.map((c) => c.rank).sort((a, b) => a - b);
-    handKey = vals[0] === 10 ? 'royal_flush' : 'straight_flush';
+    handKey = vals[0] === 9 ? 'royal_flush' : 'straight_flush';
     scoringCards = [...cards];
   } else if (groups[0].length === 4) { handKey = 'four_kind'; scoringCards = [...groups[0]]; }
   else if (groups[0].length === 3 && groups[1] && groups[1].length === 2) { handKey = 'full_house'; scoringCards = [...cards]; }
@@ -539,7 +558,7 @@ function openPathChoice() {
   const tagTxt = t.skipTags[tagId];
 
   document.getElementById('pathTitle').textContent = t.pathTitle(state.ante);
-  document.getElementById('pathMoneyPill').textContent = `$${state.money}`;
+  document.getElementById('pathMoneyPill').textContent = `${state.money} Cr`;
   document.getElementById('bossPreviewBar').innerHTML = `
     <span class="icon" style="font-size:1.5rem;">${ICONS[bossDef.icon] || ICONS.crown}</span>
     <div>${t.nextBossLabel(bossTxt.name, bossTxt.rule)}</div>
@@ -601,16 +620,16 @@ async function playSelectedHand() {
 
       if (c.enh === 'mult') {
         mult += 4;
-        addCardPop(cardEl, '+4M', 'mult');
+        addCardPop(cardEl, '+4A', 'mult');
         bumpBox('multBox');
       } else if (c.enh === 'holo') {
         mult = +(mult * 1.5).toFixed(1);
         sound.play('multHit', 0.76);
-        addCardPop(cardEl, 'x1.5M', 'mult');
+        addCardPop(cardEl, 'x1.5A', 'mult');
         bumpBox('multBox');
       } else if (c.enh === 'gold') {
         state.money += 3;
-        addCardPop(cardEl, '+$3', 'gold');
+        addCardPop(cardEl, '+3 Cr', 'gold');
         renderTopBar();
       }
     } else {
@@ -861,7 +880,7 @@ function renderShop() {
     if (lastCashInfo.riskBonus) parts.push(t.cashRisk(lastCashInfo.riskBonus));
     document.getElementById('cashBreakdown').innerHTML = t.cashBreakdownFmt(lastCashInfo.totalEarned, parts);
   }
-  document.getElementById('shopMoneyPill').textContent = `$${state.money}`;
+  document.getElementById('shopMoneyPill').textContent = `${state.money} Cr`;
   document.getElementById('shopNextAntePill').textContent = t.shopNextFmt(state.ante, state.isBoss);
   document.getElementById('rerollBtnTxt').textContent = t.rerollFmt(state.shop.rerollCost);
   document.getElementById('rerollBtn').disabled = state.money < state.shop.rerollCost;
@@ -880,7 +899,7 @@ function renderShop() {
     div.className = `shop-item ${jk.rarity}`;
     div.innerHTML = `
       <div>
-        <div class="shop-item-head"><span class="shop-item-head-l"><span class="icon">${ICONS[jk.icon] || ICONS.spark}</span><span>${jTxt.name}</span></span><span style="color:#fbbf24;">$${jk.cost}</span></div>
+        <div class="shop-item-head"><span class="shop-item-head-l"><span class="icon">${ICONS[jk.icon] || ICONS.spark}</span><span>${jTxt.name}</span></span><span style="color:#fbbf24;">${jk.cost} Cr</span></div>
         <div class="shop-item-desc">${jTxt.desc}</div>
       </div>
       <button class="btn-buy" data-buy-joker="${idx}" type="button" ${canBuy ? '' : 'disabled'}>
@@ -912,7 +931,7 @@ function renderShop() {
     div.className = `shop-item ${up.rarity || ''}`;
     div.innerHTML = `
       <div>
-        <div class="shop-item-head"><span class="shop-item-head-l"><span class="icon">${ico}</span><span>${title}</span></span><span style="color:#fbbf24;">$${up.cost}</span></div>
+        <div class="shop-item-head"><span class="shop-item-head-l"><span class="icon">${ico}</span><span>${title}</span></span><span style="color:#fbbf24;">${up.cost} Cr</span></div>
         <div class="shop-item-desc">${desc}</div>
       </div>
       <button class="btn-buy" data-buy-upg="${idx}" type="button" ${canBuy ? '' : 'disabled'}>
@@ -963,7 +982,7 @@ function renderTopBar() {
   antePill.textContent = t.anteFmt(state.ante, state.endless, state.isBoss);
   antePill.className = state.isBoss ? 'pill boss' : 'pill ante';
   document.getElementById('modePill').textContent = t.modes[state.mode] || t.modes.campaign;
-  document.getElementById('moneyPill').textContent = `$${state.money}`;
+  document.getElementById('moneyPill').textContent = `${state.money} Cr`;
   document.getElementById('handsPill').textContent = t.handsPillFmt(state.handsLeft);
   document.getElementById('discardsPill').textContent = t.discardsPillFmt(state.discardsLeft);
   document.getElementById('bestPill').textContent = t.bestPillFmt(fmt(bestRecord));
@@ -1039,11 +1058,13 @@ function renderJokers() {
   }
 }
 
-function buildCardEl(card, interactive = true) {
+function buildCardEl(card, interactive = true, comboUidSet = null) {
   const t = tr();
   const cardEl = document.createElement('div');
   const debuffed = isCardDebuffed(card);
-  cardEl.className = `pcard ${card.enh ? 'enh-' + card.enh : ''} ${card.facedown ? 'facedown' : ''} ${debuffed && !card.facedown ? 'debuffed' : ''}`;
+  const eliteCls = !card.facedown && card.rank >= 11 ? 'elite-node' : '';
+  const comboCls = interactive && comboUidSet && comboUidSet.has(card.uid) ? 'in-combo' : '';
+  cardEl.className = `pcard suit-card-${card.suit} ${card.enh ? 'enh-' + card.enh : ''} ${card.facedown ? 'facedown' : ''} ${debuffed && !card.facedown ? 'debuffed' : ''} ${eliteCls} ${comboCls}`.trim();
   cardEl.dataset.uid = card.uid;
 
   if (card.facedown) {
@@ -1073,7 +1094,10 @@ function buildCardEl(card, interactive = true) {
 function renderHand() {
   const wrap = document.getElementById('handCards');
   wrap.innerHTML = '';
-  for (const c of state.hand) wrap.appendChild(buildCardEl(c, true));
+  const selCards = state.hand.filter((c) => state.selectedIds.has(c.uid) && !c.facedown);
+  const selEv = selCards.length ? evaluateHand(selCards) : null;
+  const comboUidSet = selEv ? new Set(selEv.scoringCards.map((c) => c.uid)) : null;
+  for (const c of state.hand) wrap.appendChild(buildCardEl(c, true, comboUidSet));
   const maxPlay = getMaxPlayCards();
   document.getElementById('selectedCountPill').textContent = tr().selectedFmt(state.selectedIds.size, maxPlay);
   document.getElementById('playHandBtn').disabled = state.busy || state.selectedIds.size === 0 || state.handsLeft <= 0;

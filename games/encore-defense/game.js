@@ -695,6 +695,8 @@ function endGame(won) {
     markStageCleared(stg.id);
     refreshStageBadges();
     platform.onStageWin();
+  } else {
+    platform.track('progression_failed', { step_id: 'tour_venue', step_index: stg.levelNum, wave: state.wave + 1 });
   }
   platform.onScoreUpdate(state.score);
   platform.track(won ? 'stage_win' : 'stage_loss', { stage: stg.id, score: state.score, wave: state.wave + 1 });
@@ -1329,20 +1331,24 @@ function drawBoard() {
   ctx.fillRect(leftW - 7, geom.gridY, 4, geom.gridH);
   for (let r = 0; r < ROWS; r++) {
     const py = geom.gridY + (r + 0.5) * geom.cellH;
-    ctx.fillStyle = 'rgba(226, 232, 240, 0.2)';
+    const danger = state.enemies.some((e) => e.row === r && e.col < 1.8);
+    ctx.save();
+    ctx.fillStyle = danger ? 'rgba(239, 68, 68, 0.85)' : 'rgba(250, 204, 21, 0.35)';
+    if (danger) { ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 12; }
     ctx.beginPath();
-    ctx.arc(leftW - 11, py, 5, 0, Math.PI * 2);
+    ctx.arc(leftW - 11, py, danger ? 6.5 : 5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.restore();
   }
 
   ctx.fillStyle = '#facc15';
-  ctx.globalAlpha = 0.55;
-  ctx.fillRect(leftW - 2, geom.gridY, 2.5, geom.gridH);
+  ctx.globalAlpha = 0.65;
+  ctx.fillRect(leftW - 2, geom.gridY, 3, geom.gridH);
   ctx.globalAlpha = 1;
 
   ctx.save();
-  ctx.fillStyle = 'rgba(255,255,255,0.34)';
-  ctx.font = `900 ${Math.max(10, Math.floor(Math.min(geom.cellH * 0.2, leftW * 0.30)))}px system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(255,255,255,0.48)';
+  ctx.font = `900 ${Math.max(11, Math.floor(Math.min(geom.cellH * 0.22, leftW * 0.32)))}px system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.translate(leftW * 0.22, geom.gridY + geom.gridH / 2);
   ctx.rotate(-Math.PI / 2);
@@ -1451,6 +1457,10 @@ function drawBoard() {
     const x = geom.gridX + col * geom.cellW;
     const y = geom.gridY + row * geom.cellH;
     const unit = state.units.find((u) => u.row === row && u.col === col);
+
+    // Subtle full-lane sightline to make lane alignment effortless
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+    ctx.fillRect(geom.gridX, geom.gridY + row * geom.cellH, geom.gridW, geom.cellH);
 
     if (state.selectedUnit === 'shovel') {
       ctx.fillStyle = unit ? 'rgba(239,68,68,0.4)' : 'rgba(148,163,184,0.16)';
