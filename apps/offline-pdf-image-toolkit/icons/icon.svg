@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="55%" stop-color="#4338ca"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="doc" x1="120" y1="88" x2="360" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0e7ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Document sheet -->
+  <path d="M132 96C132 78.3269 146.327 64 164 64H288L380 156V380C380 397.673 365.673 412 348 412H164C146.327 412 132 397.673 132 380V96Z" fill="url(#doc)"/>
+  <path d="M288 64L380 156H312C298.745 156 288 145.255 288 132V64Z" fill="#a5b4fc"/>
+  <!-- PDF badge bar -->
+  <rect x="164" y="132" width="104" height="34" rx="10" fill="#ef4444"/>
+  <text x="216" y="155" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="20" letter-spacing="1.5">PDF</text>
+  <!-- Image frame inside document -->
+  <rect x="164" y="190" width="184" height="128" rx="18" fill="#0f172a"/>
+  <circle cx="212" cy="232" r="16" fill="#38bdf8"/>
+  <path d="M178 302L224 252L262 288L292 260L334 302H178Z" fill="#34d399"/>
+  <!-- Compression / Resize corner brackets -->
+  <path d="M164 352H260" stroke="#6366f1" stroke-width="14" stroke-linecap="round"/>
+  <path d="M164 380H228" stroke="#94a3b8" stroke-width="12" stroke-linecap="round"/>
+  <!-- Offline Shield / Lock badge -->
+  <circle cx="372" cy="368" r="68" fill="#0f172a" stroke="#38bdf8" stroke-width="10"/>
+  <path d="M372 328C358 328 346 339 346 353V363H340C336 363 332 367 332 371V401C332 405 336 409 340 409H404C408 409 412 405 412 401V371C412 367 408 363 404 363H398V353C398 339 386 328 372 328ZM360 353C360 346 365 341 372 341C379 341 384 346 384 353V363H360V353Z" fill="#38bdf8"/>
+</svg>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Offline CSV & JSON Inspector</title>
+  <meta name="theme-color" content="#059669" />
+  <meta name="description" content="100% offline CSV, TSV and JSON inspector, schema profiler, row filter and converter with zero cloud uploads." />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script type="module" crossorigin src="./assets/index-DtBbpMzI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CbiFBcZs.css">
+</head>
+<body>
+
+      <header class="app-header">
+        <div>
+          <h1>Offline CSV &amp; JSON Inspector</h1>
+          <p class="sub">100% offline • Local schema profiler • CSV ↔ JSON</p>
+        </div>
+        <span class="badge">OFFLINE</span>
+      </header>
+      <main class="grid">
+        <section class="card">
+          <h2>Load or Paste Data</h2>
+          <input id="fileInput" type="file" accept=".csv,.tsv,.json,.txt">
+          <textarea id="rawInput" rows="7" placeholder="Paste CSV, TSV, or JSON array here...">id,name,role,score\n1,Alice,Backend,94\n2,Bob,Data,88\n3,Carol,Infra,91</textarea>
+          <input id="filterInput" type="text" placeholder="Filter rows...">
+          <div class="actions">
+            <button id="btnParse" type="button">Inspect</button>
+            <button id="btnToJson" type="button" class="secondary">Export JSON</button>
+            <button id="btnToCsv" type="button" class="secondary">Export CSV</button>
+          </div>
+          <p id="status" class="status"></p>
+        </section>
+        <section class="card result-card">
+          <h2>Profile &amp; Preview</h2>
+          <div id="summary" class="metrics"></div>
+          <div class="table-wrap"><table id="previewTable"></table></div>
+        </section>
+      </main>
+    
+</body>
+</html>

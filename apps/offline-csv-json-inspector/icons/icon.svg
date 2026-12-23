@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0f172a"/>
+  <rect x="32" y="32" width="448" height="448" rx="92" fill="#059669" stroke="#34d399" stroke-width="10"/>
+  <text x="256" y="255" text-anchor="middle" dominant-baseline="central" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="120" fill="#ffffff">CSV</text>
+  <rect x="128" y="370" width="256" height="18" rx="9" fill="#34d399"/>
+</svg>

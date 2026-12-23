@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>3D Print Cost & Profit Calc</title>
+  <meta name="theme-color" content="#0284c7" />
+  <meta name="description" content="100% offline 3D printing cost, filament, electricity, labor, failure-risk and profit calculator with local CSV export." />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script type="module" crossorigin src="./assets/index-C-ilEuyB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-VScehKs2.css">
+</head>
+<body>
+
+      <header class="app-header">
+        <div>
+          <h1>3D Print Cost &amp; Profit Calc</h1>
+          <p class="sub">100% offline • Zero uploads • USD / EUR / Custom</p>
+        </div>
+        <span class="badge">OFFLINE</span>
+      </header>
+      <main class="grid">
+        <section class="card">
+          <h2>Material &amp; Print Inputs</h2>
+          <label>Spool Price ($)<input id="spoolPrice" type="number" step="0.01" value="22.00"></label>
+          <label>Spool Weight (g)<input id="spoolWeight" type="number" step="1" value="1000"></label>
+          <label>Part Filament (g)<input id="partGrams" type="number" step="0.1" value="85"></label>
+          <label>Print Time (hours)<input id="printHours" type="number" step="0.1" value="4.5"></label>
+          <label>Printer Power (W)<input id="printerWatts" type="number" step="1" value="180"></label>
+          <label>Electricity Rate ($/kWh)<input id="kwhRate" type="number" step="0.01" value="0.16"></label>
+          <label>Labor Prep/Finish (min)<input id="laborMins" type="number" step="1" value="15"></label>
+          <label>Labor Rate ($/hr)<input id="laborRate" type="number" step="0.5" value="20"></label>
+          <label>Failure Risk (%)<input id="failPct" type="number" step="1" value="10"></label>
+          <label>Markup / Margin (%)<input id="markupPct" type="number" step="1" value="65"></label>
+          <label>Marketplace Fee (%)<input id="feePct" type="number" step="0.5" value="12"></label>
+          <label>Quantity (Batch)<input id="qty" type="number" step="1" value="1" min="1"></label>
+        </section>
+        <section class="card result-card">
+          <h2>Breakdown &amp; Quote</h2>
+          <div id="results" class="metrics"></div>
+          <div class="actions">
+            <button id="btnCopy" type="button">Copy Quote</button>
+            <button id="btnExportCsv" type="button" class="secondary">Export CSV</button>
+          </div>
+          <p id="status" class="status"></p>
+        </section>
+      </main>
+    
+</body>
+</html>

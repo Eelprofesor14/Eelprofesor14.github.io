@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Subnet, CIDR & Cron Toolkit</title>
+  <meta name="theme-color" content="#d97706" />
+  <meta name="description" content="100% offline IPv4 CIDR subnet calculator, wildcard/netmask converter and 5-field cron schedule previewer." />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <script type="module" crossorigin src="./assets/index-nKqje_-j.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DAtopjSy.css">
+</head>
+<body>
+
+      <header class="app-header">
+        <div>
+          <h1>Subnet, CIDR &amp; Cron Toolkit</h1>
+          <p class="sub">100% offline • IPv4 CIDR • Cron Preview</p>
+        </div>
+        <span class="badge">OFFLINE</span>
+      </header>
+      <main class="grid">
+        <section class="card">
+          <h2>IPv4 CIDR Calculator</h2>
+          <label>IP / Prefix (e.g. 192.168.10.42/24)<input id="cidrInput" type="text" value="192.168.10.42/24"></label>
+          <div id="cidrResults" class="metrics"></div>
+        </section>
+        <section class="card result-card">
+          <h2>Cron Schedule Preview</h2>
+          <label>5-field Cron (min hr dom mon dow)<input id="cronInput" type="text" value="*/15 9-17 * * 1-5"></label>
+          <div id="cronResults" class="metrics"></div>
+          <p id="status" class="status"></p>
+        </section>
+      </main>
+    
+</body>
+</html>
