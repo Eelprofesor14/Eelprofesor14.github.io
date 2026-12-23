@@ -302,17 +302,23 @@ function resizeCanvas() {
   canvas.height = Math.floor(geom.h * dpr);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const padLeft = Math.max(44, Math.min(96, geom.w * 0.11));
-  const padRight = Math.max(16, geom.w * 0.032);
-  const padTop = Math.max(16, geom.h * 0.055);
-  const padBottom = Math.max(12, geom.h * 0.04);
+  const padLeft = Math.max(44, Math.min(92, geom.w * 0.11));
+  const padRight = Math.max(12, geom.w * 0.025);
+  const padTop = Math.max(14, geom.h * 0.045);
+  const padBottom = Math.max(10, geom.h * 0.035);
+
+  const availW = Math.max(200, geom.w - padLeft - padRight);
+  const availH = Math.max(120, geom.h - padTop - padBottom);
+  const cellW = availW / COLS;
+  const maxCellH = cellW * 1.38;
+  const gridH = Math.min(availH, maxCellH * ROWS);
 
   geom.gridX = padLeft;
-  geom.gridY = padTop;
-  geom.gridW = Math.max(180, geom.w - padLeft - padRight);
-  geom.gridH = Math.max(100, geom.h - padTop - padBottom);
-  geom.cellW = geom.gridW / COLS;
-  geom.cellH = geom.gridH / ROWS;
+  geom.gridW = availW;
+  geom.gridH = gridH;
+  geom.gridY = padTop + Math.max(0, (availH - gridH) * 0.45);
+  geom.cellW = cellW;
+  geom.cellH = gridH / ROWS;
   render();
 }
 
@@ -370,7 +376,7 @@ function applyLanguage() {
   pauseBtn.innerHTML = `${state.phase === 'paused' ? ICONS.play : ICONS.pause}<span>${state.phase === 'paused' ? tr.resumeHudBtn : tr.pauseBtn}</span>`;
   menuBtn.querySelector('span').textContent = tr.menuBtn;
   langBtn.querySelector('span').textContent = state.lang.toUpperCase();
-  tipShortcut.textContent = state.isDesktop ? tr.tipDesktop : tr.tipTouch;
+  tipShortcut.textContent = isTouchLayout() ? tr.tipTouch : tr.tipDesktop;
 
   refreshStageBadges();
   buildDeck();
@@ -2248,9 +2254,25 @@ window.addEventListener('focus', () => {
   }
 });
 
-const ro = new ResizeObserver(() => resizeCanvas());
+function isTouchLayout() {
+  return !state.isDesktop
+    || window.innerWidth <= 900
+    || window.innerHeight > window.innerWidth
+    || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+}
+
+function handleLayoutChange() {
+  resizeCanvas();
+  const touchUI = isTouchLayout();
+  document.body.classList.toggle('is-touch', touchUI);
+  if (tipShortcut) {
+    tipShortcut.textContent = touchUI ? t().tipTouch : t().tipDesktop;
+  }
+}
+
+const ro = new ResizeObserver(() => handleLayoutChange());
 ro.observe(stageWrap);
-window.addEventListener('resize', resizeCanvas);
+window.addEventListener('resize', handleLayoutChange);
 
 // --- Strict Startup Sequence ---
 async function boot() {
@@ -2261,7 +2283,7 @@ async function boot() {
   state.clearedStages = Array.isArray(info.clearedStages) ? info.clearedStages : [];
   state.isSdkMuted = info.isAudioEnabled === false;
   sfx.setSdkMuted(state.isSdkMuted);
-  document.body.classList.toggle('is-touch', !state.isDesktop);
+  document.body.classList.toggle('is-touch', isTouchLayout());
 
   platform.setLoadingProgress(65);
   await sfx.preload();
