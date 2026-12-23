@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Encore Defense</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%231d4ed8'/><path d='M16 5l3.2 6.8 7.5 1-5.5 5.2 1.4 7.4L16 21.8l-6.6 3.6 1.4-7.4L5.3 12.8l7.5-1L16 5z' fill='%23facc15'/></svg>" />
   
@@ -71,56 +71,61 @@
           <h1 id="startTitle">Encore Defense</h1>
           <p id="startSubtitle"></p>
 
-          <div class="section-label" id="teamSectionLabel"></div>
-          <div class="faction-grid">
-            <button type="button" class="faction-choice blue selected" id="chooseBlue">
-              <div class="faction-emoji" id="blueTeamIcon"></div>
-              <div>
-                <div class="faction-title" id="blueTeamTitle">Sonic Blue</div>
-                <div class="faction-sub" id="blueTeamSub"></div>
+          <div class="start-layout">
+            <div class="start-col-left">
+              <div class="section-label" id="teamSectionLabel"></div>
+              <div class="faction-grid">
+                <button type="button" class="faction-choice blue selected" id="chooseBlue">
+                  <div class="faction-emoji" id="blueTeamIcon"></div>
+                  <div>
+                    <div class="faction-title" id="blueTeamTitle">Sonic Blue</div>
+                    <div class="faction-sub" id="blueTeamSub"></div>
+                  </div>
+                </button>
+                <button type="button" class="faction-choice red" id="chooseRed">
+                  <div class="faction-emoji" id="redTeamIcon"></div>
+                  <div>
+                    <div class="faction-title" id="redTeamTitle">Crimson Beat</div>
+                    <div class="faction-sub" id="redTeamSub"></div>
+                  </div>
+                </button>
               </div>
-            </button>
-            <button type="button" class="faction-choice red" id="chooseRed">
-              <div class="faction-emoji" id="redTeamIcon"></div>
-              <div>
-                <div class="faction-title" id="redTeamTitle">Crimson Beat</div>
-                <div class="faction-sub" id="redTeamSub"></div>
+            </div>
+            <div class="start-col-right">
+              <div class="section-label" id="stageSectionLabel"></div>
+              <div class="stage-grid">
+                <button type="button" class="stage-choice selected" data-stage="plaza" id="stagePlaza">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
+                <button type="button" class="stage-choice" data-stage="night" id="stageNight">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
+                <button type="button" class="stage-choice" data-stage="storm" id="stageStorm">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
+                <button type="button" class="stage-choice" data-stage="studio" id="stageStudio">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
+                <button type="button" class="stage-choice" data-stage="gala" id="stageGala">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
+                <button type="button" class="stage-choice" data-stage="ballot" id="stageBallot">
+                  <span class="s-lvl"></span>
+                  <span class="s-title"></span>
+                  <span class="s-sub"></span>
+                </button>
               </div>
-            </button>
-          </div>
-
-          <div class="section-label" id="stageSectionLabel"></div>
-          <div class="stage-grid">
-            <button type="button" class="stage-choice selected" data-stage="plaza" id="stagePlaza">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
-            <button type="button" class="stage-choice" data-stage="night" id="stageNight">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
-            <button type="button" class="stage-choice" data-stage="storm" id="stageStorm">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
-            <button type="button" class="stage-choice" data-stage="studio" id="stageStudio">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
-            <button type="button" class="stage-choice" data-stage="gala" id="stageGala">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
-            <button type="button" class="stage-choice" data-stage="ballot" id="stageBallot">
-              <span class="s-lvl"></span>
-              <span class="s-title"></span>
-              <span class="s-sub"></span>
-            </button>
+            </div>
           </div>
 
           <button type="button" id="startBtn" class="primary-btn"></button>

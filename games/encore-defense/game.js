@@ -292,23 +292,32 @@ function markStageCleared(stageId) {
 }
 
 function resizeCanvas() {
+  const vw = Math.max(1, Math.floor(window.innerWidth || document.documentElement.clientWidth || 620));
+  const vh = Math.max(1, Math.floor(window.innerHeight || document.documentElement.clientHeight || 349));
+  if (appEl) {
+    appEl.style.width = `${vw}px`;
+    appEl.style.height = `${vh}px`;
+  }
+
   const rect = stageWrap.getBoundingClientRect();
   if (rect.width < 10 || rect.height < 10) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   geom.dpr = dpr;
-  geom.w = Math.max(280, Math.floor(rect.width));
-  geom.h = Math.max(140, Math.floor(rect.height));
+  geom.w = Math.max(1, Math.floor(rect.width));
+  geom.h = Math.max(1, Math.floor(rect.height));
   canvas.width = Math.floor(geom.w * dpr);
   canvas.height = Math.floor(geom.h * dpr);
+  canvas.style.width = `${geom.w}px`;
+  canvas.style.height = `${geom.h}px`;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const padLeft = Math.max(44, Math.min(92, geom.w * 0.11));
-  const padRight = Math.max(12, geom.w * 0.025);
-  const padTop = Math.max(14, geom.h * 0.045);
-  const padBottom = Math.max(10, geom.h * 0.035);
+  const padLeft = Math.max(30, Math.min(92, geom.w * 0.105));
+  const padRight = Math.max(10, geom.w * 0.028);
+  const padTop = Math.max(8, Math.min(22, geom.h * 0.05));
+  const padBottom = Math.max(8, Math.min(18, geom.h * 0.04));
 
-  const availW = Math.max(200, geom.w - padLeft - padRight);
-  const availH = Math.max(120, geom.h - padTop - padBottom);
+  const availW = Math.max(100, geom.w - padLeft - padRight);
+  const availH = Math.max(80, geom.h - padTop - padBottom);
   const cellW = availW / COLS;
   const maxCellH = cellW * 1.38;
   const gridH = Math.min(availH, maxCellH * ROWS);
