@@ -40,5 +40,26 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "dir": "ltr",
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "screenshots": [
+    {
+      "src": "./screenshots/screenshot-1-compress.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Batch Image Compressor \u2014 100% offline"
+    },
+    {
+      "src": "./screenshots/screenshot-2-pdf-tools.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "PDF Studio \u2014 Merge and convert images to PDF locally"
+    }
   ]
 }

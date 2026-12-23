@@ -26,7 +26,10 @@
         <section class="card">
           <h2>Load or Paste Data</h2>
           <input id="fileInput" type="file" accept=".csv,.tsv,.json,.txt">
-          <textarea id="rawInput" rows="7" placeholder="Paste CSV, TSV, or JSON array here...">id,name,role,score\n1,Alice,Backend,94\n2,Bob,Data,88\n3,Carol,Infra,91</textarea>
+          <textarea id="rawInput" rows="7" placeholder="Paste CSV, TSV, or JSON array here...">id,name,role,score
+1,Alice,Backend,94
+2,Bob,Data,88
+3,Carol,Infra,91</textarea>
           <input id="filterInput" type="text" placeholder="Filter rows...">
           <div class="actions">
             <button id="btnParse" type="button">Inspect</button>
@@ -42,5 +45,12 @@
         </section>
       </main>
     
+  <script>
+    if ('serviceWorker' in navigator && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
 </body>
 </html>
