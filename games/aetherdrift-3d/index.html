@@ -413,11 +413,14 @@
         </svg>
         <span id="lbl-forge" class="lbl-hide-sm">Forge</span>
       </button>
-      <button class="icon-btn hidden" id="btn-boost" title="2x Boost (Ad)">
-        <svg class="ico" viewBox="0 0 24 24" fill="#facc15" stroke="#f59e0b" stroke-width="1.4">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+      <button class="icon-btn hidden" id="btn-boost" title="2x Boost (Watch Ad)" aria-label="2x Boost (Watch Video Ad)">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="5" width="14" height="14" rx="2.5"/>
+          <polygon points="16 9.5 22 6.5 22 17.5 16 14.5" fill="#facc15" stroke="#f59e0b" stroke-width="1.2"/>
+          <polygon points="7.5 9.5 12 12 7.5 14.5" fill="#facc15" stroke="none"/>
         </svg>
         <span>2x</span>
+        <span style="font-size:9px;font-weight:900;line-height:1;padding:2px 4px;border-radius:4px;background:#facc15;color:#111827;letter-spacing:0.04em;margin-left:1px;">AD</span>
       </button>
       <button class="icon-btn" id="btn-lang" title="Language">
         <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -582,7 +585,7 @@
   (() => {
     'use strict';
     const TARGET_PLATFORM = 'standalone';
-    const GAME_VERSION = '2.0.1';
+    const GAME_VERSION = '2.0.2';
     const SAVE_KEY = 'aetherdrift_3d_v2_save';
 
     /* =========================================================================
