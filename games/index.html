@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19 Free Browser Games — Instant Play HTML5 &amp; 3D | Eelprofesor14</title>
+  <meta name="description" content="Play 19 free instant-play HTML5 and 3D browser games by Eelprofesor14 — including Sunshore Isle 3D, Jingle Smash: Holiday Wreck, Siege Wreck 3D, Aetherdrift 3D, Orbit Breaker, and Bastion Merge. No downloads, no sign-up." />
+  <link rel="canonical" href="https://eelprofesor14.github.io/games/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="19 Free Browser Games — Instant Play HTML5 &amp; 3D" />
+  <meta property="og:description" content="Play 19 free 3D, arcade, merge, defense, racing and card-battler browser games instantly on desktop and mobile." />
+  <meta property="og:url" content="https://eelprofesor14.github.io/games/" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --teal: #2dd4bf;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--text); font-family: var(--sans);
+      line-height: 1.55; -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+      align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 13px;
+    }
+    nav .links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero { padding: 36px 0 22px; }
+    .pill {
+      display: inline-block; font-family: var(--mono); font-size: 12px;
+      color: var(--accent); background: #0c2638; border: 1px solid #38bdf844;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); letter-spacing: -0.02em; line-height: 1.12; margin-bottom: 10px; }
+    .lead { color: var(--muted); max-width: 700px; font-size: 17px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin: 34px 0 16px;
+    }
+    h2 { font-size: 21px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      font-family: var(--mono); font-size: 12px; padding: 6px 12px;
+      border-radius: 6px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); cursor: pointer;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--accent); border-color: var(--accent); background: #0c2638;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: #38bdf866; transform: translateY(-2px); }
+    .card.top { border-color: #fbbf2455; }
+    .card.hidden { display: none; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .tag {
+      font-family: var(--mono); font-size: 10px; text-transform: uppercase;
+      letter-spacing: .05em; padding: 3px 7px; border-radius: 5px;
+      background: #1e293b; color: #cbd5e1;
+    }
+    .tag.hot { background: #3b2a08; color: var(--gold); border: 1px solid #fbbf2444; }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 8px 13px; border-radius: 7px; background: var(--accent);
+      color: #082f49; font-weight: 600; font-size: 13px;
+    }
+    .btn:hover { background: #7dd3fc; text-decoration: none; }
+    .btn-alt {
+      background: transparent; color: var(--text); border: 1px solid var(--border); font-weight: 500;
+    }
+    .btn-alt:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .cross {
+      margin-top: 44px; padding: 24px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f292a 0%, #111827 100%);
+      border: 1px solid #2dd4bf33;
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    }
+    .cross h3 { font-size: 18px; margin-bottom: 4px; color: var(--text); }
+    .cross p { color: var(--muted); font-size: 14px; }
+    .cross .btn-teal {
+      background: var(--teal); color: #042f2e; font-weight: 600; padding: 10px 16px; border-radius: 8px; font-size: 14px;
+    }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../"><strong>Eelprofesor14</strong></a>
+      <div class="links">
+        <a href="./" aria-current="page">Browser Games (19)</a>
+        <a href="../apps/">Offline Apps (4)</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="mailto:szazo39@gmail.com">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">19 Live Browser Games &middot; Desktop &amp; Mobile &middot; No Download</div>
+      <h1>Free Instant-Play Browser Arcade</h1>
+      <p class="lead">
+        All 19 HTML5 and 3D games created by Eelprofesor14, playable directly in your browser.
+        Start with our most-played titles below or filter by genre to discover the full catalog.
+      </p>
+    </header>
+
+    <div class="section-head">
+      <h2>Catalog (Most Played First)</h2>
+      <div class="filters" role="tablist" aria-label="Filter games">
+        <button class="filter-btn active" data-filter="all">All (19)</button>
+        <button class="filter-btn" data-filter="top">Most Played</button>
+        <button class="filter-btn" data-filter="3d">3D &amp; Action</button>
+        <button class="filter-btn" data-filter="arcade">Arcade &amp; Physics</button>
+        <button class="filter-btn" data-filter="strategy">Merge &amp; Strategy</button>
+      </div>
+    </div>
+
+    <section class="grid" id="gamesGrid" aria-label="Games catalog">
+      <article class="card top" data-cat="top 3d">
+        <div>
+          <div class="badges"><span class="tag hot">#1 Most Played</span><span class="tag">3D Adventure</span></div>
+          <h3>Sunshore Isle 3D</h3>
+          <p>Our flagship 3D island adventure with bosses, upgrades, achievements and quick-session progression.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/hdvrex4svefgxo" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card top" data-cat="top arcade">
+        <div>
+          <div class="badges"><span class="tag hot">#2 Holiday Pick</span><span class="tag">Physics Arcade</span></div>
+          <h3>Jingle Smash: Holiday Wreck</h3>
+          <p>Fast festive destruction arcade with bite-sized stages and satisfying chain reactions.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/gymnvk2npazadc" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card top" data-cat="top 3d arcade">
+        <div>
+          <div class="badges"><span class="tag hot">#3 Top Played</span><span class="tag">3D Destruction</span></div>
+          <h3>Siege Wreck 3D</h3>
+          <p>Demolish forts and structures in 3D physics stages built for fast, replayable sessions.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/b2i2cfm5u4iakv" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card top" data-cat="top 3d">
+        <div>
+          <div class="badges"><span class="tag hot">Featured</span><span class="tag">3D Action</span></div>
+          <h3>Aetherdrift 3D: Shattered Isles</h3>
+          <p>Soar and battle across floating shattered islands in crisp browser 3D.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/euecxp6gqb3gmj" target="_blank" rel="noopener">Playgama &rarr;</a>
+          <a class="btn btn-alt" href="./aetherdrift-3d/">Mirror</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arcade">
+        <div>
+          <div class="badges"><span class="tag">Arcade</span></div>
+          <h3>Orbit Breaker</h3>
+          <p>High-energy orbital brick-breaking arcade action tuned for mobile and desktop.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/3zp2l2c5h7p6rb" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="strategy">
+        <div>
+          <div class="badges"><span class="tag">Merge &middot; Defense</span></div>
+          <h3>Bastion Merge</h3>
+          <p>Merge units and upgrade defenses to hold back increasingly tough waves.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/j5vzc3h72c5uyy" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arcade">
+        <div>
+          <div class="badges"><span class="tag">Pinball Arcade</span></div>
+          <h3>Relic Pinball</h3>
+          <p>Classic arcade pinball feel with ancient relic aesthetics and combo targets.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/s6yhj3kqrog2fv" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="strategy">
+        <div>
+          <div class="badges"><span class="tag">Deck / Strategy</span></div>
+          <h3>Neon Deck</h3>
+          <p>Cyber-styled card strategy game (zero gambling/casino mechanics) built for crisp turns.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/hoesikkxlo76nr" target="_blank" rel="noopener">Playgama &rarr;</a>
+          <a class="btn btn-alt" href="./neon-deck/">Mirror</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="strategy">
+        <div>
+          <div class="badges"><span class="tag">Merge Puzzle</span></div>
+          <h3>Cosmo Merge</h3>
+          <p>Relaxing yet addictive cosmic merge puzzle playable in one hand or mouse.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/2zgdfl4el6ugly" target="_blank" rel="noopener">Playgama &rarr;</a>
+          <a class="btn btn-alt" href="./cosmo-merge/">Mirror</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="strategy">
+        <div>
+          <div class="badges"><span class="tag">Tower Defense</span></div>
+          <h3>Encore Defense</h3>
+          <p>Tactical wave defense with snappy upgrades and mobile-ready controls.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/szzqqhmvdm63u5" target="_blank" rel="noopener">Playgama &rarr;</a>
+          <a class="btn btn-alt" href="./encore-defense/">Mirror</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="strategy">
+        <div>
+          <div class="badges"><span class="tag">Trap / Strategy</span></div>
+          <h3>Total Trap</h3>
+          <p>Outsmart incoming foes with timed traps and clever arena setups.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/rawra6p37fz24k" target="_blank" rel="noopener">Playgama &rarr;</a>
+          <a class="btn btn-alt" href="./total-trap/">Mirror</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">Racing</span></div>
+          <h3>Apex Drift</h3>
+          <p>Precision drift racing arcade focused on corner speed and tight lines.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/udobcoo2olensq" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">Action</span></div>
+          <h3>Sunblade</h3>
+          <p>Fast action combat built around crisp strikes and dodge timing.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/o6lqgm4coqo2pz" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d arcade">
+        <div>
+          <div class="badges"><span class="tag">3D Action</span></div>
+          <h3>Skyhook Rush 3D</h3>
+          <p>High-altitude grappling rush with split-second aerial momentum.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/xgccyaphoxg77h" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="arcade strategy">
+        <div>
+          <div class="badges"><span class="tag">Arcade</span></div>
+          <h3>Core Harvester</h3>
+          <p>Harvest energy cores, dodge hazards and chain upgrades across runs.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/2ocqsdcmo6rgb2" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">New &middot; 3D</span></div>
+          <h3>Primal Rift 3D: Dino Frontier</h3>
+          <p>Explore a prehistoric 3D frontier packed with action and danger.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/eqjba7la4rsmqq" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">New &middot; 3D</span></div>
+          <h3>Corsair Horizon 3D: Sea of Crowns</h3>
+          <p>Set sail in a 3D naval adventure across contested island waters.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/vxmqfaecesbjqx" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">New &middot; 3D</span></div>
+          <h3>Starvanguard 3D: Galactic Odyssey</h3>
+          <p>Pilot through deep-space 3D sectors in this fast galactic odyssey.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/cm3wpbvuze224g" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+
+      <article class="card" data-cat="3d">
+        <div>
+          <div class="badges"><span class="tag">New &middot; 3D</span></div>
+          <h3>Cyberdrift 2099: Neon Heist</h3>
+          <p>High-speed neon heist racing set in a futuristic 2099 cityscape.</p>
+        </div>
+        <div class="actions">
+          <a class="btn" href="https://playgama.ai/play/mrqewdfkzwkq5y" target="_blank" rel="noopener">Play Now &rarr;</a>
+        </div>
+      </article>
+    </section>
+
+    <aside class="cross">
+      <div>
+        <h3>Need free offline utilities?</h3>
+        <p>PDF &amp; Image Toolkit, 3D Print Cost Calc, CSV/JSON Inspector &amp; Subnet/Cron Toolkit &mdash; zero uploads.</p>
+      </div>
+      <a class="btn-teal" href="../apps/">Explore 4 Offline Apps &rarr;</a>
+    </aside>
+
+    <footer>
+      <span>&copy; 2026 Eelprofesor14 (Santiago Zazo) &middot; 19 free browser games</span>
+      <span><a href="../privacy.html">Privacy Policy</a> &middot; <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#gamesGrid .card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(card => {
+          const cats = (card.dataset.cat || '').split(/\s+/);
+          card.classList.toggle('hidden', f !== 'all' && !cats.includes(f));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

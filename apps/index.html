@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Offline Web Utilities — Zero Uploads, No Sign-Up | Eelprofesor14</title>
+  <meta name="description" content="4 free, privacy-first, 100% client-side offline web tools: PDF & Image Toolkit, 3D Print Cost & Profit Calc, CSV & JSON Inspector, and Subnet, CIDR & Cron Toolkit. Zero cloud uploads, no account required." />
+  <link rel="canonical" href="https://eelprofesor14.github.io/apps/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Free Offline Web Utilities — Zero Uploads, No Sign-Up" />
+  <meta property="og:description" content="PDF & Image compressor/merger, 3D print profit calculator, CSV/JSON schema inspector, and IPv4 CIDR + Cron toolkit. Runs 100% in your browser." />
+  <meta property="og:url" content="https://eelprofesor14.github.io/apps/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Eelprofesor14 Free Offline Web Utilities",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Offline PDF & Image Toolkit",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Web, Android",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "url": "https://eelprofesor14.github.io/apps/offline-pdf-image-toolkit/",
+          "description": "Free client-side batch JPG/PNG/WebP compressor, Images-to-PDF converter, PDF merger, and visual batch crop & resize tool with zero uploads."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "3D Print Cost & Profit Calc",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web, Android",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "url": "https://eelprofesor14.github.io/apps/3d-print-cost-profit-calc/",
+          "description": "Offline 3D printing filament, electricity, labor, failure-risk, marketplace fee and profit calculator with batch quote copy and CSV export."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Offline CSV & JSON Inspector",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Web, Android",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "url": "https://eelprofesor14.github.io/apps/offline-csv-json-inspector/",
+          "description": "Client-side CSV, TSV and JSON inspector, local schema profiler, instant row filter and CSV/JSON converter with zero server uploads."
+        }
+      },
+      {
+        "@type": "ListItem",
+        "position": 4,
+        "item": {
+          "@type": "SoftwareApplication",
+          "name": "Subnet, CIDR & Cron Toolkit",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Web, Android",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "url": "https://eelprofesor14.github.io/apps/subnet-cidr-cron-toolkit/",
+          "description": "Fast offline IPv4 CIDR subnet calculator, netmask/wildcard converter and 5-field cron schedule previewer."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #172033;
+      --border: #1f2937;
+      --accent: #2dd4bf;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 40px 24px 72px; }
+    nav {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between;
+      align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border);
+      font-family: var(--mono); font-size: 13px;
+    }
+    nav .links { display: flex; flex-wrap: wrap; gap: 16px; }
+    .hero { padding: 36px 0 28px; }
+    .pill {
+      display: inline-block; font-family: var(--mono); font-size: 12px;
+      color: var(--accent); background: #0f292a; border: 1px solid #2dd4bf44;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(28px, 4.5vw, 42px); letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 12px; }
+    .lead { color: var(--muted); max-width: 680px; font-size: 17px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; margin-top: 28px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: #2dd4bf66; transform: translateY(-2px); }
+    .tag { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 8px; }
+    .card h2 { font-size: 20px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+    .features { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+    .features li {
+      font-family: var(--mono); font-size: 11px; color: #cbd5e1;
+      background: #1e293b; border: 1px solid var(--border); padding: 3px 8px; border-radius: 6px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 16px; border-radius: 8px; background: var(--accent);
+      color: #042f2e; font-weight: 600; font-size: 14px;
+    }
+    .btn:hover { background: #5eead4; text-decoration: none; }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); background: var(--surface-hover); }
+    .cross {
+      margin-top: 44px; padding: 24px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f292a 0%, #111827 100%);
+      border: 1px solid #2dd4bf33;
+      display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center;
+    }
+    .cross h3 { font-size: 18px; margin-bottom: 4px; }
+    .cross p { color: var(--muted); font-size: 14px; }
+    footer {
+      margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a href="../"><strong>Eelprofesor14</strong></a>
+      <div class="links">
+        <a href="./" aria-current="page">Offline Apps (4)</a>
+        <a href="../games/">Browser Games (19)</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="mailto:szazo39@gmail.com">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">100% Client-Side &middot; Zero Uploads &middot; Free &amp; PWA-Ready</div>
+      <h1>Free Offline Web Utilities</h1>
+      <p class="lead">
+        Lightweight, privacy-first browser tools built by Santiago Zazo (Eelprofesor14).
+        Every file stays on your device &mdash; no accounts, no cloud uploads, no server tracking.
+        Works offline as a PWA on desktop and mobile.
+      </p>
+    </header>
+
+    <section class="grid" aria-label="Offline utility apps">
+      <article class="card">
+        <div>
+          <div class="tag">PDF &amp; Images &middot; Privacy-First</div>
+          <h2>Offline PDF &amp; Image Toolkit</h2>
+          <p>Batch compress JPG/PNG/WebP, turn images into PDFs (A4/Letter/Fit), merge multiple PDFs with page ordering, and batch crop &amp; resize locally.</p>
+          <ul class="features">
+            <li>JPG/PNG/WebP</li>
+            <li>Merge PDF</li>
+            <li>Images to PDF</li>
+            <li>Batch Crop</li>
+          </ul>
+        </div>
+        <a class="btn" href="./offline-pdf-image-toolkit/">Open Tool &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">3D Printing &middot; Makers &amp; Sellers</div>
+          <h2>3D Print Cost &amp; Profit Calc</h2>
+          <p>Calculate true unit cost including filament spool weight, electricity kWh, prep/finish labor, failure risk, marketplace fees, markup and batch quotes.</p>
+          <ul class="features">
+            <li>USD / EUR / Custom</li>
+            <li>Failure Risk %</li>
+            <li>Batch Qty</li>
+            <li>CSV Export</li>
+          </ul>
+        </div>
+        <a class="btn" href="./3d-print-cost-profit-calc/">Open Tool &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">Data &amp; Developers &middot; Local</div>
+          <h2>Offline CSV &amp; JSON Inspector</h2>
+          <p>Inspect CSV, TSV and JSON arrays locally in your browser. Instant schema profiling, row filtering and clean CSV &harr; JSON export with zero uploads.</p>
+          <ul class="features">
+            <li>CSV / TSV / JSON</li>
+            <li>Schema Profiler</li>
+            <li>Row Filter</li>
+            <li>CSV &harr; JSON</li>
+          </ul>
+        </div>
+        <a class="btn" href="./offline-csv-json-inspector/">Open Tool &rarr;</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag">SysAdmin &middot; Networking &amp; Ops</div>
+          <h2>Subnet, CIDR &amp; Cron Toolkit</h2>
+          <p>Fast offline IPv4 CIDR subnet calculator, netmask/wildcard converter and 5-field cron schedule previewer for developers, network engineers and sysadmins.</p>
+          <ul class="features">
+            <li>IPv4 CIDR</li>
+            <li>Netmask / Wildcard</li>
+            <li>5-Field Cron</li>
+            <li>Zero Tracking</li>
+          </ul>
+        </div>
+        <a class="btn" href="./subnet-cidr-cron-toolkit/">Open Tool &rarr;</a>
+      </article>
+    </section>
+
+    <aside class="cross">
+      <div>
+        <h3>Take a 2-minute break</h3>
+        <p>Explore 19 free instant-play 3D &amp; arcade browser games &mdash; no download needed.</p>
+      </div>
+      <a class="btn btn-ghost" href="../games/">Play Free Browser Games &rarr;</a>
+    </aside>
+
+    <footer>
+      <span>&copy; 2026 Eelprofesor14 (Santiago Zazo) &middot; Free offline tools</span>
+      <span><a href="../privacy.html">Privacy Policy</a> &middot; <a href="https://github.com/Eelprofesor14" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </div>
+</body>
+</html>
