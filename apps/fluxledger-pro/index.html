@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FluxLedger Pro" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>FluxLedger Pro — Cashflow, Tax Vault &amp; Quotes</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="FluxLedger Pro" class="brand-icon" />
+        <div>
+          <h1 data-i18n="app_title">FluxLedger Pro</h1>
+          <p class="subtitle" data-i18n="app_subtitle">Finanzas Freelance, Reserva Fiscal y Presupuestos (100% Offline)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="currencySelect" aria-label="Currency">
+          <option value="USD">USD $</option>
+          <option value="ARS">ARS $</option>
+          <option value="EUR">EUR €</option>
+          <option value="BRL">BRL R$</option>
+          <option value="MXN">MXN $</option>
+        </select>
+        <select id="langSelect" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="slate">Slate Dark</option>
+          <option value="paper">Paper Light</option>
+          <option value="contrast">High Contrast</option>
+          <option value="emerald">Emerald Pro</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs no-print" role="tablist">
+      <button class="tab-btn active" data-tab="dashboard" data-i18n="tab_dashboard">Resumen &amp; Runway</button>
+      <button class="tab-btn" data-tab="ledger" data-i18n="tab_ledger">Movimientos</button>
+      <button class="tab-btn" data-tab="quotes" data-i18n="tab_quotes">Presupuestos / PDF</button>
+      <button class="tab-btn" data-tab="pricing" data-i18n="tab_pricing">Calculadora Tarifa</button>
+      <button class="tab-btn" data-tab="settings" data-i18n="tab_settings">Backup &amp; Opciones</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid">
+          <article class="card kpi-card">
+            <span class="kpi-label" data-i18n="kpi_net">Saldo Disponible Real</span>
+            <strong id="kpiNet" class="kpi-value">$0</strong>
+            <small id="kpiNetSub" class="muted">Después de apartar impuestos</small>
+          </article>
+          <article class="card kpi-card accent-gold">
+            <span class="kpi-label" data-i18n="kpi_tax">Bóveda de Impuestos</span>
+            <strong id="kpiTax" class="kpi-value">$0</strong>
+            <small id="kpiTaxSub" class="muted">Reserva apartada (15%)</small>
+          </article>
+          <article class="card kpi-card accent-green">
+            <span class="kpi-label" data-i18n="kpi_runway">Pista de Aterrizaje (Runway)</span>
+            <strong id="kpiRunway" class="kpi-value">0.0 m</strong>
+            <small id="kpiRunwaySub" class="muted">Meses cubiertos según gasto mensual</small>
+          </article>
+          <article class="card kpi-card accent-warn">
+            <span class="kpi-label" data-i18n="kpi_pending">Por Cobrar (Pendiente)</span>
+            <strong id="kpiPending" class="kpi-value">$0</strong>
+            <small class="muted" data-i18n="kpi_pending_sub">Facturas y trabajos sin cobrar</small>
+          </article>
+        </div>
+
+        <div class="split-grid">
+          <article class="card">
+            <div class="card-head">
+              <h2 data-i18n="chart_title">Flujo de Caja (Últimos 6 Meses)</h2>
+              <span class="badge" data-i18n="offline_badge">100% Local &amp; Privado</span>
+            </div>
+            <div id="cashflowChart" class="chart-wrap"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <h2 data-i18n="quick_add">Carga Rápida (&lt;5s)</h2>
+            </div>
+            <form id="quickTxForm" class="stack-form">
+              <div class="row-2">
+                <select id="qType">
+                  <option value="income" data-i18n="opt_income">Ingreso (+)</option>
+                  <option value="expense" data-i18n="opt_expense">Gasto (-)</option>
+                </select>
+                <select id="qStatus">
+                  <option value="paid" data-i18n="opt_paid">Cobrado / Pagado</option>
+                  <option value="pending" data-i18n="opt_pending">Pendiente</option>
+                </select>
+              </div>
+              <input id="qDesc" type="text" placeholder="Ej: Diseño Web Cliente / Alquiler / Insumos" required />
+              <div class="row-2">
+                <input id="qAmount" type="number" step="0.01" min="0.01" placeholder="Monto" required />
+                <input id="qCategory" type="text" placeholder="Categoría (Proyecto, Materiales...)" value="General" />
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="btn_save_tx">Guardar Movimiento</button>
+            </form>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: LEDGER -->
+      <section id="tab-ledger" class="tab-panel">
+        <article class="card">
+          <div class="card-head wrap">
+            <h2 data-i18n="ledger_title">Historial de Movimientos</h2>
+            <div class="filters">
+              <input id="searchTx" type="search" placeholder="Buscar..." />
+              <select id="filterType">
+                <option value="all">Todos</option>
+                <option value="income">Ingresos</option>
+                <option value="expense">Gastos</option>
+                <option value="pending">Pendientes</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Descripción</th>
+                  <th>Categoría</th>
+                  <th>Estado</th>
+                  <th>Monto</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="txTableBody"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: QUOTES & PDF -->
+      <section id="tab-quotes" class="tab-panel">
+        <div class="split-grid">
+          <article class="card no-print">
+            <h2 data-i18n="new_quote">Nuevo Presupuesto / Factura</h2>
+            <form id="quoteForm" class="stack-form">
+              <div class="row-2">
+                <input id="quoteClient" type="text" placeholder="Nombre del Cliente / Empresa" required />
+                <input id="quoteValid" type="number" min="1" value="15" placeholder="Validez (días)" />
+              </div>
+              <input id="quoteTitle" type="text" placeholder="Título del trabajo (Ej: Instalación Eléctrica / App Web)" required />
+              <div class="row-3">
+                <input id="quoteItemDesc" type="text" placeholder="Ítem principal o servicio" required />
+                <input id="quoteQty" type="number" min="1" value="1" />
+                <input id="quoteUnit" type="number" step="0.01" min="0" placeholder="Precio Unit." required />
+              </div>
+              <div class="row-2">
+                <input id="quoteMaterials" type="number" step="0.01" min="0" value="0" placeholder="Materiales / Extras" />
+                <input id="quoteDiscount" type="number" step="1" min="0" max="90" value="0" placeholder="Descuento %" />
+              </div>
+              <button type="submit" class="btn btn-primary" data-i18n="btn_create_quote">Crear Presupuesto</button>
+            </form>
+            <div id="quotesList" class="quotes-list"></div>
+          </article>
+
+          <article class="card print-sheet" id="quotePreviewCard">
+            <div class="card-head no-print">
+              <h2 data-i18n="quote_preview">Vista Previa Lista para PDF</h2>
+              <button id="btnPrintQuote" class="btn btn-secondary" type="button" data-i18n="btn_print">Imprimir / Guardar PDF</button>
+            </div>
+            <div id="quotePreviewBody" class="invoice-doc"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: HOURLY RATE & TRADE-OFF CALCULATOR -->
+      <section id="tab-pricing" class="tab-panel">
+        <article class="card">
+          <h2 data-i18n="calc_title">Simulador de Tarifa Real (Freelancers y Oficios)</h2>
+          <p class="muted" data-i18n="calc_desc">Calculá cuánto cobrar por hora sin perder plata por impuestos, días libres ni tiempo no facturable.</p>
+          <div class="calc-grid">
+            <label>Gasto mensual de vida + negocio
+              <input id="cMonthlyNeed" type="number" value="1200" min="100" />
+            </label>
+            <label>Reserva de impuestos (%)
+              <input id="cTaxPct" type="number" value="15" min="0" max="60" />
+            </label>
+            <label>Ahorro / Fondo de emergencia (%)
+              <input id="cSavePct" type="number" value="15" min="0" max="60" />
+            </label>
+            <label>Horas facturables reales por semana
+              <input id="cHoursWeek" type="number" value="25" min="5" max="70" />
+            </label>
+            <label>Semanas trabajadas por año
+              <input id="cWeeksYear" type="number" value="46" min="20" max="52" />
+            </label>
+          </div>
+          <div class="kpi-grid" style="margin-top:16px">
+            <div class="card kpi-card accent-green">
+              <span class="kpi-label">Tarifa Mínima por Hora</span>
+              <strong id="calcHourly" class="kpi-value">$0</strong>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Jornada Completa (8h)</span>
+              <strong id="calcDaily" class="kpi-value">$0</strong>
+            </div>
+            <div class="card kpi-card accent-gold">
+              <span class="kpi-label">Objetivo de Facturación Mensual</span>
+              <strong id="calcMonthlyGross" class="kpi-value">$0</strong>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 5: BACKUP & SETTINGS -->
+      <section id="tab-settings" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2 data-i18n="settings_business">Perfil &amp; Preferencias</h2>
+            <div class="stack-form">
+              <label>Nombre de tu estudio / negocio (aparece en PDF)
+                <input id="sBusinessName" type="text" value="Mi Estudio Independiente" />
+              </label>
+              <label>Porcentaje de Bóveda de Impuestos (%)
+                <input id="sTaxRate" type="number" min="0" max="60" value="15" />
+              </label>
+              <label>Gasto mensual base (para calcular Runway)
+                <input id="sBaseBurn" type="number" min="50" value="950" />
+              </label>
+              <label>Escala de texto Accesibilidad (<span id="fontScaleVal">100%</span>)
+                <input id="sFontScale" type="range" min="90" max="130" value="100" />
+              </label>
+              <button id="btnSaveSettings" class="btn btn-primary" type="button">Guardar Preferencias</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2 data-i18n="settings_backup">Backup Local &amp; Portabilidad</h2>
+            <p class="muted">Tus datos viven 100% en tu dispositivo (cero nube obligatoria). Exportá cuando quieras para tu contador o respaldo.</p>
+            <div class="stack-form">
+              <button id="btnExportCsv" class="btn btn-secondary" type="button">Exportar Movimientos a CSV (Excel/Sheets)</button>
+              <button id="btnExportJson" class="btn btn-secondary" type="button">Descargar Backup Completo (.JSON)</button>
+              <label class="btn btn-secondary file-label">
+                Restaurar Backup (.JSON)
+                <input id="inputImportJson" type="file" accept=".json" hidden />
+              </label>
+              <button id="btnLoadDemo" class="btn btn-secondary" type="button">Cargar Datos de Ejemplo</button>
+              <button id="btnClearAll" class="btn btn-danger" type="button">Borrar Todos los Datos</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
