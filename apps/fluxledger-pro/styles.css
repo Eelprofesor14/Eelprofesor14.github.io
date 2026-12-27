@@ -70,34 +70,12 @@ body {
 body {
   overscroll-behavior-y: contain;
   -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
 }
 .btn, .tab-btn, select, input {
   min-height: 44px;
-}
-@media (max-width: 900px) {
-  .split-grid { grid-template-columns: 1fr; }
-  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 640px) {
-  .app-shell { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
-  .topbar { padding: 10px 12px; gap: 10px; }
-  .brand h1 { font-size: 1.1rem; }
-  .subtitle { font-size: 0.78rem; }
-  .topbar-actions { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-  .topbar-actions select { width: 100%; font-size: 0.85rem; padding: 6px 8px; }
-  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; gap: 6px; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; font-size: 0.88rem; }
-  .kpi-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .kpi-card { padding: 12px; }
-  .kpi-value { font-size: 1.3rem; }
-  .row-2, .row-3 { grid-template-columns: 1fr; }
-  .calc-grid { grid-template-columns: 1fr; }
-  .card { padding: 12px; }
-  .toast { bottom: max(16px, env(safe-area-inset-bottom)); max-width: 92vw; text-align: center; }
-}
-@media (max-width: 390px) {
-  .kpi-grid { grid-template-columns: 1fr; }
+  max-width: 100%;
+  min-width: 0;
 }
 
 .topbar {
@@ -199,4 +177,32 @@ th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; }
   #tab-quotes { display: block !important; }
   .print-sheet { border: none !important; padding: 0 !important; background: #ffffff !important; }
   .invoice-doc { border: none !important; }
+}
+
+/* Responsive overrides (placed last so cascade always wins) */
+@media (max-width: 900px) {
+  .split-grid { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .app-shell { padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  .topbar { padding: 10px 12px; gap: 10px; }
+  .brand h1 { font-size: 1.1rem; }
+  .subtitle { font-size: 0.78rem; }
+  .topbar-actions { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .topbar-actions select { width: 100%; font-size: 0.85rem; padding: 6px 8px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; gap: 6px; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 0 0 auto; white-space: nowrap; padding: 8px 14px; font-size: 0.86rem; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .kpi-card { padding: 11px; min-width: 0; }
+  .kpi-value { font-size: 1.25rem; }
+  .row-2, .row-3 { grid-template-columns: 1fr; }
+  .calc-grid { grid-template-columns: 1fr; }
+  .card { padding: 12px; min-width: 0; }
+  .card-head { flex-wrap: wrap; }
+  .toast { bottom: max(16px, env(safe-area-inset-bottom)); max-width: 92vw; text-align: center; }
+}
+@media (max-width: 390px) {
+  .kpi-grid { grid-template-columns: 1fr; }
 }
