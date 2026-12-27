@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <meta name="theme-color" content="#10b981" />
+  <title>VaultDoc Pro — Garantías, Facturas e Impuestos Offline</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./unity-ads-bridge.js" defer></script>
+</head>
+<body data-theme="slate">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/icons/icon-192.png" alt="VaultDoc Pro" />
+        <div>
+          <h1>VaultDoc Pro</h1>
+          <div class="brand-sub" data-i18n="appSubtitle">100% Offline · Sin suscripción · Datos locales</div>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Idioma">
+          <option value="es">ES · Español</option>
+          <option value="en">EN · English</option>
+          <option value="pt">PT · Português</option>
+          <option value="fr">FR · Français</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="ja">JA · 日本語</option>
+        </select>
+        <select id="themeSelect" aria-label="Tema">
+          <option value="slate">Vault Slate</option>
+          <option value="emerald">Emerald Ledger</option>
+          <option value="gold">Warm Gold</option>
+          <option value="contrast">High Contrast</option>
+          <option value="paper">Soft Paper</option>
+        </select>
+        <button id="dyslexicToggle" type="button" data-i18n="dyslexicBtn">Lectura fácil</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="bills" role="tab" data-i18n="tabBills">Facturas e Impuestos</button>
+      <button class="tab-btn" data-tab="warranties" role="tab" data-i18n="tabWarranties">Garantías</button>
+      <button class="tab-btn" data-tab="receipts" role="tab" data-i18n="tabReceipts">Bóveda de Recibos</button>
+      <button class="tab-btn" data-tab="summary" role="tab" data-i18n="tabSummary">Resumen y Respaldo</button>
+    </nav>
+
+    <!-- TAB 1: BILLS & TAXES -->
+    <section id="panel-bills" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiMonthlyBills">Compromiso mensual est.</div>
+          <div class="kpi-value" id="kpiMonthlyAmount">$0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiUrgentBills">Vencidas / Urgentes (&le;5d)</div>
+          <div class="kpi-value" id="kpiUrgentCount">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiActiveWarranties">Garantías vigentes</div>
+          <div class="kpi-value" id="kpiWarrantyCount">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label" data-i18n="kpiSavedReceipts">Recibos en bóveda</div>
+          <div class="kpi-value" id="kpiReceiptCount">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="addBillTitle">Agregar factura o impuesto</h2>
+        <form id="billForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="billName" data-i18n="labelName">Nombre / Concepto</label>
+              <input id="billName" type="text" required placeholder="Ej: Luz, Internet, Monotributo" />
+            </div>
+            <div class="field">
+              <label for="billCategory" data-i18n="labelCategory">Categoría</label>
+              <select id="billCategory">
+                <option value="utilities" data-i18n="catUtilities">Servicios</option>
+                <option value="taxes" data-i18n="catTaxes">Impuestos</option>
+                <option value="housing" data-i18n="catHousing">Vivienda</option>
+                <option value="insurance" data-i18n="catInsurance">Seguros</option>
+                <option value="other" data-i18n="catOther">Otros</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="billAmount" data-i18n="labelAmount">Monto</label>
+              <input id="billAmount" type="number" step="0.01" min="0" required placeholder="0.00" />
+            </div>
+            <div class="field">
+              <label for="billDueDate" data-i18n="labelDueDate">Vencimiento</label>
+              <input id="billDueDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="billRecurrence" data-i18n="labelRecurrence">Recurrencia</label>
+              <select id="billRecurrence">
+                <option value="monthly" data-i18n="recMonthly">Mensual</option>
+                <option value="bimonthly" data-i18n="recBimonthly">Bimestral</option>
+                <option value="annual" data-i18n="recAnnual">Anual</option>
+                <option value="once" data-i18n="recOnce">Única vez</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnAddBill">Guardar vencimiento</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="billRadarTitle">Radar de vencimientos</h2>
+        <div class="toolbar">
+          <input id="billSearch" type="search" data-i18n-placeholder="searchBillsPlaceholder" placeholder="Buscar factura o impuesto..." />
+          <select id="billFilterCat">
+            <option value="all" data-i18n="filterAll">Todas las categorías</option>
+            <option value="utilities" data-i18n="catUtilities">Servicios</option>
+            <option value="taxes" data-i18n="catTaxes">Impuestos</option>
+            <option value="housing" data-i18n="catHousing">Vivienda</option>
+            <option value="insurance" data-i18n="catInsurance">Seguros</option>
+            <option value="other" data-i18n="catOther">Otros</option>
+          </select>
+        </div>
+        <div id="billsList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WARRANTIES -->
+    <section id="panel-warranties" class="panel">
+      <div class="card">
+        <h2 data-i18n="addWarrantyTitle">Registrar garantía de producto</h2>
+        <form id="warrantyForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="warProduct" data-i18n="labelProduct">Producto</label>
+              <input id="warProduct" type="text" required placeholder="Ej: Notebook, Heladera" />
+            </div>
+            <div class="field">
+              <label for="warStore" data-i18n="labelStore">Comercio / Tienda</label>
+              <input id="warStore" type="text" required placeholder="Ej: Frávega, Mercado Libre" />
+            </div>
+            <div class="field">
+              <label for="warPurchaseDate" data-i18n="labelPurchaseDate">Fecha de compra</label>
+              <input id="warPurchaseDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="warMonths" data-i18n="labelWarrantyMonths">Meses de garantía</label>
+              <input id="warMonths" type="number" min="1" max="240" value="12" required />
+            </div>
+            <div class="field">
+              <label for="warSerial" data-i18n="labelSerial">N° Serie / Factura</label>
+              <input id="warSerial" type="text" placeholder="Ej: FAC-0001-0029481" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnAddWarranty">Guardar garantía</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="warrantiesListTitle">Garantías registradas</h2>
+        <div class="toolbar">
+          <input id="warrantySearch" type="search" data-i18n-placeholder="searchWarrantyPlaceholder" placeholder="Buscar por producto, tienda o serie..." />
+        </div>
+        <div id="warrantiesList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: RECEIPTS VAULT -->
+    <section id="panel-receipts" class="panel">
+      <div class="card">
+        <h2 data-i18n="addReceiptTitle">Guardar recibo local</h2>
+        <form id="receiptForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="recTitle" data-i18n="labelReceiptTitle">Descripción / Comercio</label>
+              <input id="recTitle" type="text" required placeholder="Ej: Pago ABL, Compra monitor" />
+            </div>
+            <div class="field">
+              <label for="recCategory" data-i18n="labelCategory">Categoría</label>
+              <select id="recCategory">
+                <option value="utilities" data-i18n="catUtilities">Servicios</option>
+                <option value="taxes" data-i18n="catTaxes">Impuestos</option>
+                <option value="housing" data-i18n="catHousing">Vivienda</option>
+                <option value="insurance" data-i18n="catInsurance">Seguros</option>
+                <option value="purchase" data-i18n="catPurchase">Compras / Garantías</option>
+                <option value="other" data-i18n="catOther">Otros</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="recAmount" data-i18n="labelAmount">Monto</label>
+              <input id="recAmount" type="number" step="0.01" min="0" required placeholder="0.00" />
+            </div>
+            <div class="field">
+              <label for="recDate" data-i18n="labelDate">Fecha</label>
+              <input id="recDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="recNote" data-i18n="labelNote">Referencia / Nota</label>
+              <input id="recNote" type="text" placeholder="Ej: Comprobante #88412" />
+            </div>
+            <div class="field">
+              <label for="recImage" data-i18n="labelPhoto">Foto local (opcional, comprimida)</label>
+              <input id="recImage" type="file" accept="image/*" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnAddReceipt">Guardar en bóveda</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="receiptsVaultTitle">Bóveda de recibos locales</h2>
+        <div class="toolbar">
+          <input id="receiptSearch" type="search" data-i18n-placeholder="searchReceiptPlaceholder" placeholder="Buscar recibo o comprobante..." />
+          <select id="receiptFilterCat">
+            <option value="all" data-i18n="filterAll">Todas las categorías</option>
+            <option value="utilities" data-i18n="catUtilities">Servicios</option>
+            <option value="taxes" data-i18n="catTaxes">Impuestos</option>
+            <option value="housing" data-i18n="catHousing">Vivienda</option>
+            <option value="insurance" data-i18n="catInsurance">Seguros</option>
+            <option value="purchase" data-i18n="catPurchase">Compras / Garantías</option>
+            <option value="other" data-i18n="catOther">Otros</option>
+          </select>
+        </div>
+        <div id="receiptsList" class="item-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUMMARY & BACKUP -->
+    <section id="panel-summary" class="panel">
+      <div class="card">
+        <h2 data-i18n="summaryChartTitle">Compromiso mensual por categoría</h2>
+        <div id="categoryChart" class="chart-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="backupTitle">Respaldo y portabilidad (100% local)</h2>
+        <p class="item-meta" data-i18n="backupDesc">Tus datos nunca salen de tu dispositivo. Exportá tu bóveda en JSON o CSV cuando quieras.</p>
+        <div class="backup-actions">
+          <button id="btnExportJson" type="button" class="btn btn-primary" data-i18n="btnExportJson">Exportar JSON</button>
+          <button id="btnExportCsv" type="button" class="btn btn-secondary" data-i18n="btnExportCsv">Exportar CSV</button>
+          <label class="btn btn-secondary" for="importJsonInput" data-i18n="btnImportJson">Importar JSON</label>
+          <input id="importJsonInput" type="file" accept="application/json" style="display:none" />
+          <button id="btnResetDemo" type="button" class="btn btn-danger" data-i18n="btnResetDemo">Restaurar datos demo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="photoModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <img id="photoModalImg" src="" alt="Recibo" />
+      <button id="closePhotoModal" type="button" class="btn btn-secondary" data-i18n="btnClose">Cerrar</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="slate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <meta name="theme-color" content="#eab308" />
+  <title>ExamForge Pro — Repaso SM-2 &amp; Simulacros (Offline)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./unity-ads-bridge.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="ExamForge Pro" class="brand-icon" />
+        <div>
+          <h1 data-i18n="app_title">ExamForge Pro</h1>
+          <p class="subtitle" data-i18n="app_subtitle">Repaso Espaciado SM-2, Simulacros Cronometrados y Dominio (100% Offline)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="langSelect" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="slate">Pizarra Oscura</option>
+          <option value="paper">Papel Estudio</option>
+          <option value="contrast">Alto Contraste</option>
+          <option value="indigo">Noche Índigo</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="study" data-i18n="tab_study">Repasar Hoy (SM-2)</button>
+      <button class="tab-btn" data-tab="exam" data-i18n="tab_exam">Simulacro Cronometrado</button>
+      <button class="tab-btn" data-tab="decks" data-i18n="tab_decks">Mazos &amp; Carga Rápida</button>
+      <button class="tab-btn" data-tab="stats" data-i18n="tab_stats">Estadísticas</button>
+      <button class="tab-btn" data-tab="backup" data-i18n="tab_backup">Backup &amp; Anki CSV</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: SM-2 STUDY -->
+      <section id="tab-study" class="tab-panel active">
+        <div class="card study-shell">
+          <div class="card-head">
+            <select id="studyDeckSelect" style="max-width:280px"></select>
+            <span id="studyQueueLbl" class="badge">0 pendientes hoy</span>
+          </div>
+          <div id="flashcardBox" class="flashcard">
+            <div class="card-meta" id="cardMeta">Mazo • Intervalo 1d</div>
+            <div class="card-question" id="cardQuestion">Cargando...</div>
+            <div class="card-answer hidden" id="cardAnswer"></div>
+          </div>
+          <div id="flipRow" class="center-row">
+            <button id="btnShowAnswer" class="btn btn-primary" type="button" data-i18n="btn_flip">Mostrar Respuesta [Espacio]</button>
+          </div>
+          <div id="gradeRow" class="grade-row hidden">
+            <button class="btn btn-danger" data-grade="0">Otra vez (Hoy)</button>
+            <button class="btn btn-warn" data-grade="3">Difícil</button>
+            <button class="btn btn-primary" data-grade="4">Bien</button>
+            <button class="btn btn-good" data-grade="5">Fácil</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: TIMED MOCK EXAM -->
+      <section id="tab-exam" class="tab-panel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Simulacro Cronometrado (Multiple-Choice Automático)</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <select id="examDeckSelect"></select>
+              <select id="examTimeSelect">
+                <option value="180">3 min</option>
+                <option value="300" selected>5 min</option>
+                <option value="600">10 min</option>
+              </select>
+              <button id="btnStartExam" class="btn btn-primary" type="button">Iniciar Simulacro</button>
+            </div>
+          </div>
+          <div id="examArea">
+            <p class="muted">Elegí un mazo (o Todos) y presioná <strong>Iniciar Simulacro</strong>. El motor arma preguntas de 4 opciones automáticamente a partir de tus tarjetas.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: DECKS & BULK IMPORT -->
+      <section id="tab-decks" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2>Nueva Tarjeta</h2>
+            <form id="cardForm" class="stack-form">
+              <input id="newDeckName" type="text" placeholder="Nombre del Mazo (Ej: Cloud & IA)" value="Fundamentos Cloud & IA" required />
+              <input id="newFront" type="text" placeholder="Pregunta / Concepto" required />
+              <textarea id="newBack" rows="3" placeholder="Respuesta / Definición clara" required></textarea>
+              <button type="submit" class="btn btn-primary">Guardar Tarjeta</button>
+            </form>
+
+            <h2 style="margin-top:18px">Carga Masiva en 2 Segundos (Pregunta | Respuesta)</h2>
+            <div class="stack-form">
+              <textarea id="bulkInput" rows="4" placeholder="¿Qué es SM-2? | Algoritmo de repaso espaciado que ajusta intervalos según facilidad&#10;¿Qué es HTTPS? | Protocolo HTTP cifrado sobre TLS"></textarea>
+              <button id="btnBulkImport" class="btn btn-secondary" type="button">Importar Líneas al Mazo</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Tarjetas Guardadas (<span id="totalCardsCount">0</span>)</h2>
+            <input id="searchCards" type="search" placeholder="Filtrar tarjetas..." style="margin-bottom:10px" />
+            <div id="cardsList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: STATS -->
+      <section id="tab-stats" class="tab-panel">
+        <div class="kpi-grid">
+          <article class="card kpi accent-gold">
+            <span class="kpi-label">Dominio Total (Int. &ge; 6d)</span>
+            <strong id="kpiMastery" class="kpi-value">0%</strong>
+          </article>
+          <article class="card kpi accent-green">
+            <span class="kpi-label">Repasos Completados</span>
+            <strong id="kpiReviews" class="kpi-value">0</strong>
+          </article>
+          <article class="card kpi">
+            <span class="kpi-label">Último Simulacro</span>
+            <strong id="kpiLastExam" class="kpi-value">-</strong>
+          </article>
+        </div>
+        <article class="card">
+          <h2>Dominio por Mazo (SVG)</h2>
+          <div id="statsChart" class="chart-wrap"></div>
+        </article>
+      </section>
+
+      <!-- TAB 5: BACKUP & ANKI CSV -->
+      <section id="tab-backup" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2>Accesibilidad</h2>
+            <div class="stack-form">
+              <label>Escala de Texto (<span id="fontScaleVal">100%</span>)
+                <input id="sFontScale" type="range" min="90" max="130" value="100" />
+              </label>
+              <button id="btnSaveAccess" class="btn btn-primary" type="button">Aplicar Escala</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Backup &amp; Compatibilidad Anki</h2>
+            <p class="muted">Tus mazos viven 100% en tu dispositivo. Exportá a CSV compatible con Anki o respaldo JSON completo.</p>
+            <div class="stack-form">
+              <button id="btnExportCsv" class="btn btn-secondary" type="button">Exportar CSV (Compatible Anki)</button>
+              <button id="btnExportJson" class="btn btn-secondary" type="button">Descargar Backup (.JSON)</button>
+              <label class="btn btn-secondary">
+                Restaurar Backup (.JSON)
+                <input id="inputImportJson" type="file" accept=".json" hidden />
+              </label>
+              <button id="btnResetDemo" class="btn btn-secondary" type="button">Restaurar Mazos Demo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

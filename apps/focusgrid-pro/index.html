@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <meta name="theme-color" content="#22d3ee" />
+  <title>FocusGrid Pro — Enfoque, Temporizador Visual &amp; Lectura Accesible</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./unity-ads-bridge.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="FocusGrid Pro" class="brand-icon" />
+        <div>
+          <h1 data-i18n="app_title">FocusGrid Pro</h1>
+          <p class="subtitle" data-i18n="app_subtitle">Temporizador Visual, Ruido Marrón, Lectura Biónica y Rutinas (100% Offline)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="langSelect" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="indigo">Calma Nocturna</option>
+          <option value="cream">Crema Anti-Fatiga</option>
+          <option value="contrast">Alto Contraste</option>
+          <option value="forest">Bosque Sereno</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="timer" data-i18n="tab_timer">Enfoque &amp; Sonido</button>
+      <button class="tab-btn" data-tab="tasks" data-i18n="tab_tasks">Micro-Tareas (Energía)</button>
+      <button class="tab-btn" data-tab="routines" data-i18n="tab_routines">Rutinas Diarias</button>
+      <button class="tab-btn" data-tab="reader" data-i18n="tab_reader">Lector Biónico</button>
+      <button class="tab-btn" data-tab="options" data-i18n="tab_options">Accesibilidad &amp; Backup</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: VISUAL TIMER & OFFLINE SOUNDSCAPE -->
+      <section id="tab-timer" class="tab-panel active">
+        <div class="split-grid">
+          <article class="card timer-card">
+            <h2 data-i18n="timer_title">Temporizador Visual (Anti-Ceguera Temporal)</h2>
+            <div class="ring-wrap">
+              <svg viewBox="0 0 220 220" width="220" height="220" aria-label="Visual countdown ring">
+                <circle cx="110" cy="110" r="94" class="ring-bg" />
+                <circle id="timerRing" cx="110" cy="110" r="94" class="ring-fg" stroke-dasharray="590.6" stroke-dashoffset="0" />
+              </svg>
+              <div class="ring-center">
+                <strong id="timerDisplay" class="timer-digits">25:00</strong>
+                <span id="timerLabel" class="muted">Bloque de Enfoque</span>
+              </div>
+            </div>
+            <div class="preset-row">
+              <button class="btn btn-secondary btn-sm" data-preset="10">Sprint 10m</button>
+              <button class="btn btn-secondary btn-sm" data-preset="25">Foco 25m</button>
+              <button class="btn btn-secondary btn-sm" data-preset="45">Profundo 45m</button>
+              <button class="btn btn-secondary btn-sm" data-preset="5">Pausa 5m</button>
+            </div>
+            <div class="control-row">
+              <button id="btnStartPause" class="btn btn-primary" type="button" data-i18n="btn_start">Iniciar</button>
+              <button id="btnResetTimer" class="btn btn-secondary" type="button" data-i18n="btn_reset">Reiniciar</button>
+            </div>
+            <p class="muted" style="margin-top:10px">Sesiones completadas hoy: <strong id="sessionsToday">0</strong></p>
+          </article>
+
+          <article class="card">
+            <h2 data-i18n="sound_title">Sonido Ambiental Sintetizado (100% Offline)</h2>
+            <p class="muted">Generado en tiempo real por Web Audio API sin descargas ni internet. Ideal para silenciar distracciones.</p>
+            <div class="stack-form">
+              <div class="preset-row">
+                <button class="btn btn-secondary" data-noise="off">Silencio</button>
+                <button class="btn btn-secondary" data-noise="brown">Ruido Marrón (Profundo)</button>
+                <button class="btn btn-secondary" data-noise="pink">Ruido Rosa (Lluvia)</button>
+              </div>
+              <label>Volumen Ambiental (<span id="noiseVolVal">35%</span>)
+                <input id="noiseVol" type="range" min="0" max="100" value="35" />
+              </label>
+            </div>
+
+            <div class="tunnel-box">
+              <span class="badge">MODO TÚNEL — TU ÚNICA TAREA AHORA</span>
+              <h3 id="tunnelTaskTitle">Elegí una tarea en Micro-Tareas o empezá un Sprint de 10m</h3>
+              <button id="btnCompleteTunnel" class="btn btn-primary btn-sm" type="button">Marcar Completada ✓</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 2: ENERGY-MATCHED MICRO-TASKS -->
+      <section id="tab-tasks" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2>¿Cómo está tu energía ahora?</h2>
+            <div class="preset-row" style="margin-bottom:14px">
+              <button class="btn btn-primary btn-sm" data-energy="high">⚡ Alta (Trabajo Profundo)</button>
+              <button class="btn btn-secondary btn-sm" data-energy="med">☀ Media (Normal)</button>
+              <button class="btn btn-secondary btn-sm" data-energy="low">☁ Baja (Modo Frito / Rápidas)</button>
+            </div>
+            <form id="taskForm" class="stack-form">
+              <input id="taskTitle" type="text" placeholder="¿Qué necesitás destrabar?" required />
+              <div class="row-2">
+                <select id="taskEnergy">
+                  <option value="low">Energía Baja (2–5 min)</option>
+                  <option value="med" selected>Energía Media (15–25 min)</option>
+                  <option value="high">Energía Alta (Enfoque Profundo)</option>
+                </select>
+                <button type="submit" class="btn btn-primary">Agregar Tarea</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2>Tareas Filtradas por tu Energía (<span id="activeEnergyLbl">ALL</span>)</h2>
+            <div id="tasksList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: DAILY ROUTINES -->
+      <section id="tab-routines" class="tab-panel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Rutinas Diarias Visuales (Racha Compasiva: <span id="routineStreak">1</span> días)</h2>
+            <button id="btnResetRoutines" class="btn btn-secondary btn-sm" type="button">Nuevo Día (Reiniciar Checks)</button>
+          </div>
+          <div class="progress-track"><div id="routineBar" class="progress-fill" style="width:0%"></div></div>
+          <form id="routineForm" class="row-2" style="margin:12px 0">
+            <input id="routineText" type="text" placeholder="Ej: Tomar un vaso de agua / Revisar agenda 3 min" required />
+            <button type="submit" class="btn btn-primary">Añadir a Rutina</button>
+          </form>
+          <div id="routinesList" class="stack-list"></div>
+        </article>
+      </section>
+
+      <!-- TAB 4: BIONIC & DYSLEXIA ACCESSIBLE READER -->
+      <section id="tab-reader" class="tab-panel">
+        <article class="card">
+          <div class="card-head">
+            <h2>Lector Accesible (Biónico, Dislexia &amp; Voz Alta)</h2>
+            <div class="preset-row">
+              <label class="inline-chk"><input id="chkBionic" type="checkbox" checked /> Lectura Biónica</label>
+              <label class="inline-chk"><input id="chkSpacing" type="checkbox" checked /> Espaciado Amplio</label>
+              <button id="btnSpeak" class="btn btn-primary btn-sm" type="button">🔊 Leer en Voz Alta</button>
+              <button id="btnStopSpeak" class="btn btn-secondary btn-sm" type="button">⏹ Detener</button>
+            </div>
+          </div>
+          <textarea id="readerInput" rows="4" placeholder="Pegá acá cualquier texto largo, apunte o artículo para leerlo sin fatiga visual..."></textarea>
+          <div id="readerOutput" class="reader-box"></div>
+        </article>
+      </section>
+
+      <!-- TAB 5: ACCESSIBILITY & BACKUP -->
+      <section id="tab-options" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2>Confort Visual &amp; Accesibilidad</h2>
+            <div class="stack-form">
+              <label>Escala de Texto (<span id="fontScaleVal">100%</span>)
+                <input id="sFontScale" type="range" min="90" max="135" value="100" />
+              </label>
+              <label class="inline-chk"><input id="chkReducedMotion" type="checkbox" /> Movimiento Reducido (sin animaciones)</label>
+              <button id="btnSaveAccess" class="btn btn-primary" type="button">Guardar Preferencias</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Backup 100% Local</h2>
+            <p class="muted">Sin cuentas, sin rastreo, sin suscripciones. Todo queda en tu dispositivo.</p>
+            <div class="stack-form">
+              <button id="btnExportJson" class="btn btn-secondary" type="button">Descargar Backup (.JSON)</button>
+              <label class="btn btn-secondary">
+                Restaurar Backup (.JSON)
+                <input id="inputImportJson" type="file" accept=".json" hidden />
+              </label>
+              <button id="btnResetDemo" class="btn btn-secondary" type="button">Restaurar Plantilla Inicial</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

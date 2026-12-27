@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="botanical">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <meta name="theme-color" content="#22c55e" />
+  <title>BioLog Pro — Cuidado de Mascotas y Plantas (Offline)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./unity-ads-bridge.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar no-print">
+      <div class="brand">
+        <img src="./icons/icon-192.png" alt="BioLog Pro" class="brand-icon" />
+        <div>
+          <h1 data-i18n="app_title">BioLog Pro</h1>
+          <p class="subtitle" data-i18n="app_subtitle">Salud de Mascotas, Vacunas PDF y Riego de Plantas (100% Offline)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <select id="langSelect" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="botanical">Botanical Dark</option>
+          <option value="paper">Paper Light</option>
+          <option value="contrast">High Contrast</option>
+          <option value="midnight">Midnight Calm</option>
+        </select>
+      </div>
+    </header>
+
+    <nav class="tabs no-print">
+      <button class="tab-btn active" data-tab="today" data-i18n="tab_today">Qué Toca Hoy</button>
+      <button class="tab-btn" data-tab="pets" data-i18n="tab_pets">Mascotas &amp; Vacunas</button>
+      <button class="tab-btn" data-tab="plants" data-i18n="tab_plants">Plantas &amp; Riego</button>
+      <button class="tab-btn" data-tab="vetcard" data-i18n="tab_vetcard">Ficha Vet PDF</button>
+      <button class="tab-btn" data-tab="backup" data-i18n="tab_backup">Backup &amp; Opciones</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: TODAY -->
+      <section id="tab-today" class="tab-panel active">
+        <div class="kpi-grid">
+          <article class="card kpi accent-warn">
+            <span class="kpi-label" data-i18n="kpi_due">Pendientes / Vencidas Hoy</span>
+            <strong id="kpiDue" class="kpi-value">0</strong>
+          </article>
+          <article class="card kpi accent-amber">
+            <span class="kpi-label" data-i18n="kpi_pets">Mascotas Registradas</span>
+            <strong id="kpiPets" class="kpi-value">0</strong>
+          </article>
+          <article class="card kpi accent-green">
+            <span class="kpi-label" data-i18n="kpi_plants">Plantas en tu Jardín</span>
+            <strong id="kpiPlants" class="kpi-value">0</strong>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <h2 data-i18n="today_agenda">Agenda Unificada (Ordenada por Urgencia)</h2>
+            <span class="badge" data-i18n="offline_badge">100% Local • Sin Cuenta</span>
+          </div>
+          <div id="todayList" class="stack-list"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: PETS -->
+      <section id="tab-pets" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2 data-i18n="add_pet">Registrar Mascota</h2>
+            <form id="petForm" class="stack-form">
+              <div class="row-2">
+                <input id="petName" type="text" placeholder="Nombre (Ej: Luna)" required />
+                <select id="petSpecies">
+                  <option value="Perro">Perro</option>
+                  <option value="Gato">Gato</option>
+                  <option value="Ave">Ave</option>
+                  <option value="Conejo">Conejo</option>
+                  <option value="Otro">Otro</option>
+                </select>
+              </div>
+              <div class="row-2">
+                <input id="petBreed" type="text" placeholder="Raza / Mezcla" />
+                <input id="petWeight" type="number" step="0.1" min="0.1" placeholder="Peso (kg)" required />
+              </div>
+              <div class="row-2">
+                <input id="petVet" type="text" placeholder="Veterinario / Clínica y Tel." />
+                <input id="petNextVaccine" type="date" required />
+              </div>
+              <input id="petVaccineName" type="text" placeholder="Próxima vacuna / desparasitación" value="Antirrábica / Séxtuple" required />
+              <input id="petAllergies" type="text" placeholder="Alergias / Notas médicas (opcional)" />
+              <button type="submit" class="btn btn-primary" data-i18n="btn_add_pet">Guardar Mascota</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2 data-i18n="pets_list">Tus Mascotas</h2>
+            <div id="petsList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: PLANTS -->
+      <section id="tab-plants" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2 data-i18n="add_plant">Agregar Planta</h2>
+            <form id="plantForm" class="stack-form">
+              <div class="row-2">
+                <input id="plantName" type="text" placeholder="Nombre (Ej: Monstera Deliciosa)" required />
+                <select id="plantLight">
+                  <option value="Luz Indirecta">Luz Indirecta</option>
+                  <option value="Sol Directo">Sol Directo</option>
+                  <option value="Sombra / Interior">Sombra / Interior</option>
+                </select>
+              </div>
+              <div class="row-2">
+                <input id="plantLocation" type="text" placeholder="Ubicación (Living, Balcón...)" value="Living" />
+                <input id="plantEveryDays" type="number" min="1" max="60" value="4" placeholder="Regar cada X días" required />
+              </div>
+              <input id="plantNotes" type="text" placeholder="Sustrato / Fertilizante / Notas" />
+              <button type="submit" class="btn btn-primary" data-i18n="btn_add_plant">Guardar Planta</button>
+            </form>
+          </article>
+
+          <article class="card">
+            <h2 data-i18n="plants_list">Tu Jardín &amp; Riegos</h2>
+            <div id="plantsList" class="stack-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 4: VET PDF CARD -->
+      <section id="tab-vetcard" class="tab-panel">
+        <article class="card print-sheet">
+          <div class="card-head no-print">
+            <h2 data-i18n="vet_card_title">Ficha Veterinaria de Emergencia (PDF)</h2>
+            <div style="display:flex;gap:8px">
+              <select id="vetPetSelect"></select>
+              <button id="btnPrintVet" class="btn btn-primary" type="button" data-i18n="btn_print_vet">Imprimir / Guardar PDF</button>
+            </div>
+          </div>
+          <div id="vetSheetBody" class="vet-doc"></div>
+        </article>
+      </section>
+
+      <!-- TAB 5: BACKUP & OPTIONS -->
+      <section id="tab-backup" class="tab-panel">
+        <div class="split-grid">
+          <article class="card">
+            <h2>Accesibilidad</h2>
+            <div class="stack-form">
+              <label>Escala de texto (<span id="fontScaleVal">100%</span>)
+                <input id="sFontScale" type="range" min="90" max="130" value="100" />
+              </label>
+              <button id="btnSaveAccess" class="btn btn-primary" type="button">Aplicar Escala</button>
+            </div>
+          </article>
+          <article class="card">
+            <h2>Backup Local (JSON / CSV)</h2>
+            <p class="muted">Privacidad total: tus mascotas y plantas se guardan solo en este dispositivo.</p>
+            <div class="stack-form">
+              <button id="btnExportJson" class="btn btn-secondary" type="button">Descargar Backup Completo (.JSON)</button>
+              <button id="btnExportCsv" class="btn btn-secondary" type="button">Exportar Plantas y Mascotas (.CSV)</button>
+              <label class="btn btn-secondary">
+                Restaurar Backup (.JSON)
+                <input id="inputImportJson" type="file" accept=".json" hidden />
+              </label>
+              <button id="btnLoadDemo" class="btn btn-secondary" type="button">Restaurar Datos de Ejemplo</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

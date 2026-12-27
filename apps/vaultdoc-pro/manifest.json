@@ -1,0 +1,27 @@
+{
+  "name": "VaultDoc Pro — Garantías, Facturas y Recibos",
+  "short_name": "VaultDoc Pro",
+  "description": "App 100% offline-first sin suscripción para gestionar vencimientos de facturas e impuestos, garantías y recibos locales en 6 idiomas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0f172a",
+  "theme_color": "#10b981",
+  "lang": "es",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

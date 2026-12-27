@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://appassets.androidplatform.net data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self';">
+  <title>PantryPulse Pro — Offline Pantry, Expiry & Smart Grocery</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="./unity-ads-bridge.js" defer></script>
+</head>
+<body data-theme="midnight">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/icons/icon-192.png" alt="PantryPulse Pro">
+        <div>
+          <h1 data-i18n="appTitle">PantryPulse Pro</h1>
+          <small data-i18n="appSub">100% Offline · Sin suscripción · Despensa, Vencimientos & Compras</small>
+        </div>
+      </div>
+      <div class="controls-row">
+        <select id="langSelect" aria-label="Language">
+          <option value="es">ES</option>
+          <option value="en">EN</option>
+          <option value="pt">PT</option>
+          <option value="fr">FR</option>
+          <option value="de">DE</option>
+          <option value="ja">JA</option>
+        </select>
+        <select id="themeSelect" aria-label="Theme">
+          <option value="midnight">Midnight Pantry</option>
+          <option value="herb">Fresh Herb</option>
+          <option value="warm">Warm Kitchen</option>
+          <option value="contrast">High Contrast</option>
+          <option value="paper">Soft Paper</option>
+        </select>
+        <button id="dyslexicBtn" type="button" data-i18n="btnDyslexic">Lectura Fácil</button>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="active" data-tab="pantry" data-i18n="tabPantry">Despensa</button>
+      <button data-tab="expiry" data-i18n="tabExpiry">Vencimientos</button>
+      <button data-tab="shopping" data-i18n="tabShopping">Lista Compras</button>
+      <button data-tab="stats" data-i18n="tabStats">Resumen & Datos</button>
+    </nav>
+
+    <!-- TAB 1: PANTRY -->
+    <section id="tab-pantry">
+      <div class="kpi-row">
+        <div class="kpi"><div class="val" id="kpiTotal">0</div><div class="lbl" data-i18n="kpiTotal">Productos</div></div>
+        <div class="kpi"><div class="val warn" id="kpiSoon">0</div><div class="lbl" data-i18n="kpiSoon">Por vencer (&le;3d)</div></div>
+        <div class="kpi"><div class="val danger" id="kpiExpired">0</div><div class="lbl" data-i18n="kpiExpired">Vencidos</div></div>
+        <div class="kpi"><div class="val" id="kpiSaved">0</div><div class="lbl" data-i18n="kpiSaved">Salvados</div></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="addPantryHeading">Agregar a Despensa</h2>
+        <form id="pantryForm">
+          <div class="form-grid">
+            <input id="itemName" type="text" required placeholder="Producto (ej. Leche)">
+            <select id="itemCat">
+              <option value="dairy">Lácteos</option>
+              <option value="produce">Frutas / Verduras</option>
+              <option value="dry">Secos / Alacena</option>
+              <option value="protein">Carnes / Congelados</option>
+              <option value="drinks">Bebidas</option>
+              <option value="cleaning">Limpieza</option>
+            </select>
+            <select id="itemLoc">
+              <option value="fridge">Heladera</option>
+              <option value="pantry">Alacena</option>
+              <option value="freezer">Freezer</option>
+            </select>
+            <input id="itemQty" type="number" min="1" max="999" value="1">
+            <select id="itemUnit">
+              <option value="u">u</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="L">L</option>
+              <option value="ml">ml</option>
+            </select>
+            <input id="itemExp" type="date" required>
+          </div>
+          <button type="submit" class="primary" data-i18n="btnAddItem">Guardar en Despensa</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between; margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="inventoryHeading">Inventario Actual</h2>
+          <div class="controls-row">
+            <input id="searchInput" type="search" placeholder="Buscar...">
+            <select id="filterCat">
+              <option value="all">Todas</option>
+              <option value="dairy">Lácteos</option>
+              <option value="produce">Frutas / Verduras</option>
+              <option value="dry">Secos / Alacena</option>
+              <option value="protein">Carnes / Congelados</option>
+              <option value="drinks">Bebidas</option>
+              <option value="cleaning">Limpieza</option>
+            </select>
+          </div>
+        </div>
+        <div id="pantryList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPIRY RADAR -->
+    <section id="tab-expiry" class="hidden">
+      <div class="card">
+        <h2 data-i18n="expiryHeading">Radar de Vencimientos (Ordenado por Urgencia)</h2>
+        <div id="expiryList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: SMART SHOPPING LIST -->
+    <section id="tab-shopping" class="hidden">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between; margin-bottom:12px;">
+          <h2 style="margin:0;" data-i18n="shopHeading">Lista de Compras Inteligente</h2>
+          <div class="controls-row">
+            <button type="button" class="secondary" id="autoRestockBtn" data-i18n="btnAutoRestock">+ Sugerir Stock Bajo</button>
+            <button type="button" class="primary" id="moveBoughtBtn" data-i18n="btnMovePantry">Pasar Comprados a Despensa</button>
+          </div>
+        </div>
+        <form id="shopForm" class="controls-row" style="margin-bottom:12px;">
+          <input id="shopName" type="text" required style="flex:2;" placeholder="Producto a comprar...">
+          <input id="shopQty" type="number" min="1" value="1" style="width:76px;">
+          <input id="shopPrice" type="number" min="0" step="0.5" value="0" style="width:110px;" placeholder="Precio est.">
+          <button type="submit" class="primary" data-i18n="btnAddShop">Agregar</button>
+        </form>
+        <div id="shopTotalBar" style="margin-bottom:10px; color:var(--accent-2); font-weight:700;"></div>
+        <div id="shopList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STATS & BACKUP -->
+    <section id="tab-stats" class="hidden">
+      <div class="card">
+        <h2 data-i18n="catChartHeading">Distribución por Categoría</h2>
+        <div class="bar-chart" id="catChart"></div>
+      </div>
+      <div class="card">
+        <h2 data-i18n="backupHeading">Respaldo Local (100% Privado)</h2>
+        <div class="controls-row">
+          <button type="button" class="primary" id="exportJsonBtn" data-i18n="btnExportJson">Exportar JSON</button>
+          <button type="button" class="secondary" id="exportCsvBtn" data-i18n="btnExportCsv">Exportar CSV</button>
+          <label style="cursor:pointer;">
+            <span class="badge ok" style="padding:9px 12px;" data-i18n="btnImportJson">Importar JSON</span>
+            <input type="file" id="importJsonInput" accept=".json" class="hidden">
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

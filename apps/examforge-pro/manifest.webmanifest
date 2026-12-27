@@ -1,0 +1,14 @@
+{
+  "name": "ExamForge Pro — Repaso Espaciado SM-2 & Simulacros",
+  "short_name": "ExamForge Pro",
+  "description": "Offline-first SM-2 spaced repetition flashcards, timed mock exams, bulk import, and mastery analytics.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#eab308",
+  "orientation": "any",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

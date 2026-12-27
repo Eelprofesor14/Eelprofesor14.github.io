@@ -1,0 +1,14 @@
+{
+  "name": "FocusGrid Pro — Enfoque, Temporizador Visual & Lectura Accesible",
+  "short_name": "FocusGrid Pro",
+  "description": "Offline-first visual timer, brown/pink noise soundscapes, energy-matched micro-tasks, bionic dyslexia reader, and daily routines.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0e1326",
+  "theme_color": "#22d3ee",
+  "orientation": "any",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

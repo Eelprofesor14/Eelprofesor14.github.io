@@ -1,0 +1,17 @@
+{
+  "name": "TripPack Pro — Itinerario, Valija y Gastos Offline",
+  "short_name": "TripPack Pro",
+  "description": "App 100% offline-first sin suscripción para planificar itinerarios por día, checklist inteligente de valija y división de gastos de viaje en 6 idiomas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1926",
+  "theme_color": "#06b6d4",
+  "lang": "es",
+  "categories": ["travel", "productivity", "utilities"],
+  "icons": [
+    { "src": "./assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
