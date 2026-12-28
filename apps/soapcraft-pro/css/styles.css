@@ -1,0 +1,89 @@
+/* SoapCraft Pro — Botanical Apothecary Editorial UI */
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface-sub: #EFEAE0;
+  --border: #E0D9CB;
+  --border-strong: #C9BFA9;
+  --ink: #1F2421;
+  --ink-muted: #5F6660;
+  --sage: #2F5D50;
+  --sage-soft: #E3EFEA;
+  --terra: #B85D3B;
+  --terra-soft: #F9EBE5;
+  --radius: 14px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+[data-theme="dark"] {
+  --bg: #171A18;
+  --surface: #212623;
+  --surface-sub: #2B312D;
+  --border: #363E39;
+  --border-strong: #4A544E;
+  --ink: #F4F1EA;
+  --ink-muted: #A4ACA6;
+  --sage: #5FB49C;
+  --sage-soft: rgba(95, 180, 156, 0.16);
+  --terra: #E0825F;
+  --terra-soft: rgba(224, 130, 95, 0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); min-height: 100dvh; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.shell { max-width: 560px; margin: 0 auto; min-height: 100dvh; display: flex; flex-direction: column; padding-bottom: 84px; }
+.topbar { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--border); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-badge { width: 34px; height: 34px; border-radius: 10px; background: var(--sage); color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0; }
+.title { font-size: 16px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+.sub { font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+.controls { display: flex; gap: 6px; align-items: center; }
+
+.unit-pill { height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--sage); font-weight: 800; font-size: 12px; cursor: pointer; }
+.ctrl-sel { height: 34px; padding: 0 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 700; }
+
+.main { padding: 14px; flex: 1; }
+.kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+.kpi { background: var(--sage); color: #FFFFFF; border-radius: var(--radius); padding: 13px 14px; }
+.kpi.alt { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+.kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.78; margin-bottom: 4px; }
+.kpi-val { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.kpi-sub { font-size: 11px; opacity: 0.82; margin-top: 4px; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.sec-lbl { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--ink-muted); margin: 0 0 10px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field { margin-bottom: 11px; }
+.field label { display: block; font-size: 12px; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px; }
+.input, .select { width: 100%; height: 42px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 600; font-family: inherit; }
+.input:focus, .select:focus { outline: none; border-color: var(--sage); }
+
+.seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface-sub); padding: 3px; border-radius: 9px; margin-bottom: 12px; }
+.seg button { border: none; background: transparent; color: var(--ink-muted); padding: 8px 4px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.seg button.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+
+.oil-row { display: grid; grid-template-columns: 1.7fr 0.9fr auto; gap: 6px; align-items: center; margin-bottom: 8px; }
+.safety-banner { background: var(--terra-soft); color: var(--terra); font-size: 12px; font-weight: 700; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; line-height: 1.4; }
+
+.bar-row { margin-bottom: 11px; }
+.bar-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.bar-track { height: 9px; background: var(--surface-sub); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: var(--sage); }
+.bar-fill.out { background: var(--terra); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid transparent; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; }
+.btn-primary { background: var(--sage); color: #FFFFFF; }
+.btn-secondary { background: var(--surface-sub); color: var(--ink); border-color: var(--border-strong); }
+.btn-sm { min-height: 36px; padding: 0 10px; font-size: 13px; width: auto; }
+.ad-tag { font-size: 10px; font-weight: 800; background: var(--ink); color: var(--bg); padding: 2px 6px; border-radius: 4px; }
+
+.bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 560px; background: var(--surface); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); z-index: 30; }
+.nav-btn { border: none; background: transparent; color: var(--ink-muted); padding: 10px 4px; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 700; cursor: pointer; }
+.nav-btn.active { color: var(--sage); }
+
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 60; display: flex; align-items: flex-end; justify-content: center; }
+.modal-box { width: 100%; max-width: 560px; background: var(--surface); border-radius: 18px 18px 0 0; padding: 18px 18px 26px; }
+.toast { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 80; }
