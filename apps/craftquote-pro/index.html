@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#6366f1" />
+  <title>CraftQuote Pro — Horas, Presupuestos y Facturas Offline</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="indigo">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img src="./assets/icons/icon-192.png" alt="CraftQuote Pro" />
+        <div>
+          <h1>CraftQuote Pro</h1>
+          <div class="brand-sub" data-i18n="subtitle">100% Offline · Sin suscripción · Freelance local</div>
+        </div>
+      </div>
+      <div class="controls">
+        <select id="langSelect" aria-label="Idioma">
+          <option value="es">ES · Español</option>
+          <option value="en">EN · English</option>
+          <option value="pt">PT · Português</option>
+          <option value="fr">FR · Français</option>
+          <option value="de">DE · Deutsch</option>
+          <option value="ja">JA · 日本語</option>
+        </select>
+        <select id="themeSelect" aria-label="Tema">
+          <option value="indigo">Studio Indigo</option>
+          <option value="emerald">Emerald Ledger</option>
+          <option value="amber">Amber Craft</option>
+          <option value="contrast">High Contrast</option>
+          <option value="paper">Soft Paper</option>
+        </select>
+        <button id="dyslexicToggle" type="button" data-i18n="dyslexicBtn">Lectura fácil</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="timer" data-i18n="tabTimer">Horas y Cronómetro</button>
+      <button class="tab-btn" data-tab="invoices" data-i18n="tabInvoices">Presupuestos / Facturas</button>
+      <button class="tab-btn" data-tab="clients" data-i18n="tabClients">Clientes</button>
+      <button class="tab-btn" data-tab="summary" data-i18n="tabSummary">Resumen y Respaldo</button>
+    </nav>
+
+    <section id="panel-timer" class="panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiHours">Horas registradas</div><div class="kpi-value" id="kpiHours">0.0h</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiInvoiced">Facturado total</div><div class="kpi-value" id="kpiInvoiced">$0</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiCollected">Cobrado</div><div class="kpi-value" id="kpiCollected">$0</div></div>
+        <div class="kpi-card"><div class="kpi-label" data-i18n="kpiPending">Pendiente de cobro</div><div class="kpi-value" id="kpiPending">$0</div></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="liveTimerTitle">Cronómetro de sesión</h2>
+        <div id="timerDisplay" class="timer-display">00:00:00</div>
+        <div class="form-grid">
+          <div class="field"><label for="timeClient" data-i18n="lblClient">Cliente</label><input id="timeClient" type="text" placeholder="Ej: Estudio Norte" /></div>
+          <div class="field"><label for="timeTask" data-i18n="lblTask">Tarea / Proyecto</label><input id="timeTask" type="text" placeholder="Ej: Rediseño Landing" /></div>
+          <div class="field"><label for="timeRate" data-i18n="lblRate">Tarifa / hora</label><input id="timeRate" type="number" step="0.5" min="0" value="35" /></div>
+          <div class="field"><label for="timeManualHrs" data-i18n="lblManualHrs">Horas manuales (opc.)</label><input id="timeManualHrs" type="number" step="0.25" min="0" placeholder="Ej: 2.5" /></div>
+        </div>
+        <div class="btn-row">
+          <button id="btnTimerToggle" type="button" class="btn btn-primary" data-i18n="btnStartTimer">Iniciar</button>
+          <button id="btnTimerSave" type="button" class="btn btn-secondary" data-i18n="btnSaveSession">Guardar registro</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="timeLogsTitle">Registro de horas facturables</h2>
+        <div id="timeLogsList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section id="panel-invoices" class="panel">
+      <div class="card">
+        <h2 data-i18n="addInvoiceTitle">Crear presupuesto o factura</h2>
+        <form id="invoiceForm">
+          <div class="form-grid">
+            <div class="field"><label for="invNumber" data-i18n="lblInvNum">N° Comprobante</label><input id="invNumber" type="text" required value="INV-2026-001" /></div>
+            <div class="field"><label for="invClient" data-i18n="lblClient">Cliente</label><input id="invClient" type="text" required placeholder="Ej: Estudio Norte" /></div>
+            <div class="field"><label for="invDesc" data-i18n="lblConcept">Concepto / Servicio</label><input id="invDesc" type="text" required placeholder="Ej: Desarrollo Web + QA" /></div>
+            <div class="field"><label for="invQty" data-i18n="lblQty">Cantidad / Hs</label><input id="invQty" type="number" step="0.25" min="0.25" value="1" required /></div>
+            <div class="field"><label for="invPrice" data-i18n="lblUnitPrice">Precio unitario</label><input id="invPrice" type="number" step="0.01" min="0" required placeholder="0.00" /></div>
+            <div class="field"><label for="invTax" data-i18n="lblTax">Impuesto %</label><input id="invTax" type="number" step="0.5" min="0" max="50" value="0" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnCreateInv">Guardar factura</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="invoicesListTitle">Presupuestos y facturas</h2>
+        <div id="invoicesList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section id="panel-clients" class="panel">
+      <div class="card">
+        <h2 data-i18n="addClientTitle">Agregar cliente local</h2>
+        <form id="clientForm">
+          <div class="form-grid">
+            <div class="field"><label for="cliName" data-i18n="lblClient">Nombre / Empresa</label><input id="cliName" type="text" required placeholder="Ej: Estudio Norte" /></div>
+            <div class="field"><label for="cliContact" data-i18n="lblContact">Email / Teléfono</label><input id="cliContact" type="text" placeholder="contacto@ejemplo.com" /></div>
+            <div class="field"><label for="cliRate" data-i18n="lblRate">Tarifa base / h</label><input id="cliRate" type="number" step="1" min="0" value="35" /></div>
+            <div class="field"><label for="cliTaxId" data-i18n="lblTaxId">CUIT / ID Fiscal</label><input id="cliTaxId" type="text" placeholder="Opcional" /></div>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="btnAddClient">Guardar cliente</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="clientsListTitle">Directorio de clientes</h2>
+        <div id="clientsList" class="item-list"></div>
+      </div>
+    </section>
+
+    <section id="panel-summary" class="panel">
+      <div class="card">
+        <h2 data-i18n="chartTitle">Facturación por cliente</h2>
+        <div id="revenueChart" class="chart-bars"></div>
+      </div>
+
+      <div class="card">
+        <h2 data-i18n="backupTitle">Respaldo y exportación (100% local)</h2>
+        <p class="item-meta" data-i18n="backupDesc">Tus datos quedan en tu dispositivo. Exportá en JSON o CSV, o imprimí cualquier factura en PDF.</p>
+        <div class="btn-row" style="margin-top:10px">
+          <button id="btnExportJson" type="button" class="btn btn-primary" data-i18n="btnExportJson">Exportar JSON</button>
+          <button id="btnExportCsv" type="button" class="btn btn-secondary" data-i18n="btnExportCsv">Exportar CSV</button>
+          <label class="btn btn-secondary" for="importJsonInput" data-i18n="btnImportJson">Importar JSON</label>
+          <input id="importJsonInput" type="file" accept="application/json" style="display:none" />
+          <button id="btnResetDemo" type="button" class="btn btn-danger" data-i18n="btnResetDemo">Restaurar demo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="printSheet"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
