@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 28,26 4,26' fill='%2338bdf8' stroke='%23facc15' stroke-width='2'/%3E%3C/svg%3E" />
+  <title>Prism Warden 3D</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #060a16;
+      color: #f4f7ff;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: none;
+      overscroll-behavior: none;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    }
+    #boot-splash {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 42%, #13224a 0%, #070d1f 62%, #040710 100%);
+      z-index: 999;
+      gap: 18px;
+      transition: opacity 0.35s ease;
+    }
+    #boot-splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .boot-logo {
+      font-size: clamp(24px, 4vw, 42px);
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      text-shadow: 0 0 28px rgba(56, 189, 248, 0.55);
+    }
+    .boot-bar-wrap {
+      width: min(300px, 74vw);
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .boot-bar-fill {
+      width: 12%;
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #f59e0b);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+  </style>
+  <script type="module" crossorigin src="./assets/index-BX1t2Sxb.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="boot-splash" aria-hidden="true">
+    <div class="boot-logo">PRISM WARDEN 3D</div>
+    <div class="boot-bar-wrap"><div class="boot-bar-fill" id="boot-fill"></div></div>
+  </div>
+</body>
+</html>

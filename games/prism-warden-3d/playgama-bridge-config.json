@@ -1,0 +1,37 @@
+{
+  "game": {
+    "adaptToSafeArea": true
+  },
+  "advertisement": {
+    "interstitial": {
+      "preloadOnStart": "stage_end",
+      "placementFallback": "stage_end",
+      "placements": [
+        { "id": "stage_end" },
+        { "id": "run_retry" },
+        { "id": "menu_return" }
+      ]
+    },
+    "rewarded": {
+      "preloadOnStart": "double_shards",
+      "placementFallback": "double_shards",
+      "placements": [
+        { "id": "revive_once" },
+        { "id": "double_shards" },
+        { "id": "reroll_relics" },
+        { "id": "armory_chest" },
+        { "id": "trial_chassis" },
+        { "id": "double_daily" }
+      ]
+    },
+    "banner": {
+      "position": "bottom"
+    }
+  },
+  "leaderboards": [
+    {
+      "id": "prism_high_score",
+      "isMain": true
+    }
+  ]
+}
