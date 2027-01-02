@@ -147,7 +147,7 @@ body.theme-solar .space-bg {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   padding: 7px 12px;
   border-radius: 14px;
   background: var(--panel);
@@ -155,6 +155,10 @@ body.theme-solar .space-bg {
   backdrop-filter: blur(10px);
   flex-shrink: 0;
   min-height: 48px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .brand-mini {
@@ -182,8 +186,12 @@ body.theme-solar .space-bg {
 .hud-stats {
   display: flex;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 6px;
   flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .stat-pill {
@@ -876,7 +884,7 @@ body:not(.is-touch) .touch-only {
   }
 }
 
-@media (max-width: 680px) {
+@media (max-width: 960px) {
   .app {
     padding: 5px 7px;
     gap: 5px;
@@ -892,15 +900,46 @@ body:not(.is-touch) .touch-only {
   .stat-pill {
     padding: 3px 7px;
     font-size: 12px;
+    min-width: 0;
   }
   .btn .btn-lbl {
     display: none;
+  }
+  .hud-actions .btn {
+    padding: 6px 8px;
   }
   .fever-bar {
     width: 38px;
   }
   .tip-bar {
     font-size: 10.5px;
+  }
+}
+
+@media (max-width: 620px) {
+  .hud {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .hud-stats {
+    gap: 4px;
+  }
+  .stat-pill {
+    padding: 3px 6px;
+    font-size: 11px;
+    gap: 4px;
+  }
+  #feverTxt {
+    display: none;
+  }
+  .fever-bar {
+    width: 28px;
+  }
+  .hud-actions {
+    gap: 4px;
+  }
+  .hud-actions .btn {
+    padding: 5px 6px;
   }
 }
 
